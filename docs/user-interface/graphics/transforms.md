@@ -312,4 +312,4 @@ canvas.FillColor = Colors.Red;
 canvas.FillPath(path);
 ```
 
-In this example, the <xref:Microsoft.Maui.Graphics.PathF> object is scaled and sheared on the x-axis, and translated on the x-axis and the y-axis.
+In this example, the <xref:Microsoft.Maui.Graphics.PathF> object is scaled on the x-axis, sheared on the y-axis, and translated on the x-axis and the y-axis.

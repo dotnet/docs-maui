@@ -620,7 +620,7 @@ In these examples, shadows whose light sources are in different positions are ad
 
 <xref:Microsoft.Maui.Graphics.ICanvas> objects have a <xref:Microsoft.Maui.Graphics.ICanvas.StrokeDashPattern> property, of type `float[]`. This property is an array of `float` values that indicate the pattern of dashes and gaps that are to be used when drawing the stroke for an object. Each `float` in the array specifies the length of a dash or gap. The first item in the array specifies the length of a dash, while the second item in the array specifies the length of a gap. Therefore, `float` values with an even index value specify dashes, while `float` values with an odd index value specify gaps.
 
-The following example shows how to draw a dashed square, using a regular dash:
+The following example shows how to draw a dashed rectangle, using a regular dash:
 
 ```csharp
 canvas.StrokeColor = Colors.Red;
@@ -629,21 +629,21 @@ canvas.StrokeDashPattern = new float[] { 2, 2 };
 canvas.DrawRectangle(10, 10, 90, 100);
 ```
 
-In this example, a square with a regular dashed stroke is drawn:
+In this example, a rectangle with a regular dashed stroke is drawn:
 
 ::: moniker range="<=net-maui-10.0"
 
-:::image type="content" source="media/draw/dashed-square1.png" alt-text="Screenshot of a regular dashed square.":::
+:::image type="content" source="media/draw/dashed-square1.png" alt-text="Screenshot of a regular dashed rectangle.":::
 
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/draw/dashed-square1-net11.png" alt-text="Screenshot of a regular dashed square.":::
+:::image type="content" source="media/draw/dashed-square1-net11.png" alt-text="Screenshot of a regular dashed rectangle.":::
 
 ::: moniker-end
 
-The following example shows how to draw a dashed square, using an irregular dash:
+The following example shows how to draw a dashed rectangle, using an irregular dash:
 
 ```csharp
 canvas.StrokeColor = Colors.Red;
@@ -652,17 +652,17 @@ canvas.StrokeDashPattern = new float[] { 4, 4, 1, 4 };
 canvas.DrawRectangle(10, 10, 90, 100);
 ```
 
-In this example, a square with an irregular dashed stroke is drawn:
+In this example, a rectangle with an irregular dashed stroke is drawn:
 
 ::: moniker range="<=net-maui-10.0"
 
-:::image type="content" source="media/draw/dashed-square2.png" alt-text="Screenshot of an irregular dashed square.":::
+:::image type="content" source="media/draw/dashed-square2.png" alt-text="Screenshot of an irregular dashed rectangle.":::
 
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/draw/dashed-square2-net11.png" alt-text="Screenshot of an irregular dashed square.":::
+:::image type="content" source="media/draw/dashed-square2-net11.png" alt-text="Screenshot of an irregular dashed rectangle.":::
 
 ::: moniker-end
 
@@ -685,7 +685,7 @@ canvas.StrokeLineCap = LineCap.Round;
 canvas.DrawLine(10, 10, 110, 110);
 ```
 
-In this example, the red line is rounded at the start and end of the line:
+In this example, the red line is rounded at the start and end of the line. The following diagram compares the `Butt`, `Round`, and `Square` line caps:
 
 :::image type="content" source="media/draw/linecap.png" alt-text="Screenshot of three lines with different line caps." border="false":::
 
@@ -714,7 +714,7 @@ canvas.StrokeLineJoin = LineJoin.Round;
 canvas.DrawPath(path);
 ```
 
-In this example, the blue <xref:Microsoft.Maui.Graphics.PathF> object has rounded joins at its vertices:
+In this example, the blue <xref:Microsoft.Maui.Graphics.PathF> object has rounded joins at its vertices. The following diagram compares the `Miter`, `Round`, and `Bevel` line joins:
 
 :::image type="content" source="media/draw/linejoin.png" alt-text="Screenshot of the effect of the three different LineJoin enumeration members." border="false":::
 
