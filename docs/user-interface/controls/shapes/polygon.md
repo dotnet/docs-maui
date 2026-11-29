@@ -1,7 +1,8 @@
 ---
 title: "Polygon"
 description: "The .NET MAUI Polygon class can be used to draw polygons, which are connected series of lines that form closed shapes."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Polygon
@@ -36,7 +37,17 @@ The following XAML example shows how to draw a filled polygon:
 
 In this example, a filled polygon that represents a triangle is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/polygon/filled.png" alt-text="Filled polygon.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/polygon/filled-net11.png" alt-text="Filled polygon.":::
+
+::: moniker-end
 
 The following XAML example shows how to draw a dashed polygon:
 
@@ -51,7 +62,17 @@ The following XAML example shows how to draw a dashed polygon:
 
 In this example, the polygon outline is dashed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/polygon/dashed.png" alt-text="Dashed polygon.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/polygon/dashed-net11.png" alt-text="Dashed polygon.":::
+
+::: moniker-end
 
 For more information about drawing a dashed polygon, see [Draw dashed shapes](index.md#draw-dashed-shapes).
 
@@ -66,7 +87,17 @@ The following XAML example shows a polygon that uses the default fill rule:
 
 In this example, the fill behavior of each polygon is determined using the <xref:Microsoft.Maui.Controls.Shapes.FillRule.EvenOdd> fill rule.
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/polygon/evenodd.png" alt-text="EvenOdd polygon.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/polygon/evenodd-net11.png" alt-text="EvenOdd polygon.":::
+
+::: moniker-end
 
 The following XAML example shows a polygon that uses the <xref:Microsoft.Maui.Controls.Shapes.FillRule.Nonzero> fill rule:
 
@@ -78,6 +109,16 @@ The following XAML example shows a polygon that uses the <xref:Microsoft.Maui.Co
          StrokeThickness="3" />
 ```
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/polygon/nonzero.png" alt-text="Nonzero polygon.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/polygon/nonzero-net11.png" alt-text="Nonzero polygon.":::
+
+::: moniker-end
 
 In this example, the fill behavior of each polygon is determined using the <xref:Microsoft.Maui.Controls.Shapes.FillRule.Nonzero> fill rule.

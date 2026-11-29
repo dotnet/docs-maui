@@ -1,7 +1,8 @@
 ---
 title: "Ellipse"
 description: "The .NET MAUI Ellipse class can be used to draw ellipses and circles."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Ellipse
@@ -29,7 +30,17 @@ The following XAML example shows how to draw a filled ellipse:
 
 In this example, a red filled ellipse with dimensions 150x50 (device-independent units) is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/ellipse/filled.png" alt-text="Filled ellipse.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/ellipse/filled-net11.png" alt-text="Filled ellipse.":::
+
+::: moniker-end
 
 The following XAML example shows how to draw a circle:
 
@@ -43,6 +54,16 @@ The following XAML example shows how to draw a circle:
 
 In this example, a red circle with dimensions 150x150 (device-independent units) is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/ellipse/circle.png" alt-text="Unfilled circle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/ellipse/circle-net11.png" alt-text="Unfilled circle.":::
+
+::: moniker-end
 
 For information about drawing a dashed ellipse, see [Draw dashed shapes](index.md#draw-dashed-shapes).

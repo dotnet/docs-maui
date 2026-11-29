@@ -1,7 +1,8 @@
 ---
 title: "Fill rules"
 description: ".NET MAUI Shapes fill rules determine whether a point is in the fill region of a shape."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Fill rules
@@ -48,7 +49,17 @@ The following XAML example creates and renders a composite shape, with the `Fill
 
 In this example, a composite shape made up of a series of concentric rings is displayed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/fillrule/evenodd.png" alt-text="Composite shape with EvenOdd fill rule." border="false":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/fillrule/evenodd-net11.png" alt-text="Composite shape with EvenOdd fill rule." border="false":::
+
+::: moniker-end
 
 In the composite shape, notice that the center and third rings are not filled. This is because a ray drawn from any point within either of those two rings passes through an even number of segments:
 
@@ -88,7 +99,17 @@ The following XAML example creates and renders a composite shape, with the `Fill
 
 In this example, a composite shape made up of a series of concentric rings is displayed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/fillrule/nonzero.png" alt-text="Diagram shows four concentric circles, all filled in." border="false":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/fillrule/nonzero-net11.png" alt-text="Diagram shows four concentric circles, all filled in." border="false":::
+
+::: moniker-end
 
 In the composite shape, notice that all rings are filled. This is because all the segments are running in the same direction, and so a ray drawn from any point will cross one or more segments and the sum of the crossings will not equal zero:
 
@@ -100,7 +121,8 @@ A more complex shape with segments running in different directions is required t
 
 ```xaml
 <Path Stroke="Black"
-      Fill="#CCCCFF">
+      Fill="#CCCCFF"
+      HorizontalOptions="Start">
      <Path.Data>
          <GeometryGroup FillRule="Nonzero">
              <PathGeometry>
@@ -159,7 +181,17 @@ A more complex shape with segments running in different directions is required t
 
 In this example, a series of arc segments are drawn, that aren't closed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/fillrule/nonzero-gaps.png" alt-text="Diagram shows four concentric circles, with the outmost and third from outermost filled in." border="false":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/fillrule/nonzero-gaps-net11.png" alt-text="Diagram shows four concentric circles, with the outmost and third from outermost filled in." border="false":::
+
+::: moniker-end
 
 In the image above, the third arc from the center is not filled. This is because the sum of the values from a given ray crossing the segments in its path is zero:
 

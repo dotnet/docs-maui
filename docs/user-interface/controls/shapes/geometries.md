@@ -1,7 +1,8 @@
 ---
 title: "Geometries"
 description: ".NET MAUI geometry classes enable you to describe the geometry of a 2D shape."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Geometries
@@ -61,7 +62,17 @@ The following example shows how to create and render an <xref:Microsoft.Maui.Con
 
 In this example, the center of the <xref:Microsoft.Maui.Controls.Shapes.EllipseGeometry> is set to (50,50) and the x-radius and y-radius are both set to 50. This creates a red circle with a diameter of 100 device-independent units, whose interior is painted blue:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/ellipse.png" alt-text="EllipseGeometry.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/ellipse-net11.png" alt-text="EllipseGeometry.":::
+
+::: moniker-end
 
 ### LineGeometry
 
@@ -92,6 +103,13 @@ In this example, a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> is drawn f
 > [!NOTE]
 > Setting the <xref:Microsoft.Maui.Controls.Shapes.Shape.Fill> property of a <xref:Microsoft.Maui.Controls.Shapes.Path> that renders a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> will have no effect, because a line has no interior.
 
+::: moniker range=">=net-maui-10.0"
+
+> [!IMPORTANT]
+> In .NET MAUI 10, and in .NET MAUI 11 before SR2, a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> isn't drawn. The fix ships in .NET MAUI 11 SR2. Until you can update, draw the line with a <xref:Microsoft.Maui.Controls.Shapes.Line>, or with a <xref:Microsoft.Maui.Controls.Shapes.PathGeometry> that contains a <xref:Microsoft.Maui.Controls.Shapes.LineSegment>. For more information, see [GitHub PR #39975](https://github.com/dotnet/maui/pull/39975).
+
+::: moniker-end
+
 ### RectangleGeometry
 
 A rectangle geometry represents the geometry of a rectangle or square, and is defined with a `Rect` structure that specifies its relative position and its height and width.
@@ -111,7 +129,17 @@ The following example shows how to create and render a <xref:Microsoft.Maui.Cont
 
 The position and dimensions of the rectangle are defined by a `Rect` structure. In this example, the position is (10,10), the width is 150, and the height is 100 device-independent units:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/rectangle.png" alt-text="RectangleGeometry.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/rectangle-net11.png" alt-text="RectangleGeometry.":::
+
+::: moniker-end
 
 ## Path geometries
 
@@ -258,7 +286,17 @@ The following example shows how to create and render a <xref:Microsoft.Maui.Cont
 
 In this example, a cubic Bezier curve is drawn from (10,10) to (300,10). The curve has two control points at (100,0) and (200,200):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/beziersegment.png" alt-text="Line graphic shows a Bezier curve.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/beziersegment-net11.png" alt-text="Line graphic shows a Bezier curve.":::
+
+::: moniker-end
 
 ### Create a LineSegment
 
@@ -297,7 +335,17 @@ The following example shows how to create and render <xref:Microsoft.Maui.Contro
 
 In this example, a line segment is drawn from (10,100) to (100,100), and from (100,100) to (100,50). In addition, the <xref:Microsoft.Maui.Controls.Shapes.PathFigure> is closed because its `IsClosed` property is set to `true`. This results in a triangle being drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/linesegments.png" alt-text="Line graphic shows a triangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/linesegments-net11.png" alt-text="Line graphic shows a triangle.":::
+
+::: moniker-end
 
 ### Create a PolyBezierSegment
 
@@ -332,7 +380,17 @@ The following example shows how to create and render a <xref:Microsoft.Maui.Cont
 
 In this example, the <xref:Microsoft.Maui.Controls.Shapes.PolyBezierSegment> specifies two cubic Bezier curves. The first curve is from (10,10) to (150,100) with a control point of (0,0), and another control point of (100,0). The second curve is from (150,100) to (300,10) with a control point of (150,0) and another control point of (200,0):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/polybeziersegment.png" alt-text="Line graphic shows two connected Bezier curves.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/polybeziersegment-net11.png" alt-text="Line graphic shows two connected Bezier curves.":::
+
+::: moniker-end
 
 ### Create a PolyLineSegment
 
@@ -363,7 +421,17 @@ The following example shows how to create and render a <xref:Microsoft.Maui.Cont
 
 In this example, the <xref:Microsoft.Maui.Controls.Shapes.PolyLineSegment> specifies two lines. The first line is from (10,10) to (50,10), and the second line is from (50,10) to (50,50):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/polylinesegment.png" alt-text="Line graphic shows two lines at a right angle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/polylinesegment-net11.png" alt-text="Line graphic shows two lines at a right angle.":::
+
+::: moniker-end
 
 ### Create a PolyQuadraticBezierSegment
 
@@ -398,7 +466,17 @@ The following example shows to create and render a <xref:Microsoft.Maui.Controls
 
 In this example, the <xref:Microsoft.Maui.Controls.Shapes.PolyQuadraticBezierSegment> specifies two Bezier curves. The first curve is from (10,10) to (150,50) with a control point at (100,100). The second curve is from (100,100) to (15,200) with a control point at (0,100):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/polyquadraticbeziersegment.png" alt-text="Line graphic shows two connected overlapping Bezier curves.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/polyquadraticbeziersegment-net11.png" alt-text="Line graphic shows two connected overlapping Bezier curves.":::
+
+::: moniker-end
 
 ### Create a QuadraticBezierSegment
 
@@ -439,7 +517,17 @@ The following example shows how to create and render a <xref:Microsoft.Maui.Cont
 
 In this example, a quadratic Bezier curve is drawn from (10,10) to (300,10). The curve has a control point at (200,200):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/quadraticbeziersegment.png" alt-text="Line graphic shows a quadratic Bezier curve.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/quadraticbeziersegment-net11.png" alt-text="Line graphic shows a quadratic Bezier curve.":::
+
+::: moniker-end
 
 ### Create complex geometries
 
@@ -525,7 +613,17 @@ Even more complex geometries can be created by using multiple <xref:Microsoft.Ma
 
 In this example, the word "Hello" is drawn using a combination of <xref:Microsoft.Maui.Controls.Shapes.LineSegment> and <xref:Microsoft.Maui.Controls.Shapes.BezierSegment> objects, along with a single <xref:Microsoft.Maui.Controls.Shapes.ArcSegment> object:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/multiple-pathfigures.png" alt-text="Multiple PathFigure objects.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/multiple-pathfigures-net11.png" alt-text="Multiple PathFigure objects.":::
+
+::: moniker-end
 
 ## Composite geometries
 
@@ -548,7 +646,9 @@ To draw a composite geometry, set the required <xref:Microsoft.Maui.Controls.Sha
 ```xaml
 <Path Stroke="Green"
       StrokeThickness="2"
-      Fill="Orange">
+      Fill="Orange"
+      Aspect="Uniform"
+      HorizontalOptions="Start">
     <Path.Data>
         <GeometryGroup>
             <EllipseGeometry RadiusX="100"
@@ -570,7 +670,17 @@ To draw a composite geometry, set the required <xref:Microsoft.Maui.Controls.Sha
 
 In this example, four <xref:Microsoft.Maui.Controls.Shapes.EllipseGeometry> objects with identical x-radius and y-radius coordinates, but with different center coordinates, are combined. This creates four overlapping circles, whose interiors are filled orange due to the default <xref:Microsoft.Maui.Controls.Shapes.FillRule.EvenOdd> fill rule:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/geometrygroup.png" alt-text="Line graphic shows four overlapping circles with regions filled.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/geometrygroup-net11.png" alt-text="Line graphic shows four overlapping circles with regions filled.":::
+
+::: moniker-end
 
 ### RoundRectangleGeometry
 
@@ -618,7 +728,17 @@ The following example shows how to use a <xref:Microsoft.Maui.Controls.Shapes.Ge
 
 In this example, an <xref:Microsoft.Maui.Controls.Shapes.EllipseGeometry> with <xref:Microsoft.Maui.Controls.Shapes.EllipseGeometry.RadiusX> and <xref:Microsoft.Maui.Controls.Shapes.EllipseGeometry.RadiusY> values of 100, and a <xref:Microsoft.Maui.Controls.Shapes.EllipseGeometry.Center> value of (180,180) is set to the <xref:Microsoft.Maui.Controls.VisualElement.Clip> property of an <xref:Microsoft.Maui.Controls.Image>. Only the part of the image that is within the area of the ellipse will be displayed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/geometry/clip-ellipsegeometry.png" alt-text="Clip an Image with an EllipseGeometry.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/geometry/clip-ellipsegeometry-net11.png" alt-text="Clip an Image with an EllipseGeometry.":::
+
+::: moniker-end
 
 > [!NOTE]
 > Simple geometries, path geometries, and composite geometries can all be used to clip <xref:Microsoft.Maui.Controls.VisualElement> objects.
