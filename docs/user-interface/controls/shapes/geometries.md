@@ -110,7 +110,6 @@ In this example, a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> is drawn f
 > [!NOTE]
 > Setting the <xref:Microsoft.Maui.Controls.Shapes.Shape.Fill> property of a <xref:Microsoft.Maui.Controls.Shapes.Path> that renders a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> will have no effect, because a line has no interior.
 
-
 ### RectangleGeometry
 
 A rectangle geometry represents the geometry of a rectangle or square, and is defined with a `Rect` structure that specifies its relative position and its height and width.
