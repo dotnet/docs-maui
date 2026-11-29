@@ -94,18 +94,19 @@ For more information about data templates, see [Data templates](~/fundamentals/d
 The appearance of each item in the bindable layout can be chosen at runtime, based on the item value, by setting the `BindableLayout.ItemTemplateSelector` attached property to a <xref:Microsoft.Maui.Controls.DataTemplateSelector>:
 
 ```xaml
-<FlexLayout BindableLayout.ItemsSource="{Binding User.FavoriteTech}"
-            BindableLayout.ItemTemplateSelector="{StaticResource TechItemTemplateSelector}"
-            ... />
+<StackLayout Orientation="Horizontal"
+             BindableLayout.ItemsSource="{Binding User.FavoriteTech}"
+             BindableLayout.ItemTemplateSelector="{StaticResource TechItemTemplateSelector}"
+             ... />
 ```
 
 The equivalent C# code is:
 
 ```csharp
 DataTemplateSelector dataTemplateSelector = new TechItemTemplateSelector { ... };
-FlexLayout flexLayout = new FlexLayout();
-BindableLayout.SetItemsSource(flexLayout, viewModel.User.FavoriteTech);
-BindableLayout.SetItemTemplateSelector(flexLayout, dataTemplateSelector);
+StackLayout stackLayout = new StackLayout { Orientation = StackOrientation.Horizontal };
+BindableLayout.SetItemsSource(stackLayout, viewModel.User.FavoriteTech);
+BindableLayout.SetItemTemplateSelector(stackLayout, dataTemplateSelector);
 ```
 
 The following example shows the `TechItemTemplateSelector` class:

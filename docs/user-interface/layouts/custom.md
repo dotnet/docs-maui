@@ -437,8 +437,8 @@ Then, when the app renders a <xref:Microsoft.Maui.Controls.Grid> it will use the
 The following example shows a <xref:Microsoft.Maui.Controls.Grid> that sets the `Grid.Row` attached property in child views, but doesn't set the <xref:Microsoft.Maui.Controls.Grid.RowDefinitions> property:
 
 ```xaml
-<Grid>
-    <Label Text="This Grid demonstrates replacing the LayoutManager for an existing layout type." />
+<Grid Margin="20">
+    <Label Text="This page demonstrates replacing the LayoutManager for an existing layout type." />
     <Label Grid.Row="1"
            Text="In this case, it's a LayoutManager for Grid which automatically adds enough rows to accommodate the rows specified in the child views' attached properties." />
     <Label Grid.Row="2"

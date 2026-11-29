@@ -127,7 +127,7 @@ The following XAML shows the same <xref:Microsoft.Maui.Controls.Grid> definition
                  Color="Purple" />
         <Label Grid.Row="1"
                Grid.Column="1"
-               Text="Row1, Column 1"
+               Text="Row 1, Column 1"
                HorizontalOptions="Center"
                VerticalOptions="Center" />
         <BoxView Grid.Row="2"
@@ -222,7 +222,7 @@ public class BasicGridPage : ContentPage
         }, 1, 1);
         grid.Add(new Label
         {
-            Text = "Row1, Column 1",
+            Text = "Row 1, Column 1",
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center
         }, 1, 1);
@@ -235,7 +235,7 @@ public class BasicGridPage : ContentPage
         Grid.SetColumnSpan(boxView, 2);
         Label label = new Label
         {
-            Text = "Row 2, Column 0 and 1",
+            Text = "Row 2, Columns 0 and 1",
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center
         };
@@ -565,7 +565,7 @@ The following XAML shows an example of nesting <xref:Microsoft.Maui.Controls.Gri
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="500" />
+            <RowDefinition Height="250" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
@@ -649,7 +649,7 @@ public class ColorSlidersGridPage : ContentPage
         {
             RowDefinitions =
             {
-                new RowDefinition { HeightRequest = 500 },
+                new RowDefinition { Height = 250 },
                 new RowDefinition()
             }
         };

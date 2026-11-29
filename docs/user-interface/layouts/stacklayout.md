@@ -293,7 +293,7 @@ The following XAML shows an example of nesting <xref:Microsoft.Maui.Controls.Sta
                 <BoxView Color="Red"
                          WidthRequest="40" />
                 <Label Text="Red"
-                       FontSize="18"
+                       FontSize="20"
                        VerticalOptions="Center" />
             </StackLayout>
         </Border>
@@ -304,7 +304,7 @@ The following XAML shows an example of nesting <xref:Microsoft.Maui.Controls.Sta
                 <BoxView Color="Yellow"
                          WidthRequest="40" />
                 <Label Text="Yellow"
-                       FontSize="18"
+                       FontSize="20"
                        VerticalOptions="Center" />
             </StackLayout>
         </Border>
@@ -315,7 +315,7 @@ The following XAML shows an example of nesting <xref:Microsoft.Maui.Controls.Sta
                 <BoxView Color="Blue"
                          WidthRequest="40" />
                 <Label Text="Blue"
-                       FontSize="18"
+                       FontSize="20"
                        VerticalOptions="Center" />
             </StackLayout>
         </Border>

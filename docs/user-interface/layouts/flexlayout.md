@@ -214,7 +214,7 @@ A <xref:Microsoft.Maui.Controls.FlexLayout> can substitute for a <xref:Microsoft
                 AlignItems="Center"
                 JustifyContent="SpaceEvenly">        
         <Label Text="FlexLayout in Action"
-               FontSize="18" />
+               FontSize="20" />
         <Image Source="dotnet_bot_branded.png"
                HeightRequest="300" />
         <Button Text="Do-Nothing Button" />
@@ -274,7 +274,7 @@ The following example shows an implementation of this layout using a <xref:Micro
 
         <!-- Header -->
         <Label Text="HEADER"
-               FontSize="18"
+               FontSize="20"
                BackgroundColor="Aqua"
                HorizontalTextAlignment="Center" />
 
@@ -283,7 +283,7 @@ The following example shows an implementation of this layout using a <xref:Micro
 
             <!-- Content -->
             <Label Text="CONTENT"
-                   FontSize="18"
+                   FontSize="20"
                    BackgroundColor="Gray"
                    HorizontalTextAlignment="Center"
                    VerticalTextAlignment="Center"
@@ -302,7 +302,7 @@ The following example shows an implementation of this layout using a <xref:Micro
 
         <!-- Footer -->
         <Label Text="FOOTER"
-               FontSize="18"
+               FontSize="20"
                BackgroundColor="Pink"
                HorizontalTextAlignment="Center" />
     </FlexLayout>
