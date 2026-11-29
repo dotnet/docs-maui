@@ -12,7 +12,7 @@ ai-usage: ai-assisted
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]
-> The screenshots in this article come from the BindableLayoutDemos sample, which adds its own styling, such as fonts, a page header, and a card around each layout. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
+> The screenshots in this article come from the BindableLayoutDemos sample, which adds its own styling, such as fonts and item templates. The examples in this article omit that styling.
 
 ::: moniker-end
 
@@ -203,10 +203,10 @@ The `EmptyView` property can be set to a view, which will be displayed when the 
         <StackLayout>
             <Label Text="None."
                    FontAttributes="Italic"
-                   FontSize="{StaticResource smallTextSize}" />
+                   FontSize="14" />
             <Label Text="Try harder and return later?"
                    FontAttributes="Italic"
-                   FontSize="{StaticResource smallTextSize}" />
+                   FontSize="14" />
         </StackLayout>
     </BindableLayout.EmptyView>
     ...

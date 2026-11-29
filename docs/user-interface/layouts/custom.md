@@ -12,7 +12,7 @@ ai-usage: ai-assisted
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]
-> The screenshots in this article come from the CustomLayoutDemos sample, which adds its own styling, such as fonts, a page header, and a card around each layout. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
+> The screenshots in this article come from the CustomLayoutDemos sample, which adds its own styling, such as fonts and a card around each layout. The examples in this article omit that styling.
 
 ::: moniker-end
 
@@ -369,13 +369,23 @@ Controls can be added to the `HorizontalWrapLayout` as required. In this example
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/custom-layout/horizontal-wrap-layout-2-column-net11.png" alt-text="Screenshot of the horizontal wrap layout on a Mac with two columns.":::
+:::image type="content" source="media/custom-layout/horizontal-wrap-layout-2-column-net11.png" alt-text="Screenshot of the horizontal wrap layout with two columns.":::
 
 ::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
 
 The number of columns in each row depends on the image size, the width of the page, and the number of pixels per device-independent unit:
 
 :::image type="content" source="media/custom-layout/horizontal-wrap-layout-5-column.png" alt-text="Screenshot of the horizontal wrap layout on a Mac with five columns.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+The number of columns in each row depends on the image size, the width of the page, and the number of pixels per device-independent unit.
+
+::: moniker-end
 
 > [!NOTE]
 > Scrolling is supported by wrapping the `HorizontalWrapLayout` in a <xref:Microsoft.Maui.Controls.ScrollView>.

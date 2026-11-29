@@ -12,7 +12,7 @@ ai-usage: ai-assisted
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]
-> The screenshots in this article come from the AbsoluteLayoutDemos sample, which adds its own styling, such as fonts, a page header, and a card around each layout. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
+> The screenshots in this article come from the AbsoluteLayoutDemos sample, which adds its own styling, such as fonts and a card around some layouts. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
 
 ::: moniker-end
 

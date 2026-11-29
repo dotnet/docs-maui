@@ -12,7 +12,7 @@ ai-usage: ai-assisted
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]
-> The screenshots in this article come from the GridDemos sample, which adds its own styling, such as fonts, a page header, and a card around each layout. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
+> The screenshots in this article come from the GridDemos sample, which adds its own styling, such as fonts and a card around each layout. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
 
 ::: moniker-end
 
@@ -1128,7 +1128,7 @@ The following XAML shows an example of nesting <xref:Microsoft.Maui.Controls.Gri
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="250" />
+            <RowDefinition Height="500" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
@@ -1305,8 +1305,8 @@ public class ColorSlidersGridPage : ContentPage
         {
             RowDefinitions =
             {
-                new RowDefinition { Height = 250 },
-                new RowDefinition()
+                new RowDefinition { Height = 500 },
+                new RowDefinition { Height = GridLength.Auto }
             }
         };
 
@@ -1393,7 +1393,7 @@ public class ColorSlidersGridPage : ContentPage
             RowDefinitions =
             {
                 new RowDefinition { Height = 250 },
-                new RowDefinition()
+                new RowDefinition { Height = GridLength.Auto }
             }
         };
 
