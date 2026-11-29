@@ -606,13 +606,13 @@ In these examples, shadows whose light sources are in different positions are ad
 
 ::: moniker range="<=net-maui-10.0"
 
-:::image type="content" source="media/draw/shadow.png" alt-text="Screenshot of a objects drawn with shadows.":::
+:::image type="content" source="media/draw/shadow.png" alt-text="Screenshot of objects drawn with shadows.":::
 
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/draw/shadow-net11.png" alt-text="Screenshot of a objects drawn with shadows.":::
+:::image type="content" source="media/draw/shadow-net11.png" alt-text="Screenshot of objects drawn with shadows.":::
 
 ::: moniker-end
 
