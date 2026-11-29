@@ -173,10 +173,12 @@ An inline data template, which is one that's defined inline in a control, should
                 <Label Grid.Column="2"
                        Text="{Binding Age}"
                        TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}"
+                       FontSize="16"
                        VerticalOptions="Center" />
                 <Label Grid.Column="3"
                        Text="{Binding Location}"
                        TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}"
+                       FontSize="16"
                        HorizontalTextAlignment="End"
                        VerticalOptions="Center" />
             </Grid>
@@ -195,7 +197,7 @@ In a <xref:Microsoft.Maui.Controls.CollectionView>, the child of an inline <xref
 
 ::: moniker range=">=net-maui-11.0"
 
-In a <xref:Microsoft.Maui.Controls.CollectionView>, the child of an inline <xref:Microsoft.Maui.Controls.DataTemplate> must derive from <xref:Microsoft.Maui.Controls.BindableObject>. In this example, a <xref:Microsoft.Maui.Controls.Grid>, which derives from <xref:Microsoft.Maui.Controls.Layout> is used. The <xref:Microsoft.Maui.Controls.Grid> contains a <xref:Microsoft.Maui.Controls.Border> that displays a person icon, and three <xref:Microsoft.Maui.Controls.Label> objects that bind their `Text` properties to properties of each `Person` object in the collection. The icon is a glyph from the Material Icons font, which the app registers with the `MaterialIcons` alias. For more information about registering fonts, see [Fonts](~/user-interface/fonts.md). The following screenshot shows the resulting appearance:
+In a <xref:Microsoft.Maui.Controls.CollectionView>, the child of an inline <xref:Microsoft.Maui.Controls.DataTemplate> must derive from <xref:Microsoft.Maui.Controls.BindableObject>. In this example, a <xref:Microsoft.Maui.Controls.Grid>, which derives from <xref:Microsoft.Maui.Controls.Layout> is used. The <xref:Microsoft.Maui.Controls.Grid> contains a <xref:Microsoft.Maui.Controls.Border> that displays a person icon, and three <xref:Microsoft.Maui.Controls.Label> objects that bind their `Text` properties to properties of each `Person` object in the collection. The icon is the person glyph (`&#xe7fd;`) from the Material Icons font. To display it, add a Material Icons font file to your app's *Resources/Fonts* folder, and register it with the `MaterialIcons` alias in `MauiProgram`, for example `fonts.AddFont("MaterialIconsRound-Regular.otf", "MaterialIcons");`. For more information about registering fonts, see [Fonts](~/user-interface/fonts.md). The following screenshot shows the resulting appearance:
 
 ::: moniker-end
 
@@ -298,10 +300,12 @@ In this example, the <xref:Microsoft.Maui.Controls.ItemsView.ItemTemplate> prope
         <Label Grid.Column="2"
                Text="{Binding Age}"
                TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}"
+               FontSize="16"
                VerticalOptions="Center" />
         <Label Grid.Column="3"
                Text="{Binding Location}"
                TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}"
+               FontSize="16"
                HorizontalTextAlignment="End"
                VerticalOptions="Center" />
     </Grid>

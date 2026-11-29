@@ -603,6 +603,12 @@ The following XAML example shows how to use the `x:Null` markup extension:
 
 In this example, an implicit <xref:Microsoft.Maui.Controls.Style> is defined for <xref:Microsoft.Maui.Controls.Label> that includes a <xref:Microsoft.Maui.Controls.Setter> that sets the `FontFamily` property to a specific font. However, the third <xref:Microsoft.Maui.Controls.Label> avoids using the font defined in the implicit style by setting its `FontFamily` to `x:Null`:
 
+::: moniker range=">=net-maui-11.0"
+
+The third <xref:Microsoft.Maui.Controls.Label> uses the platform's default font, so it looks lighter than the others. The `OpenSansSemibold` font alias is registered by the .NET MAUI app template.
+
+::: moniker-end
+
 ::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/consume/nulldemo.png" alt-text="x:Null demo.":::

@@ -256,7 +256,7 @@ In this example, when `HslColorExtension` is an XML tag the four properties are 
 
 ::: moniker range=">=net-maui-11.0"
 
-In this example, when `HslColorExtension` is an XML tag the four properties are set as attributes, but when it appears between curly braces, the four properties are separated by commas without quotation marks. The default values for `H`, `S`, and `L` are 0, and the default value of `A` is 1, so those properties can be omitted if you want them set to default values. The last example shows an example where the luminosity is 0, which normally results in black, but the alpha channel is 0.5, so it's half transparent. Against a white background it appears gray, and the strip behind the swatches shows through it, while the opaque swatches hide the strip. Each swatch has a caption that lists the values it uses:
+In this example, when `HslColorExtension` is an XML tag the four properties are set as attributes, but when it appears between curly braces, the four properties are separated by commas without quotation marks. The default values for `H`, `S`, and `L` are 0, and the default value of `A` is 1, so those properties can be omitted if you want them set to default values. The last example sets only `A`, so `H`, `S`, and `L` default to 0, which is black. Because the alpha channel is 0.5, the color is half transparent, so the purple strip behind the swatches shows through it, while the opaque swatches hide the strip. Each swatch has a caption that lists the values it uses:
 
 ::: moniker-end
 

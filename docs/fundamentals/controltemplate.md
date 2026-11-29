@@ -15,7 +15,7 @@ ms.custom:
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]
-> The screenshots in this article come from the ControlTemplateDemos sample, which adds its own styling, such as a page header, rounded surface cards, fonts, and theme-aware palette colors. The examples in this article omit that styling, and use the sample's colors as literal values.
+> The screenshots in this article come from the ControlTemplateDemos sample, which adds its own styling, such as a page header, rounded surface cards, fonts, and theme-aware palette colors. The examples in this article omit that styling, and use the sample's colors as literal values. The examples also use the sample's images, such as `man.png` and `woman.png`, so replace them with images in your app.
 
 ::: moniker-end
 
@@ -653,6 +653,12 @@ public partial class AccessTemplateElementPage : HeaderFooterPage
 
 In this example, the <xref:Microsoft.Maui.Controls.Label> object named `changeThemeLabel` is retrieved once the <xref:Microsoft.Maui.Controls.ControlTemplate> has been instantiated. `changeThemeLabel` can then be accessed and manipulated by the `AccessTemplateElementPage` class. The following screenshot shows that the text displayed by the <xref:Microsoft.Maui.Controls.Label> has been changed:
 
+::: moniker range=">=net-maui-11.0"
+
+The page starts with `VioletTemplate`, so the label names the template that tapping it switches to: **Teal Theme**.
+
+::: moniker-end
+
 ::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/controltemplate/get-named-element.png" alt-text="Screenshot of templated page object that's changed.":::
@@ -758,7 +764,7 @@ In this example, the root element of the <xref:Microsoft.Maui.Controls.ControlTe
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/controltemplate/viewmodel-controltemplate-net11.png" alt-text="Screenshot of three templated CardView objects that bind to a viewmodel.":::
+:::image type="content" source="media/controltemplate/viewmodel-controltemplate-net11.png" alt-text="Screenshot of templated CardView objects that bind to a viewmodel.":::
 
 ::: moniker-end
 

@@ -421,6 +421,10 @@ The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that inc
         </VisualStateGroupList>
     </Setter>
 </Style>
+...
+<Grid Style="{StaticResource DemoGridStyle}">
+    ...
+</Grid>
 ```
 
 ::: moniker-end
@@ -433,7 +437,7 @@ In this example, the implicit <xref:Microsoft.Maui.Controls.Style> targets <xref
 
 ::: moniker range=">=net-maui-11.0"
 
-In this example, the explicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.Grid> objects. When the `IsToggled` property of the bound object is `true`, the background color of a <xref:Microsoft.Maui.Controls.Grid> that consumes the style is set to deep violet. When the `IsToggled` property of the bound object becomes `false`, a <xref:Microsoft.Maui.Controls.VisualState> change is triggered, and the background color of the <xref:Microsoft.Maui.Controls.Grid> becomes gray.
+In this example, the explicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.Grid> objects, and a <xref:Microsoft.Maui.Controls.Grid> consumes it by setting its `Style` property. When the `IsToggled` property of the bound object is `true`, the background color of a <xref:Microsoft.Maui.Controls.Grid> that consumes the style is set to deep violet. When the `IsToggled` property of the bound object becomes `false`, a <xref:Microsoft.Maui.Controls.VisualState> change is triggered, and the background color of the <xref:Microsoft.Maui.Controls.Grid> becomes gray.
 
 ::: moniker-end
 
