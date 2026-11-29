@@ -253,7 +253,7 @@ When the `IsChecked` property changes, either through user or programmatic manip
         <Label x:Name="animalLabel">
             <Label.FormattedText>
                 <FormattedString>
-                    <Span Text="You have chosen:" />
+                    <Span Text="You have chosen: " />
                     <Span Text="{Binding Selection}" />
                 </FormattedString>
             </Label.FormattedText>

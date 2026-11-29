@@ -89,7 +89,7 @@ The custom control UI can be defined in the XAML file for the <xref:Microsoft.Ma
                     BackgroundColor="{Binding IconBackgroundColor, FallbackValue='Grey'}"
                    ...>
                 <Image Source="{Binding IconImageSource}"
-                       .. />
+                       ... />
             </Border>
             <Label Text="{Binding CardTitle, FallbackValue='Card Title'}"
                    ... />

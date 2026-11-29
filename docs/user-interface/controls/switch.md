@@ -67,7 +67,7 @@ In addition to the properties that <xref:Microsoft.Maui.Controls.Switch> inherit
 The properties can also be set when creating a <xref:Microsoft.Maui.Controls.Switch> in code:
 
 ```csharp
-Switch switch = new Switch { OnColor = Colors.Orange, ThumbColor = Colors.Green };
+Switch switchControl = new Switch { OnColor = Colors.Orange, ThumbColor = Colors.Green };
 ```
 
 ::: moniker-end
@@ -85,7 +85,7 @@ In addition to the properties that <xref:Microsoft.Maui.Controls.Switch> inherit
 The properties can also be set when creating a <xref:Microsoft.Maui.Controls.Switch> in code:
 
 ```csharp
-Switch switch = new Switch { OffColor = Colors.Red, OnColor = Colors.Orange, ThumbColor = Colors.Green };
+Switch switchControl = new Switch { OffColor = Colors.Red, OnColor = Colors.Orange, ThumbColor = Colors.Green };
 ```
 
 ::: moniker-end
