@@ -96,6 +96,13 @@ The following example shows how to create and render a <xref:Microsoft.Maui.Cont
 </Path>
 ```
 
+::: moniker range=">=net-maui-10.0"
+
+> [!IMPORTANT]
+> In .NET MAUI 10, and in .NET MAUI 11 before SR2, a <xref:Microsoft.Maui.Controls.Shapes.Path> whose `Data` is a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> draws nothing. The fix ships in .NET MAUI 11 SR2, and isn't available for .NET MAUI 10. Until then, draw the line with a <xref:Microsoft.Maui.Controls.Shapes.Line>, or with a <xref:Microsoft.Maui.Controls.Shapes.PathGeometry> that contains a <xref:Microsoft.Maui.Controls.Shapes.LineSegment>. For more information, see [GitHub PR #39975](https://github.com/dotnet/maui/pull/39975).
+
+::: moniker-end
+
 In this example, a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> is drawn from (10,20) to (100,130):
 
 :::image type="content" source="media/geometry/line.png" alt-text="LineGeometry.":::
@@ -103,12 +110,6 @@ In this example, a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> is drawn f
 > [!NOTE]
 > Setting the <xref:Microsoft.Maui.Controls.Shapes.Shape.Fill> property of a <xref:Microsoft.Maui.Controls.Shapes.Path> that renders a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> will have no effect, because a line has no interior.
 
-::: moniker range=">=net-maui-10.0"
-
-> [!IMPORTANT]
-> In .NET MAUI 10, and in .NET MAUI 11 before SR2, a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> isn't drawn. The fix ships in .NET MAUI 11 SR2. Until you can update, draw the line with a <xref:Microsoft.Maui.Controls.Shapes.Line>, or with a <xref:Microsoft.Maui.Controls.Shapes.PathGeometry> that contains a <xref:Microsoft.Maui.Controls.Shapes.LineSegment>. For more information, see [GitHub PR #39975](https://github.com/dotnet/maui/pull/39975).
-
-::: moniker-end
 
 ### RectangleGeometry
 
@@ -464,7 +465,7 @@ The following example shows to create and render a <xref:Microsoft.Maui.Controls
 </Path>
 ```
 
-In this example, the <xref:Microsoft.Maui.Controls.Shapes.PolyQuadraticBezierSegment> specifies two Bezier curves. The first curve is from (10,10) to (150,50) with a control point at (100,100). The second curve is from (100,100) to (15,200) with a control point at (0,100):
+In this example, the <xref:Microsoft.Maui.Controls.Shapes.PolyQuadraticBezierSegment> specifies two Bezier curves. The first curve is from (10,10) to (150,50) with a control point at (100,100). The second curve is from (150,50) to (15,200) with a control point at (0,100):
 
 ::: moniker range="<=net-maui-10.0"
 
@@ -648,6 +649,8 @@ To draw a composite geometry, set the required <xref:Microsoft.Maui.Controls.Sha
       StrokeThickness="2"
       Fill="Orange"
       Aspect="Uniform"
+      WidthRequest="200"
+      HeightRequest="200"
       HorizontalOptions="Start">
     <Path.Data>
         <GeometryGroup>
@@ -668,7 +671,7 @@ To draw a composite geometry, set the required <xref:Microsoft.Maui.Controls.Sha
 </Path>
 ```
 
-In this example, four <xref:Microsoft.Maui.Controls.Shapes.EllipseGeometry> objects with identical x-radius and y-radius coordinates, but with different center coordinates, are combined. This creates four overlapping circles, whose interiors are filled orange due to the default <xref:Microsoft.Maui.Controls.Shapes.FillRule.EvenOdd> fill rule:
+In this example, four <xref:Microsoft.Maui.Controls.Shapes.EllipseGeometry> objects with identical x-radius and y-radius coordinates, but with different center coordinates, are combined. This creates four overlapping circles, whose interiors are filled orange due to the default <xref:Microsoft.Maui.Controls.Shapes.FillRule.EvenOdd> fill rule. The `Aspect`, `WidthRequest`, and `HeightRequest` properties scale the geometry to fit a 200x200 area:
 
 ::: moniker range="<=net-maui-10.0"
 

@@ -93,15 +93,17 @@ In this example, a <xref:Microsoft.Maui.Controls.Shapes.Path> object draws a hea
 
 ::: moniker range="<=net-maui-10.0"
 
-:::image type="content" source="media/aspect.png" alt-text="Stretch shapes.":::
+:::image type="content" source="media/aspect.png" alt-text="A heart path drawn with the None, Fill, Uniform, and UniformToFill Aspect values.":::
 
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/aspect-net11.png" alt-text="Stretch shapes.":::
+:::image type="content" source="media/aspect-net11.png" alt-text="A heart path drawn with the None, Fill, Uniform, and UniformToFill Aspect values.":::
 
 ::: moniker-end
+
+The image compares the four <xref:Microsoft.Maui.Controls.Stretch> values. The XAML above uses `Uniform`.
 
 ## Draw dashed shapes
 
@@ -167,15 +169,17 @@ In this example, the red line is rounded at the start and end of the line:
 
 ::: moniker range="<=net-maui-10.0"
 
-:::image type="content" source="media/linecap.png" alt-text="Line caps.":::
+:::image type="content" source="media/linecap.png" alt-text="Lines drawn with the Flat, Square, and Round line caps.":::
 
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/linecap-net11.png" alt-text="Line caps.":::
+:::image type="content" source="media/linecap-net11.png" alt-text="Lines drawn with the Flat, Square, and Round line caps.":::
 
 ::: moniker-end
+
+The image compares the three <xref:Microsoft.Maui.Controls.Shapes.PenLineCap> values. The XAML above uses `Round`.
 
 ## Control line joins
 
@@ -201,12 +205,14 @@ In this example, the dark blue polyline has rounded joins at its vertices:
 
 ::: moniker range="<=net-maui-10.0"
 
-:::image type="content" source="media/linejoin.png" alt-text="Line joins.":::
+:::image type="content" source="media/linejoin.png" alt-text="Polylines drawn with the Miter, Bevel, and Round line joins.":::
 
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/linejoin-net11.png" alt-text="Line joins.":::
+:::image type="content" source="media/linejoin-net11.png" alt-text="Polylines drawn with the Miter, Bevel, and Round line joins.":::
 
 ::: moniker-end
+
+The image compares the three <xref:Microsoft.Maui.Controls.Shapes.PenLineJoin> values. The XAML above uses `Round`.
