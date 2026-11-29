@@ -86,7 +86,7 @@ The following example shows how to create an <xref:Microsoft.Maui.Controls.Indic
     <IndicatorView x:Name="indicatorView"
                    Grid.Row="1"
                    IndicatorColor="Gray"
-                   SelectedIndicatorColor="DarkSlateBlue"
+                   SelectedIndicatorColor="{AppThemeBinding Light=DarkSlateBlue, Dark=Lavender}"
                    HorizontalOptions="Center" />
 </Grid>
 ```
@@ -101,7 +101,7 @@ In this example, the <xref:Microsoft.Maui.Controls.IndicatorView> is rendered be
 
 ::: moniker range=">=net-maui-11.0"
 
-In this example, the <xref:Microsoft.Maui.Controls.IndicatorView> is rendered beneath the <xref:Microsoft.Maui.Controls.CarouselView>, with an indicator for each item in the <xref:Microsoft.Maui.Controls.CarouselView>. The <xref:Microsoft.Maui.Controls.IndicatorView> is populated with data by setting the `CarouselView.IndicatorView` property to the <xref:Microsoft.Maui.Controls.IndicatorView> object. Each indicator is a gray circle, while the indicator that represents the current item in the <xref:Microsoft.Maui.Controls.CarouselView> is dark slate blue.
+In this example, the <xref:Microsoft.Maui.Controls.IndicatorView> is rendered beneath the <xref:Microsoft.Maui.Controls.CarouselView>, with an indicator for each item in the <xref:Microsoft.Maui.Controls.CarouselView>. The <xref:Microsoft.Maui.Controls.IndicatorView> is populated with data by setting the `CarouselView.IndicatorView` property to the <xref:Microsoft.Maui.Controls.IndicatorView> object. Each indicator is a gray circle, while the indicator that represents the current item in the <xref:Microsoft.Maui.Controls.CarouselView> is dark slate blue in light theme and lavender in dark theme.
 
 ::: moniker-end
 
@@ -298,7 +298,7 @@ The following screenshot shows indicators rendered using a font icon:
                         <VisualState x:Name="Selected">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="DarkSlateBlue" />
+                                        Value="{AppThemeBinding Light=DarkSlateBlue, Dark=Lavender}" />
                             </VisualState.Setters>
                         </VisualState>
                     </VisualStateGroup>
@@ -338,7 +338,7 @@ In this example, the `Selected` visual state specifies that the indicator that r
 
 ::: moniker range=">=net-maui-11.0"
 
-In this example, the `Selected` visual state specifies that the indicator that represents the current position will have its `TextColor` set to dark slate blue. Otherwise the `TextColor` of the indicator will be gray:
+In this example, the `Selected` visual state specifies that the indicator that represents the current position will have its `TextColor` set to dark slate blue in light theme and lavender in dark theme. Otherwise the `TextColor` of the indicator will be gray:
 
 ::: moniker-end
 

@@ -320,7 +320,7 @@ The following XAML example has a <xref:Microsoft.Maui.Controls.ScrollView> as a 
                    FontAttributes="Bold" />
             <Label Text="by Edgar Allan Poe"
                    FontSize="13"
-                   TextColor="#5B5670" />
+                   TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}" />
         </VerticalStackLayout>
         <ScrollView x:Name="scrollView"
                     Grid.Row="1"
@@ -420,13 +420,16 @@ public class BlackCatPage : ContentPage
 {
     public BlackCatPage()
     {
+        Label authorLabel = new Label { Text = "by Edgar Allan Poe", FontSize = 13 };
+        authorLabel.SetAppThemeColor(Label.TextColorProperty, Color.FromArgb("#5B5670"), Color.FromArgb("#ADA8BF"));
+
         VerticalStackLayout header = new VerticalStackLayout
         {
             Spacing = 6,
             Children =
             {
                 new Label { Text = "The Black Cat", FontSize = 28, FontAttributes = FontAttributes.Bold },
-                new Label { Text = "by Edgar Allan Poe", FontSize = 13, TextColor = Color.FromArgb("#5B5670") }
+                authorLabel
             }
         };
 

@@ -283,7 +283,7 @@ For example, a `CardView` layout might occupy too much space for some use cases.
                            FontAttributes="Bold" />
                     <Label Text="{TemplateBinding CardDescription}"
                            FontSize="14"
-                           TextColor="#5B5670" />
+                           TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}" />
                 </VerticalStackLayout>
             </Grid>
         </ControlTemplate>
