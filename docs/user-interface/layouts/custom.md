@@ -1,12 +1,20 @@
 ---
 title: "Custom layouts"
 description: "Learn how to create a custom layout to organize page content using a layout that isn't provided by .NET MAUI."
-ms.date: 01/26/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Custom layouts
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-customlayouts/)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the CustomLayoutDemos sample, which adds its own styling, such as fonts, a page header, and a card around each layout. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
+
+::: moniker-end
 
 .NET Multi-platform App UI (.NET MAUI) defines multiple layouts classes that each arrange their children in a different way. A layout can be thought of as list of views with rules and properties that define how to arrange those views within the layout. Examples of layouts include <xref:Microsoft.Maui.Controls.Grid>, <xref:Microsoft.Maui.Controls.AbsoluteLayout>, and <xref:Microsoft.Maui.Controls.VerticalStackLayout>.
 
@@ -46,6 +54,7 @@ sequenceDiagram
     XV->>BV: DesiredSize
     Note over BV: Internal processing
     BV->>P: Size
+
 ``` -->
 
 All .NET MAUI layouts have a single backing view on each platform:
@@ -290,6 +299,8 @@ The `ArrangeChildren` method enumerates through all the visible children in the 
 
 The `HorizontalWrapLayout` class can be consumed by placing it in a <xref:Microsoft.Maui.Controls.Page> derived type:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -316,9 +327,51 @@ The `HorizontalWrapLayout` class can be consumed by placing it in a <xref:Micros
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
+             x:Class="CustomLayoutDemos.Views.HorizontalWrapLayoutPage"
+             Title="Horizontal wrap layout">
+    <ScrollView Margin="20">
+        <layouts:HorizontalWrapLayout Spacing="20">
+            <Image Source="sunrise_over_mountains.png"
+                   WidthRequest="150" />
+            <Image Source="fox.png"
+                   WidthRequest="150" />
+            <Image Source="watermelon.png"
+                   WidthRequest="150" />
+            <Image Source="desert_island.png"
+                   WidthRequest="150" />
+            <Image Source="panda.png"
+                   WidthRequest="150" />
+            <Image Source="pizza.png"
+                   WidthRequest="150" />
+            <!-- More images go here -->
+        </layouts:HorizontalWrapLayout>
+    </ScrollView>
+</ContentPage>
+```
+
+::: moniker-end
+
 Controls can be added to the `HorizontalWrapLayout` as required. In this example, when the page containing the `HorizontalWrapLayout` appears, the <xref:Microsoft.Maui.Controls.Image> controls are displayed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/custom-layout/horizontal-wrap-layout-2-column.png" alt-text="Screenshot of the horizontal wrap layout on a Mac with two columns.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/custom-layout/horizontal-wrap-layout-2-column-net11.png" alt-text="Screenshot of the horizontal wrap layout on a Mac with two columns.":::
+
+::: moniker-end
 
 The number of columns in each row depends on the image size, the width of the page, and the number of pixels per device-independent unit:
 
@@ -436,6 +489,8 @@ Then, when the app renders a <xref:Microsoft.Maui.Controls.Grid> it will use the
 
 The following example shows a <xref:Microsoft.Maui.Controls.Grid> that sets the `Grid.Row` attached property in child views, but doesn't set the <xref:Microsoft.Maui.Controls.Grid.RowDefinitions> property:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <Grid Margin="20">
     <Label Text="This page demonstrates replacing the LayoutManager for an existing layout type." />
@@ -450,6 +505,41 @@ The following example shows a <xref:Microsoft.Maui.Controls.Grid> that sets the 
 </Grid>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Grid Margin="20">
+    <Label Text="This page demonstrates replacing the LayoutManager for an existing layout type."
+           FontSize="14" />
+    <Label Grid.Row="1"
+           Text="In this case, it's a LayoutManager for Grid which automatically adds enough rows to accommodate the rows specified in the child views' attached properties."
+           FontSize="14" />
+    <Label Grid.Row="2"
+           Text="Notice that the Grid doesn't explicitly specify a RowDefinitions collection."
+           FontSize="14" />
+    <Label Grid.Row="3"
+           Text="In MauiProgram.cs, an instance of an ILayoutManagerFactory has been added that replaces the default GridLayoutManager. The custom manager will automatically add the necessary RowDefinitions at runtime."
+           FontSize="14" />
+    <Label Grid.Row="5"
+           Text="We can even skip some rows, and it will add the intervening ones for us (notice the gap between the previous label and this one)."
+           FontSize="14" />
+</Grid>
+```
+
+::: moniker-end
+
 The layout manager factory uses the custom layout manager to ensure that the <xref:Microsoft.Maui.Controls.Grid> in this example displays correctly, despite the <xref:Microsoft.Maui.Controls.Grid.RowDefinitions> property not being set:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/custom-layout/layout-manager-factory.png" alt-text="Screenshot of a Grid customized by using a layout manager factory.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/custom-layout/layout-manager-factory-net11.png" alt-text="Screenshot of a Grid customized by using a layout manager factory.":::
+
+::: moniker-end
