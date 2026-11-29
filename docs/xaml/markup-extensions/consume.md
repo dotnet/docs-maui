@@ -1,12 +1,20 @@
 ---
 title: "Consume XAML markup extensions"
 description: ".NET MAUI XAML markup extensions enhance the power and flexibility of XAML by allowing element attributes to be set from a variety of sources."
-ms.date: 01/27/2025
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Consume XAML markup extensions
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/xaml-markupextensions)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the MarkupExtensions sample, which adds its own styling, such as a page header, rounded surface cards, and fonts. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 .NET Multi-platform App UI (.NET MAUI) XAML markup extensions help enhance the power and flexibility of XAML by allowing element attributes to be set from a variety of sources.
 
@@ -57,6 +65,8 @@ static class AppConstants
 
 The following XAML demonstrates the most verbose approach to instantiating the <xref:Microsoft.Maui.Controls.Xaml.StaticExtension> class between `Label.FontSize` property-element tags:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -74,6 +84,31 @@ The following XAML demonstrates the most verbose approach to instantiating the <
     </StackLayout>
 </ContentPage>
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             xmlns:local="clr-namespace:MarkupExtensions"
+             x:Class="MarkupExtensions.StaticDemoPage"
+             Title="Static members">
+    <StackLayout Margin="10, 0"
+                 Spacing="12">
+        <Label Text="Label No. 1">
+            <Label.FontSize>
+                <x:StaticExtension Member="local:AppConstants.NormalFontSize" />
+            </Label.FontSize>
+        </Label>
+        ···
+    </StackLayout>
+</ContentPage>
+```
+
+::: moniker-end
 
 The XAML parser also allows the <xref:Microsoft.Maui.Controls.Xaml.StaticExtension> class to be abbreviated as `x:Static`:
 
@@ -112,6 +147,8 @@ This is the most common form of the `x:Static` markup extension.
 
 The root tag of the XAML example also contains an XML namespace declaration for the .NET `System` namespace. This allows the <xref:Microsoft.Maui.Controls.Label> font size to be set to the static field `Math.PI`. That results in rather small text, so the `Scale` property is set to `Math.E`:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <Label Text="&#x03C0; &#x00D7; E sized text"
        FontSize="{x:Static sys:Math.PI}"
@@ -119,15 +156,41 @@ The root tag of the XAML example also contains an XML namespace declaration for 
        HorizontalOptions="Center" />
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Label Text="&#x03C0; &#x00D7; E sized text"
+       FontSize="{x:Static sys:Math.PI}"
+       Scale="{x:Static sys:Math.E}"
+       HorizontalOptions="Center"
+       Margin="0,12" />
+```
+
+::: moniker-end
+
 The following screenshot shows the XAML output:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/consume/staticdemo.png" alt-text="x:Static demo.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/consume/staticdemo-net11.png" alt-text="x:Static demo.":::
+
+::: moniker-end
 
 ## x:Reference markup extension
 
 The `x:Reference` markup extension is supported by the <xref:Microsoft.Maui.Controls.Xaml.ReferenceExtension> class. The class has a single property named `Name` of type `string` that you set to the name of an element on the page that has been given a name with `x:Name`. This `Name` property is the content property of <xref:Microsoft.Maui.Controls.Xaml.ReferenceExtension>, so `Name=` is not required when `x:Reference` appears in curly braces. The `x:Reference` markup extension is used exclusively with data bindings. For more information about data bindings, see [Data binding](~/fundamentals/data-binding/index.md).
 
 The following XAML example shows two uses of `x:Reference` with data bindings, the first where it's used to set the `Source` property of the `Binding` object, and the second where it's used to set the `BindingContext` property for two data bindings:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -156,11 +219,57 @@ The following XAML example shows two uses of `x:Reference` with data bindings, t
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarkupExtensions.ReferenceDemoPage"
+             x:Name="page"
+             Title="Element references">
+    <StackLayout Margin="10, 0"
+                 Spacing="24">
+        <Label x:DataType="ContentPage"
+               Text="{Binding Source={x:Reference page},
+                              StringFormat='The type of this page is {0}'}"
+               FontSize="15"
+               VerticalOptions="Center"
+               HorizontalTextAlignment="Center" />
+        <Slider x:Name="slider"
+                Maximum="360"
+                VerticalOptions="Center" />
+        <!-- The margin gives the label a fixed area to turn in without covering the slider. -->
+        <Label x:DataType="Slider"
+               BindingContext="{x:Reference slider}"
+               Text="{Binding Value, StringFormat='{0:F0}&#x00B0; rotation'}"
+               Rotation="{Binding Value}"
+               FontSize="24"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               Margin="0,80" />
+    </StackLayout>
+</ContentPage>
+```
+
+::: moniker-end
+
 In this example, both `x:Reference` expressions use the abbreviated version of the <xref:Microsoft.Maui.Controls.Xaml.ReferenceExtension> class name and eliminate the `Name=` part of the expression. In the first example, the `x:Reference` markup extension is embedded in the `Binding` markup extension and the `Source` and `StringFormat` properties are separated by commas.
 
 The following screenshot shows the XAML output:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/consume/referencedemo.png" alt-text="x:Reference demo.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/consume/referencedemo-net11.png" alt-text="x:Reference demo.":::
+
+::: moniker-end
 
 ## x:Type markup extension
 
@@ -169,6 +278,8 @@ The `x:Type` markup extension is the XAML equivalent of the C# [`typeof`](/dotne
 The `x:Type` markup extension is commonly used with the `x:Array` markup extension. For more information, see [x:Array markup extension](#xarray-markup-extension).
 
 The following XAML example demonstrates using the `x:Type` markup extension to instantiate .NET MAUI objects and add them to a <xref:Microsoft.Maui.Controls.StackLayout>. The XAML consists of three <xref:Microsoft.Maui.Controls.Button> elements with their `Command` properties set to a `Binding` and the `CommandParameter` properties set to types of three .NET MAUI views:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -198,6 +309,43 @@ The following XAML example demonstrates using the `x:Type` markup extension to i
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MarkupExtensions"
+             x:Class="MarkupExtensions.TypeDemoPage"
+             Title="Types"
+             x:DataType="local:TypeDemoPage">
+    <ScrollView>
+        <StackLayout x:Name="stackLayout"
+                     Padding="10, 0"
+                     Spacing="12">
+            <Button Text="Create a Slider"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Command="{Binding CreateCommand}"
+                    CommandParameter="{x:Type Slider}" />
+            <Button Text="Create a Stepper"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Command="{Binding CreateCommand}"
+                    CommandParameter="{x:Type Stepper}" />
+            <Button Text="Create a Switch"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Command="{Binding CreateCommand}"
+                    CommandParameter="{x:Type Switch}" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
+```
+
+::: moniker-end
+
 The code-behind file defines and initializes the `CreateCommand` property:
 
 ```csharp
@@ -223,7 +371,17 @@ public partial class TypeDemoPage : ContentPage
 
 When a <xref:Microsoft.Maui.Controls.Button> is pressed a new instance of the `CommandParameter` argument is created and added to the <xref:Microsoft.Maui.Controls.StackLayout>. The three <xref:Microsoft.Maui.Controls.Button> objects then share the page with dynamically created views:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/consume/typedemo.png" alt-text="x:Type demo.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/consume/typedemo-net11.png" alt-text="x:Type demo.":::
+
+::: moniker-end
 
 Generic types can be specified with the `x:Type` markup extension by specifying the generic constraint as a prefixed string argument in parentheses:
 
@@ -252,7 +410,19 @@ The `x:Array` markup extension enables you to define an array in markup. It is s
 
 The `x:Array` markup extension itself never appears in curly braces. Instead, `x:Array` start and end tags delimit the list of items.
 
+::: moniker range="<=net-maui-10.0"
+
 The following XAML example shows how to use `x:Array` to add items to a <xref:Microsoft.Maui.Controls.ListView> by setting the `ItemsSource` property to an array:
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+The following XAML example shows how to use `x:Array` to add items to a <xref:Microsoft.Maui.Controls.CollectionView> by setting the `ItemsSource` property to an array:
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -293,9 +463,78 @@ The following XAML example shows how to use `x:Array` to add items to a <xref:Mi
 </ContentPage>  
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarkupExtensions.ArrayDemoPage"
+             Title="Arrays">
+    <CollectionView SelectionMode="Single"
+                    Margin="10">
+        <CollectionView.ItemsSource>
+            <x:Array Type="{x:Type Color}">
+                <Color>Aqua</Color>
+                <Color>Black</Color>
+                <Color>Blue</Color>
+                <Color>Fuchsia</Color>
+                <Color>Gray</Color>
+                <Color>Green</Color>
+                <Color>Lime</Color>
+                <Color>Maroon</Color>
+                <Color>Navy</Color>
+                <Color>Olive</Color>
+                <Color>Pink</Color>
+                <Color>Purple</Color>
+                <Color>Red</Color>
+                <Color>Silver</Color>
+                <Color>Teal</Color>
+                <Color>White</Color>
+                <Color>Yellow</Color>
+            </x:Array>
+        </CollectionView.ItemsSource>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="Color">
+                <!-- The outline keeps the Black and White swatches visible in both themes. -->
+                <Border Margin="3"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="{AppThemeBinding Light=#948EA8, Dark=#6E6982}">
+                    <BoxView Color="{Binding}"
+                             HeightRequest="40" />
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, the <xref:Microsoft.Maui.Controls.ViewCell> creates a simple <xref:Microsoft.Maui.Controls.BoxView> for each color entry:
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the <xref:Microsoft.Maui.Controls.DataTemplate> creates a <xref:Microsoft.Maui.Controls.BoxView>, framed by a <xref:Microsoft.Maui.Controls.Border>, for each color entry:
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/consume/arraydemo.png" alt-text="x:Array demo.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/consume/arraydemo-net11.png" alt-text="x:Array demo.":::
+
+::: moniker-end
 
 > [!NOTE]
 > When defining arrays of common types like strings or numbers, use the XAML language primitives tags listed in [Pass arguments](~/xaml/pass-arguments.md).
@@ -305,6 +544,8 @@ In this example, the <xref:Microsoft.Maui.Controls.ViewCell> creates a simple <x
 The `x:Null` markup extension is supported by the <xref:Microsoft.Maui.Controls.Xaml.NullExtension> class. It has no properties and is simply the XAML equivalent of the C# [`null`](/dotnet/csharp/language-reference/keywords/null/) keyword.
 
 The following XAML example shows how to use the `x:Null` markup extension:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -329,9 +570,50 @@ The following XAML example shows how to use the `x:Null` markup extension:
 </ContentPage>      
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarkupExtensions.NullDemoPage"
+             Title="Null values">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="48" />
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <!-- This style replaces the app's implicit Label style, so it sets the theme text color too. -->
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#17151F, Dark=#F4F2FA}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <StackLayout Padding="10, 0">
+        <Label Text="Text 1" />
+        <Label Text="Text 2" />
+        <Label Text="Text 3"
+               FontFamily="{x:Null}" />
+        <Label Text="Text 4" />
+        <Label Text="Text 5" />
+    </StackLayout>
+</ContentPage>      
+```
+
+::: moniker-end
+
 In this example, an implicit <xref:Microsoft.Maui.Controls.Style> is defined for <xref:Microsoft.Maui.Controls.Label> that includes a <xref:Microsoft.Maui.Controls.Setter> that sets the `FontFamily` property to a specific font. However, the third <xref:Microsoft.Maui.Controls.Label> avoids using the font defined in the implicit style by setting its `FontFamily` to `x:Null`:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/consume/nulldemo.png" alt-text="x:Null demo.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/consume/nulldemo-net11.png" alt-text="x:Null demo.":::
+
+::: moniker-end
 
 ## DataTemplate markup extension
 
