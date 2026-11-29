@@ -223,7 +223,17 @@ In this example, <xref:Microsoft.Maui.Controls.RadioButton> objects are implicit
 
 ::: moniker-end
 
+::: moniker range="<=net-maui-10.0"
+
 On Android, <xref:Microsoft.Maui.Controls.RadioButton> objects will display a string-based representation of the <xref:Microsoft.Maui.Controls.View> object that's been set as content.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+The previous screenshot is from iOS. On Android, <xref:Microsoft.Maui.Controls.RadioButton> objects display a string-based representation of the <xref:Microsoft.Maui.Controls.View> object that's been set as content.
+
+::: moniker-end
 
 > [!NOTE]
 > When a <xref:Microsoft.Maui.Controls.ControlTemplate> is applied to a <xref:Microsoft.Maui.Controls.RadioButton>, a <xref:Microsoft.Maui.Controls.View> can be assigned to the `RadioButton.Content` property on all platforms. For more information, see [Redefine RadioButton appearance](#redefine-radiobutton-appearance).
