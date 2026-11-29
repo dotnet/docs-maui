@@ -1,13 +1,21 @@
 ---
 title: "RefreshView"
 description: "The .NET MAUI RefreshView is a container control that provides pull to refresh functionality for scrollable content."
-ms.date: 08/14/2026
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 no-loc: [RefreshView]
 ---
 
 # RefreshView
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-refreshview)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the RefreshViewDemo sample, which adds its own styling, such as fonts, accent colors, and a surface around each example. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.RefreshView> is a container control that provides pull to refresh functionality for scrollable content. Therefore, the child of a <xref:Microsoft.Maui.Controls.RefreshView> must be a scrollable control, such as <xref:Microsoft.Maui.Controls.ScrollView>, <xref:Microsoft.Maui.Controls.CollectionView>, or <xref:Microsoft.Maui.Controls.ListView>.
 
@@ -43,6 +51,8 @@ To add a <xref:Microsoft.Maui.Controls.RefreshView> to a page, create a <xref:Mi
 
 The following example shows how to instantiate a <xref:Microsoft.Maui.Controls.RefreshView> in XAML:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage ...
              xmlns:local="clr-namespace:RefreshViewDemo"
@@ -63,6 +73,36 @@ The following example shows how to instantiate a <xref:Microsoft.Maui.Controls.R
     </RefreshView>
 </ContentPage>
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage ...
+             xmlns:local="clr-namespace:RefreshViewDemo"
+             x:DataType="local:MainPageViewModel">
+    <ContentPage.BindingContext>
+        <local:MainPageViewModel />
+    </ContentPage.BindingContext>             
+    <RefreshView IsRefreshing="{Binding IsRefreshing}"
+                 Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <FlexLayout WidthRequest="312"
+                        HorizontalOptions="Center"
+                        Direction="Row"
+                        Wrap="Wrap"
+                        AlignItems="Center"
+                        AlignContent="Start"
+                        Padding="0,8"
+                        BindableLayout.ItemsSource="{Binding Items}"
+                        BindableLayout.ItemTemplate="{StaticResource ColorItemTemplate}" />
+        </ScrollView>
+    </RefreshView>
+</ContentPage>
+```
+
+::: moniker-end
 
 A <xref:Microsoft.Maui.Controls.RefreshView> can also be created in code:
 
@@ -88,7 +128,17 @@ The value of the `RefreshView.IsRefreshing` property indicates the current state
 
 When the user initiates a refresh, the <xref:System.Windows.Input.ICommand> defined by the `Command` property is executed, which should refresh the items being displayed. A refresh visualization is shown while the refresh occurs, which consists of an animated progress circle. The following screenshot shows the progress circle on iOS:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/refreshview/default-progress-circle.png" alt-text="Screenshot of a RefreshView refreshing data.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/refreshview/default-progress-circle-net11.png" alt-text="Screenshot of a RefreshView refreshing data.":::
+
+::: moniker-end
 
 > [!NOTE]
 > Manually setting the `IsRefreshing` property to `true` will trigger the refresh visualization, and will execute the <xref:System.Windows.Input.ICommand> defined by the `Command` property.
@@ -104,7 +154,17 @@ In addition to the properties that <xref:Microsoft.Maui.Controls.RefreshView> in
 
 The following Android screenshot shows a <xref:Microsoft.Maui.Controls.RefreshView> with the `RefreshColor` property:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/refreshview/teal-progress-circle.png" alt-text="Screenshot of a RefreshView with a teal progress circle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/refreshview/teal-progress-circle-net11.png" alt-text="Screenshot of a RefreshView with a teal progress circle.":::
+
+::: moniker-end
 
 In addition, the `BackgroundColor` property can be set to a <xref:Microsoft.Maui.Graphics.Color> that represents the background color of the progress circle.
 
