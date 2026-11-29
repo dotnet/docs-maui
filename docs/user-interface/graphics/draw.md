@@ -1,7 +1,8 @@
 ---
 title: "Draw graphical objects"
 description: ".NET MAUI graphics enables you to draw graphical objects on a canvas."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Draw graphical objects
@@ -31,7 +32,17 @@ canvas.DrawLine(10, 10, 90, 100);
 
 In this example, a red diagonal line is drawn from (10,10) to (90,100):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/line.png" alt-text="Screenshot of a red line.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/line-net11.png" alt-text="Screenshot of a red line.":::
+
+::: moniker-end
 
 > [!NOTE]
 > There's also a <xref:Microsoft.Maui.Graphics.ICanvas.DrawLine%2A> overload that takes two <xref:Microsoft.Maui.Graphics.PointF> arguments.
@@ -47,7 +58,17 @@ canvas.DrawLine(10, 10, 90, 100);
 
 In this example, a red dashed diagonal line is drawn from (10,10) to (90,100):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/dashed-line.png" alt-text="Screenshot of a dashed red line.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/dashed-line-net11.png" alt-text="Screenshot of a dashed red line.":::
+
+::: moniker-end
 
 For more information about dashed lines, see [Draw dashed objects](#draw-dashed-objects).
 
@@ -65,7 +86,17 @@ canvas.DrawEllipse(10, 10, 100, 50);
 
 In this example, a red ellipse with dimensions 100x50 is drawn at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/ellipse.png" alt-text="Screenshot of a red ellipse.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/ellipse-net11.png" alt-text="Screenshot of a red ellipse.":::
+
+::: moniker-end
 
 To draw a circle, make the `width` and `height` arguments to the <xref:Microsoft.Maui.Graphics.ICanvas.DrawEllipse%2A> method equal:
 
@@ -77,7 +108,17 @@ canvas.DrawEllipse(10, 10, 100, 100);
 
 In this example, a red circle with dimensions 100x100 is drawn at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/circle.png" alt-text="Screenshot of a red circle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/circle-net11.png" alt-text="Screenshot of a red circle.":::
+
+::: moniker-end
 
 > [!NOTE]
 > Circles can also be drawn with the <xref:Microsoft.Maui.Graphics.CanvasExtensions.DrawCircle%2A> method.
@@ -93,7 +134,17 @@ canvas.FillEllipse(10, 10, 150, 50);
 
 In this example, a red filled ellipse with dimensions 150x50 is drawn at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/filled-ellipse.png" alt-text="Screenshot of a red filled ellipse.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/filled-ellipse-net11.png" alt-text="Screenshot of a red filled ellipse.":::
+
+::: moniker-end
 
 The <xref:Microsoft.Maui.Graphics.ICanvas.FillColor> property of the <xref:Microsoft.Maui.Graphics.ICanvas> object must be set to a <xref:Microsoft.Maui.Graphics.Color> before invoking the <xref:Microsoft.Maui.Graphics.ICanvas.FillEllipse%2A> method.
 
@@ -116,7 +167,17 @@ canvas.DrawRectangle(10, 10, 100, 50);
 
 In this example, a dark blue rectangle with dimensions 100x50 is drawn at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/rectangle.png" alt-text="Screenshot of a dark blue rectangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/rectangle-net11.png" alt-text="Screenshot of a dark blue rectangle.":::
+
+::: moniker-end
 
 To draw a square, make the `width` and `height` arguments to the <xref:Microsoft.Maui.Graphics.ICanvas.DrawRectangle%2A> method equal:
 
@@ -128,7 +189,17 @@ canvas.DrawRectangle(10, 10, 100, 100);
 
 In this example, a dark blue square with dimensions 100x100 is drawn at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/square.png" alt-text="Screenshot of a dark blue square.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/square-net11.png" alt-text="Screenshot of a dark blue square.":::
+
+::: moniker-end
 
 For information about drawing a dashed rectangle, see [Draw dashed objects](#draw-dashed-objects).
 
@@ -141,7 +212,17 @@ canvas.FillRectangle(10, 10, 100, 50);
 
 In this example, a dark blue filled rectangle with dimensions 100x50 is drawn at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/filled-rectangle.png" alt-text="Screenshot of a dark blue filled rectangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/filled-rectangle-net11.png" alt-text="Screenshot of a dark blue filled rectangle.":::
+
+::: moniker-end
 
 The <xref:Microsoft.Maui.Graphics.ICanvas.FillColor> property of the <xref:Microsoft.Maui.Graphics.ICanvas> object must be set to a <xref:Microsoft.Maui.Graphics.Color> before invoking the <xref:Microsoft.Maui.Graphics.ICanvas.FillRectangle%2A> method.
 
@@ -162,7 +243,17 @@ canvas.DrawRoundedRectangle(10, 10, 100, 50, 12);
 
 In this example, a green rectangle with rounded corners and dimensions 100x50 is drawn at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/rounded-rectangle.png" alt-text="Screenshot of a green rounded rectangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/rounded-rectangle-net11.png" alt-text="Screenshot of a green rounded rectangle.":::
+
+::: moniker-end
 
 For information about drawing a dashed rounded rectangle, see [Draw dashed objects](#draw-dashed-objects).
 
@@ -175,7 +266,17 @@ canvas.FillRoundedRectangle(10, 10, 100, 50, 12);
 
 In this example, a green filled rectangle with rounded corners and dimensions 100x50 is drawn at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/filled-rounded-rectangle.png" alt-text="Screenshot of a green filled rounded rectangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/filled-rounded-rectangle-net11.png" alt-text="Screenshot of a green filled rounded rectangle.":::
+
+::: moniker-end
 
 The <xref:Microsoft.Maui.Graphics.ICanvas.FillColor> property of the <xref:Microsoft.Maui.Graphics.ICanvas> object must be set to a <xref:Microsoft.Maui.Graphics.Color> before invoking the <xref:Microsoft.Maui.Graphics.ICanvas.FillRoundedRectangle%2A> method.
 
@@ -196,7 +297,17 @@ canvas.DrawArc(10, 10, 100, 100, 0, 180, true, false);
 
 In this example, a teal arc of dimensions 100x100 is drawn at (10,10). The arc is drawn in a clockwise direction from 0 degrees to 180 degrees, and isn't closed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/arc.png" alt-text="Screenshot of a teal arc.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/arc-net11.png" alt-text="Screenshot of a teal arc.":::
+
+::: moniker-end
 
 For information about drawing a dashed arc, see [Draw dashed objects](#draw-dashed-objects).
 
@@ -209,7 +320,17 @@ canvas.FillArc(10, 10, 100, 100, 0, 180, true);
 
 In this example, a filled teal arc of dimensions 100x100 is drawn at (10,10). The arc is drawn in a clockwise direction from 0 degrees to 180 degrees, and is closed automatically:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/filled-arc.png" alt-text="Screenshot of a filled teal arc.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/filled-arc-net11.png" alt-text="Screenshot of a filled teal arc.":::
+
+::: moniker-end
 
 The <xref:Microsoft.Maui.Graphics.ICanvas.FillColor> property of the <xref:Microsoft.Maui.Graphics.ICanvas> object must be set to a <xref:Microsoft.Maui.Graphics.Color> before invoking the <xref:Microsoft.Maui.Graphics.ICanvas.FillArc%2A> method.
 
@@ -255,7 +376,17 @@ canvas.DrawPath(path);
 
 In this example, a closed green triangle is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/path.png" alt-text="Screenshot of a closed green triangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/path-net11.png" alt-text="Screenshot of a closed green triangle.":::
+
+::: moniker-end
 
 A filled path can be drawn with the <xref:Microsoft.Maui.Graphics.ICanvas.FillPath%2A>, which also requires a <xref:Microsoft.Maui.Graphics.PathF> argument:
 
@@ -270,7 +401,17 @@ canvas.FillPath(path);
 
 In this example, a filled slate blue triangle is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/filled-path.png" alt-text="Screenshot of a filled slate blue triangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/filled-path-net11.png" alt-text="Screenshot of a filled slate blue triangle.":::
+
+::: moniker-end
 
 The <xref:Microsoft.Maui.Graphics.ICanvas.FillColor> property of the <xref:Microsoft.Maui.Graphics.ICanvas> object must be set to a <xref:Microsoft.Maui.Graphics.Color> before invoking the <xref:Microsoft.Maui.Graphics.ICanvas.FillPath%2A> method.
 
@@ -303,7 +444,17 @@ if (image != null)
 
 In this example, an image is retrieved from the assembly and loaded as a stream. It's then drawn at actual size at (10,10):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/image.png" alt-text="Screenshot of an image.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/image-net11.png" alt-text="Screenshot of an image.":::
+
+::: moniker-end
 
 > [!IMPORTANT]
 > Loading an image that's embedded in an assembly requires the image to have its build action set to **Embedded Resource** rather than **MauiImage**.
@@ -337,7 +488,17 @@ canvas.DrawString("This text has a shadow.", 20, 200, 300, 100, HorizontalAlignm
 
 In this example, strings with different appearance and alignment options are displayed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/string.png" alt-text="Screenshot of strings using different alignment options.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/string-net11.png" alt-text="Screenshot of strings using different alignment options.":::
+
+::: moniker-end
 
 > [!NOTE]
 > The <xref:Microsoft.Maui.Graphics.ICanvas.DrawString%2A> overloads also enable truncation and line spacing to be specified.
@@ -365,7 +526,17 @@ canvas.DrawText(attributedText, 10, 10, 400, 400);
 
 In this example, markdown is converted to attributed text and displayed with the correct styling:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/text.png" alt-text="Screenshot of correctly rendered markdown.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/text-net11.png" alt-text="Screenshot of correctly rendered markdown.":::
+
+::: moniker-end
 
 > [!IMPORTANT]
 > Drawing attributed text requires you to have added the `Microsoft.Maui.Graphics.Text.Markdig` NuGet package to your project.
@@ -392,7 +563,17 @@ canvas.DrawPath(path);
 
 In this example, the stroke and fill colors for a <xref:Microsoft.Maui.Graphics.PathF> object are specified. The filled circle is drawn, then the outline stroke of the circle:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/circle-outlined.png" alt-text="Screenshot of a circle drawn with fill and stroke.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/circle-outlined-net11.png" alt-text="Screenshot of a circle drawn with fill and stroke.":::
+
+::: moniker-end
 
 > [!WARNING]
 > Calling a draw method before a fill method will result in an incorrect z-order. The fill will be drawn over the stroke, and the stroke won't be visible.
@@ -423,7 +604,17 @@ canvas.FillRoundedRectangle(210, 10, 90, 100, 25);
 
 In these examples, shadows whose light sources are in different positions are added to the filled objects, with identical amounts of blur:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/shadow.png" alt-text="Screenshot of a objects drawn with shadows.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/shadow-net11.png" alt-text="Screenshot of a objects drawn with shadows.":::
+
+::: moniker-end
 
 ## Draw dashed objects
 
@@ -440,7 +631,17 @@ canvas.DrawRectangle(10, 10, 90, 100);
 
 In this example, a square with a regular dashed stroke is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/dashed-square1.png" alt-text="Screenshot of a regular dashed square.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/dashed-square1-net11.png" alt-text="Screenshot of a regular dashed square.":::
+
+::: moniker-end
 
 The following example shows how to draw a dashed square, using an irregular dash:
 
@@ -453,7 +654,17 @@ canvas.DrawRectangle(10, 10, 90, 100);
 
 In this example, a square with an irregular dashed stroke is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/dashed-square2.png" alt-text="Screenshot of an irregular dashed square.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/dashed-square2-net11.png" alt-text="Screenshot of an irregular dashed square.":::
+
+::: moniker-end
 
 ## Control line ends
 
@@ -540,7 +751,17 @@ if (image != null)
 
 In this example, the image is clipped using a <xref:Microsoft.Maui.Graphics.PathF> object that defines a circle that's centered at (100,90) with a radius of 80. The result is that only the part of the image within the circle is visible:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/clippath.png" alt-text="Screenshot of an image that's been clipped with the ClipPath method.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/clippath-net11.png" alt-text="Screenshot of an image that's been clipped with the ClipPath method.":::
+
+::: moniker-end
 
 > [!IMPORTANT]
 > The <xref:Microsoft.Maui.Graphics.ICanvas.ClipPath%2A> method has an overload that enables a <xref:Microsoft.Maui.Graphics.WindingMode> to be specified, which sets the fill algorithm that's used when clipping. For more information, see [Winding modes](windingmodes.md).
@@ -568,4 +789,14 @@ if (image != null)
 
 In this example, the area defined by the rectangle that's specified by the arguments supplied to the <xref:Microsoft.Maui.Graphics.ICanvas.SubtractFromClip%2A> method is clipped from the image. The result is that only the parts of the image outside the rectangle are visible:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/draw/subtractfromclip.png" alt-text="Screenshot of an image that's been clipped with the SubtractFromClip method.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/draw/subtractfromclip-net11.png" alt-text="Screenshot of an image that's been clipped with the SubtractFromClip method.":::
+
+::: moniker-end
