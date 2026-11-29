@@ -387,6 +387,8 @@ public class BlackCatPage : ContentPage
 
         ScrollView scrollView = new ScrollView();
         scrollView.Content = stackLayout;
+
+        Button button = new Button { Text = "Scroll to end" };
         // ...
 
         Title = "ScrollView as a child layout demo";
@@ -438,6 +440,8 @@ public class BlackCatPage : ContentPage
 
         ScrollView scrollView = new ScrollView();
         scrollView.Content = stackLayout;
+
+        Button button = new Button { Text = "Scroll to end" };
         // ...
 
         Title = "The Black Cat in code";
