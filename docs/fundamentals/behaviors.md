@@ -12,7 +12,7 @@ ms.date: 11/29/2024
 
 Behaviors can be used to add different functionality to UI controls, such as:
 
-- Input validations. Behaviors can be used with input controls to ensure the data is valid. For example, you might write a behavior for an <xref:Microsoft.Maui.Controls.Entry> to ensure that a phone number of email address is in the correct format.
+- Input validations. Behaviors can be used with input controls to ensure the data is valid. For example, you might write a behavior for an <xref:Microsoft.Maui.Controls.Entry> to ensure that a phone number or email address is in the correct format.
 - Enhancing the UI. Behaviors can be used to enhance UI controls in your app. For example, you might write a behavior for a <xref:Microsoft.Maui.Controls.Button> to make it shake when it's clicked, or change color.
 - Runtime responses. Behaviors can be used to make controls react to different situations. For example, you might automatically save user input in an <xref:Microsoft.Maui.Controls.Entry> when a user finishes typing.
 
@@ -308,7 +308,7 @@ The following code example shows an *explicit* style for the `NumericValidationS
 The <xref:Microsoft.Maui.Controls.Style> can be applied to an <xref:Microsoft.Maui.Controls.Entry> by setting its <xref:Microsoft.Maui.Controls.NavigableElement.Style> property to the style using the [`StaticResource`](xref:Microsoft.Maui.Controls.Xaml.StaticResourceExtension) markup extension:
 
 ```xaml
-<Entry Placeholder="Enter a System.Double" Style="{StaticResource NumericValidationStyle}">
+<Entry Placeholder="Enter a System.Double" Style="{StaticResource NumericValidationStyle}" />
 ```
 
 For more information about styles, see [Styles](~/user-interface/styles/xaml.md).
@@ -479,7 +479,7 @@ The equivalent <xref:Microsoft.Maui.Controls.Image> in C# is shown in the follow
 
 ```csharp
 Image image = new Image { Source = "dotnet_bot.png", HeightRequest = 200, HorizontalOptions = LayoutOptions.Center };
-image.Behaviors.Add(new TintColorBehavior());
+image.Behaviors.Add(new TintColorBehavior { TintColor = Colors.Red });
 ```
 
 The following screenshot shows the platform behavior tinting an image:

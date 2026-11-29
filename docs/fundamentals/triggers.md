@@ -117,7 +117,7 @@ An <xref:Microsoft.Maui.Controls.EventTrigger> only requires an `Event` property
 </EventTrigger>
 ```
 
-In this example, there are no <xref:Microsoft.Maui.Controls.Setter> elements. Instead, there's a `NumericalValidationTriggerAction` object.
+In this example, there are no <xref:Microsoft.Maui.Controls.Setter> elements. Instead, there's a `NumericValidationTriggerAction` object.
 
 > [!NOTE]
 > Event triggers don't support <xref:Microsoft.Maui.Controls.TriggerBase.EnterActions> and <xref:Microsoft.Maui.Controls.TriggerBase.ExitActions>.

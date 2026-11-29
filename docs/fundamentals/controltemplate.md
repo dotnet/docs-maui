@@ -102,7 +102,7 @@ The following example shows the `CardViewControlTemplate` being assigned to the 
 
 In this example, the controls in the `CardViewControlTemplate` become part of the visual tree for each `CardView` object. Because the root <xref:Microsoft.Maui.Controls.Border> object for the control template sets its <xref:Microsoft.Maui.Controls.BindableObject.BindingContext> to the templated parent, the <xref:Microsoft.Maui.Controls.Border> and its children resolve their binding expressions against the properties of each `CardView` object.
 
-The following screenshot shows the `CardViewControlTemplate` applied to the the `CardView` objects:
+The following screenshot shows the `CardViewControlTemplate` applied to the `CardView` objects:
 
 :::image type="content" source="media/controltemplate/relativesource-controltemplate.png" alt-text="Screenshot of two templated CardView objects.":::
 
@@ -222,7 +222,7 @@ However, the controls that comprise this UI can be replaced by defining a new vi
              ...>
     <ContentPage.Resources>
         <ControlTemplate x:Key="CardViewCompressed"
-                         x:DataType="controls:CardView">
+                         x:DataType="controls:CardViewUI">
             <Grid RowDefinitions="100"
                   ColumnDefinitions="100, *">
                 <Image Source="{TemplateBinding IconImageSource}"
@@ -411,6 +411,6 @@ In this example, the root element of the <xref:Microsoft.Maui.Controls.ControlTe
 
 While the objects in the <xref:Microsoft.Maui.Controls.ControlTemplate> bind to properties on its templated parent, the <xref:Microsoft.Maui.Controls.Button> within the control template binds to both its templated parent, and to the `DeletePersonCommand` in the viewmodel. This is because the `Button.Command` property redefines its binding source to be the binding context of the ancestor whose binding context type is `PeopleViewModel`, which is the <xref:Microsoft.Maui.Controls.StackLayout>. The `Path` part of the binding expressions can then resolve the `DeletePersonCommand` property. However, the `Button.CommandParameter` property doesn't alter its binding source, instead inheriting it from its parent in the <xref:Microsoft.Maui.Controls.ControlTemplate>. Therefore, the `CommandParameter` property binds to the `CardTitle` property of the `CardView`.
 
-The overall effect of the <xref:Microsoft.Maui.Controls.Button> bindings is that when the <xref:Microsoft.Maui.Controls.Button> is tapped, the `DeletePersonCommand` in the `PeopleViewModel` class is executed, with the value of the `CardName` property being passed to the `DeletePersonCommand`. This results in the specified `CardView` being removed from the bindable layout.
+The overall effect of the <xref:Microsoft.Maui.Controls.Button> bindings is that when the <xref:Microsoft.Maui.Controls.Button> is tapped, the `DeletePersonCommand` in the `PeopleViewModel` class is executed, with the value of the `CardTitle` property being passed to the `DeletePersonCommand`. This results in the specified `CardView` being removed from the bindable layout.
 
 For more information about relative bindings, see [Relative bindings](~/fundamentals/data-binding/relative-bindings.md).

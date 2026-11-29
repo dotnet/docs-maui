@@ -17,11 +17,12 @@ public class Person
 {
     public string Name { get; set; }
     public int Age { get; set; }
+    public DateTime DateOfBirth { get; set; }
     public string Location { get; set; }
 }
 ```
 
-The `Person` class defines `Name`, `Age`, and `Location` properties, which can be set when a `Person` object is created. A control that displays collections, such as <xref:Microsoft.Maui.Controls.CollectionView>, can be used to display `Person` objects:
+The `Person` class defines `Name`, `Age`, `DateOfBirth`, and `Location` properties, which can be set when a `Person` object is created. A control that displays collections, such as <xref:Microsoft.Maui.Controls.CollectionView>, can be used to display `Person` objects:
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -239,9 +240,9 @@ The following example shows declaring `PersonDataTemplateSelector` as a page-lev
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:local="clr-namespace:Selector"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Selector.MainPage">
+             xmlns:local="clr-namespace:DataTemplates"
+             x:Class="DataTemplates.WithDataTemplateSelectorPage">
     <ContentPage.Resources>
         <DataTemplate x:Key="validPersonTemplate">
             <Grid>
