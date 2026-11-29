@@ -424,6 +424,7 @@ The following example shows an implementation of this layout using a <xref:Micro
                    FontSize="20"
                    FontAttributes="Bold"
                    BackgroundColor="#EFEDF6"
+                   TextColor="#17151F"
                    HorizontalTextAlignment="Center"
                    VerticalTextAlignment="Center"
                    FlexLayout.Grow="1" />
