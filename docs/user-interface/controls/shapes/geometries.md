@@ -96,12 +96,8 @@ The following example shows how to create and render a <xref:Microsoft.Maui.Cont
 </Path>
 ```
 
-::: moniker range=">=net-maui-10.0"
-
 > [!IMPORTANT]
-> In .NET MAUI 10, and in .NET MAUI 11 before SR2, a <xref:Microsoft.Maui.Controls.Shapes.Path> whose `Data` is a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> draws nothing. The fix ships in .NET MAUI 11 SR2, and isn't available for .NET MAUI 10. Until then, draw the line with a <xref:Microsoft.Maui.Controls.Shapes.Line>, or with a <xref:Microsoft.Maui.Controls.Shapes.PathGeometry> that contains a <xref:Microsoft.Maui.Controls.Shapes.LineSegment>. For more information, see [GitHub PR #39975](https://github.com/dotnet/maui/pull/39975).
-
-::: moniker-end
+> In .NET MAUI 8 through 10, and in .NET MAUI 11 before SR2, a <xref:Microsoft.Maui.Controls.Shapes.Path> whose `Data` is a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> draws nothing. The fix ships in .NET MAUI 11 SR2, and isn't available for earlier versions. Until then, draw the line with a <xref:Microsoft.Maui.Controls.Shapes.Line>, or with a <xref:Microsoft.Maui.Controls.Shapes.PathGeometry> that contains a <xref:Microsoft.Maui.Controls.Shapes.LineSegment>. For more information, see [GitHub PR #39975](https://github.com/dotnet/maui/pull/39975).
 
 In this example, a <xref:Microsoft.Maui.Controls.Shapes.LineGeometry> is drawn from (10,20) to (100,130):
 
