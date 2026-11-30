@@ -128,6 +128,10 @@ longPressGesture.LongPressing += (s, e) =>
 image.GestureRecognizers.Add(longPressGesture);
 ```
 
+The following screenshot shows the `LongPressing` events that iOS reports while the user holds a view and then releases it:
+
+:::image type="content" source="media/long-press/long-press-state.png" alt-text="Screenshot of a log of LongPressing events, with several Running events followed by Completed.":::
+
 > [!NOTE]
 > On Android and Windows, the `LongPressing` event fires only with the `Completed` status, when the long press is recognized. It doesn't provide `Started`, `Running`, or `Canceled` state updates. Full state tracking is available on iOS and Mac Catalyst.
 
@@ -150,6 +154,10 @@ void OnLongPressed(object? sender, LongPressedEventArgs e)
 ```
 
 Supplying `null` as the argument means that the `GetPosition` method returns a `Point?` object that defines the position of the long press gesture inside the window.
+
+The following screenshot shows the three positions for a long press on a container view that holds an image. The marker shows where the user pressed:
+
+:::image type="content" source="media/long-press/long-press-position.png" alt-text="Screenshot of a long press marker on an image, with the positions returned by GetPosition for the window, the image, and the container view.":::
 
 ## Combine with other gestures
 
