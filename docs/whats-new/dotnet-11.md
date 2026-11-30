@@ -1,7 +1,7 @@
 ---
 title: What's new in .NET MAUI for .NET 11
 description: Learn about the new features introduced in .NET MAUI for .NET 11.
-ms.date: 11/28/2026
+ms.date: 11/30/2026
 ai-usage: ai-assisted
 ---
 
@@ -109,23 +109,29 @@ Or a <xref:Microsoft.Maui.Controls.RadialGradientBrush>:
 
 ### LongPressGestureRecognizer
 
-.NET 11 adds a built-in <xref:Microsoft.Maui.Controls.LongPressGestureRecognizer> for handling long-press gestures. It supports a configurable press duration, a movement threshold to cancel the gesture if the user's finger moves too far, state tracking via `GestureState`, and command binding with `Command` and `CommandParameter`. For more information, see [GitHub PR #33432](https://github.com/dotnet/maui/pull/33432).
+.NET 11 adds a built-in <xref:Microsoft.Maui.Controls.LongPressGestureRecognizer> for handling long-press gestures. It supports a configurable press duration with `MinimumPressDuration`, a movement threshold with `AllowableMovement`, and command binding with `Command` and `CommandParameter`. The `LongPressed` event is raised when the long press completes, and the `LongPressing` event and the read-only `State` property report the gesture's <xref:Microsoft.Maui.GestureStatus>. For more information, see [Recognize a long press gesture](~/fundamentals/gestures/long-press.md) and [GitHub PR #33432](https://github.com/dotnet/maui/pull/33432).
 
 ```xaml
 <Image Source="dotnet_bot.png">
     <Image.GestureRecognizers>
-        <LongPressGestureRecognizer Duration="500"
-                                    LongPressed="OnLongPressed" />
+        <LongPressGestureRecognizer MinimumPressDuration="500"
+                                    LongPressed="OnLongPressed"
+                                    LongPressing="OnLongPressing" />
     </Image.GestureRecognizers>
 </Image>
 ```
 
 ```csharp
-void OnLongPressed(object sender, LongPressGestureRecognizerEventArgs e)
+void OnLongPressed(object? sender, LongPressedEventArgs e)
 {
-    if (e.State == GestureState.Completed)
+    // Handle the completed long press
+}
+
+void OnLongPressing(object? sender, LongPressingEventArgs e)
+{
+    if (e.Status == GestureStatus.Started)
     {
-        // Handle completed long press
+        // Show feedback while the user holds the image (iOS and Mac Catalyst)
     }
 }
 ```
