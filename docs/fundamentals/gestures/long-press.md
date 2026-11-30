@@ -1,7 +1,8 @@
 ---
 title: "Recognize a long press gesture"
 description: "This article explains how to recognize a long press gesture in a .NET MAUI app, using LongPressGestureRecognizer."
-ms.date: 03/04/2026
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ---
 
 # Recognize a long press gesture
@@ -23,7 +24,7 @@ These properties are backed by <xref:Microsoft.Maui.Controls.BindableProperty> o
 
 The `LongPressGestureRecognizer` class also defines two events:
 
-- `LongPressGestureRecognizer.LongPressed`, which is raised when the long press gesture is completed (the user releases after the minimum duration has elapsed). The `LongPressedEventArgs` object provides a `Parameter` property and a `GetPosition` method.
+- `LongPressGestureRecognizer.LongPressed`, which is raised when the long press gesture is completed. On iOS and Mac Catalyst, that's when the user releases the touch after the minimum duration has elapsed. On Android and Windows, it's when the minimum duration elapses while the touch is still held. The `LongPressedEventArgs` object provides a `Parameter` property and a `GetPosition` method.
 - `LongPressGestureRecognizer.LongPressing`, which is raised when the gesture state changes. The `LongPressingEventArgs` object provides a `Status` property of type <xref:Microsoft.Maui.GestureStatus> and a `GetPosition` method. This event is primarily useful on iOS and Mac Catalyst, where it provides real-time `Started`, `Running`, `Completed`, and `Canceled` state updates.
 
 ## Create a LongPressGestureRecognizer
@@ -41,7 +42,7 @@ To make a <xref:Microsoft.Maui.Controls.View> recognize a long press gesture, cr
 The code for the `OnLongPressed` event handler should be added to the code-behind file:
 
 ```csharp
-void OnLongPressed(object sender, LongPressedEventArgs args)
+void OnLongPressed(object? sender, LongPressedEventArgs args)
 {
     // Handle the long press
 }
@@ -60,16 +61,20 @@ image.GestureRecognizers.Add(longPressGesture);
 
 ## Use a command
 
-The `LongPressGestureRecognizer.Command` property provides an alternative to the event-based approach. The command is executed when the long press is recognized:
+The `LongPressGestureRecognizer.Command` property provides an alternative to the event-based approach. The command is executed when the long press is recognized, before the `LongPressed` event is raised:
 
 ```xaml
-<Image Source="dotnet_bot.png">
-    <Image.GestureRecognizers>
+<BoxView Color="#7C5CFF"
+         HeightRequest="180"
+         CornerRadius="20">
+    <BoxView.GestureRecognizers>
         <LongPressGestureRecognizer Command="{Binding LongPressCommand}"
-                                    CommandParameter="dotnet_bot" />
-    </Image.GestureRecognizers>
-</Image>
+                                    CommandParameter="BoxView" />
+    </BoxView.GestureRecognizers>
+</BoxView>
 ```
+
+In this example, the `LongPressCommand` property is defined in the view model that's the binding context of the page, and it receives `"BoxView"` as its parameter.
 
 ## Configure the press duration
 
@@ -79,7 +84,7 @@ The `LongPressGestureRecognizer.MinimumPressDuration` property specifies how lon
 <Image Source="dotnet_bot.png">
     <Image.GestureRecognizers>
         <LongPressGestureRecognizer LongPressed="OnLongPressed"
-                                    MinimumPressDuration="1000" />
+                                    MinimumPressDuration="1500" />
     </Image.GestureRecognizers>
 </Image>
 ```
@@ -124,14 +129,14 @@ image.GestureRecognizers.Add(longPressGesture);
 ```
 
 > [!NOTE]
-> On Android and Windows, the `LongPressing` event fires when the gesture completes or is cancelled, but does not provide `Started` or `Running` state updates. Full state tracking is available on iOS and Mac Catalyst.
+> On Android and Windows, the `LongPressing` event fires only with the `Completed` status, when the long press is recognized. It doesn't provide `Started`, `Running`, or `Canceled` state updates. Full state tracking is available on iOS and Mac Catalyst.
 
 ## Get the gesture position
 
 The position at which the long press gesture occurred can be obtained by calling the `GetPosition` method on a `LongPressedEventArgs` or `LongPressingEventArgs` object. The `GetPosition` method accepts an `Element?` argument, and returns the position as a `Point?` object:
 
 ```csharp
-void OnLongPressed(object sender, LongPressedEventArgs e)
+void OnLongPressed(object? sender, LongPressedEventArgs e)
 {
     // Position inside the window
     Point? windowPosition = e.GetPosition(null);
@@ -140,7 +145,7 @@ void OnLongPressed(object sender, LongPressedEventArgs e)
     Point? relativeToImagePosition = e.GetPosition(image);
 
     // Position relative to the container view
-    Point? relativeToContainerPosition = e.GetPosition((View)sender);
+    Point? relativeToContainerPosition = e.GetPosition((View)sender!);
 }
 ```
 
@@ -159,7 +164,7 @@ A `LongPressGestureRecognizer` can be combined with other gesture recognizers on
 </Image>
 ```
 
-On iOS and Mac Catalyst, the long press gesture recognizer is configured to require the tap gesture to fail first, so that short taps are correctly routed to the tap gesture recognizer.
+On iOS and Mac Catalyst, the tap gesture recognizer is configured to wait for the long press gesture recognizer to fail. A quick tap still reaches the tap gesture recognizer, and a successful long press doesn't also count as a tap.
 
 ## Platform differences
 
@@ -169,8 +174,8 @@ The following table summarizes the platform-specific behavior of the `LongPressG
 |---------|---------|-------------------|---------|
 | `LongPressGestureRecognizer.MinimumPressDuration` | Ignored (uses system default ~400ms) | ✅ Configurable | ✅ Configurable |
 | `LongPressGestureRecognizer.NumberOfTouchesRequired` | Ignored (always 1) | ✅ Configurable | Ignored (always 1) |
-| `LongPressGestureRecognizer.AllowableMovement` | ✅ Supported | ✅ Supported | ✅ Supported |
-| `LongPressing` state updates | Completed/Canceled only | Started, Running, Completed, Canceled | Completed/Canceled only |
+| `LongPressGestureRecognizer.AllowableMovement` | Ignored (uses the system touch slop) | ✅ Supported | ✅ Supported |
+| `LongPressing` state updates | Completed only | Started, Running, Completed, Canceled | Completed only |
 | `LongPressed` event | ✅ | ✅ | ✅ |
 | `GetPosition` | ✅ | ✅ | ✅ |
 
