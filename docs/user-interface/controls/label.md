@@ -1,12 +1,20 @@
 ---
 title: "Label"
 description: "The .NET MAUI Label displays single-line and multi-line text in an app."
-ms.date: 08/30/2024
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ---
 
 # Label
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-hyperlinks)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The hyperlink screenshot in this article comes from the HyperlinkDemo sample, which adds its own styling, such as a page header, card surfaces, and fonts. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Label> displays single-line and multi-line text. Text displayed by a <xref:Microsoft.Maui.Controls.Label> can be colored, spaced, and can have text decorations.
 
@@ -336,6 +344,8 @@ The text displayed by <xref:Microsoft.Maui.Controls.Label> and <xref:Microsoft.M
 
 The following example, shows a <xref:Microsoft.Maui.Controls.Label> whose content is set from multiple <xref:Microsoft.Maui.Controls.Span> objects:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <Label>
     <Label.FormattedText>
@@ -355,9 +365,54 @@ The following example, shows a <xref:Microsoft.Maui.Controls.Label> whose conten
 </Label>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Label>
+    <Label.FormattedText>
+        <FormattedString>
+            <Span Text="Alternatively, click " />
+            <Span Text="here"
+                  TextColor="{AppThemeBinding Light=Blue, Dark=#8AB4FF}"
+                  TextDecorations="Underline">
+                <Span.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding TapCommand}"
+                                          CommandParameter="https://learn.microsoft.com/dotnet/maui/" />
+                </Span.GestureRecognizers>
+            </Span>
+            <Span Text=" to view .NET MAUI documentation." />
+        </FormattedString>
+    </Label.FormattedText>
+</Label>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, the first and third <xref:Microsoft.Maui.Controls.Span> instances contain text, while the second <xref:Microsoft.Maui.Controls.Span> represents a tappable hyperlink. It has its text color set to blue, and has an underline text decoration. This creates the appearance of a hyperlink, as shown in the following screenshot:
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the first and third <xref:Microsoft.Maui.Controls.Span> instances contain text, while the second <xref:Microsoft.Maui.Controls.Span> represents a tappable hyperlink. It has its text color set to blue in light theme and a lighter blue in dark theme, and has an underline text decoration. This creates the appearance of a hyperlink, as shown in the following screenshot:
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/label/hyperlink.png" alt-text="Screenshot of a hyperlink.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/label/hyperlink-net11.png" alt-text="Screenshot of a hyperlink.":::
+
+::: moniker-end
 
 When the hyperlink is tapped, the <xref:Microsoft.Maui.Controls.TapGestureRecognizer> will respond by executing the <xref:System.Windows.Input.ICommand> defined by its `Command` property. In addition, the URL specified by the `CommandParameter` property will be passed to the <xref:System.Windows.Input.ICommand> as a parameter.
 
@@ -387,6 +442,8 @@ The previous approach to creating a hyperlink requires writing repetitive code e
 
 The following example shows a `HyperlinkSpan` class:
 
+::: moniker range="<=net-maui-10.0"
+
 ```csharp
 public class HyperlinkSpan : Span
 {
@@ -411,6 +468,37 @@ public class HyperlinkSpan : Span
     }
 }
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+public class HyperlinkSpan : Span
+{
+    public static readonly BindableProperty UrlProperty =
+        BindableProperty.Create(nameof(Url), typeof(string), typeof(HyperlinkSpan), null);
+
+    public string Url
+    {
+        get { return (string)GetValue(UrlProperty); }
+        set { SetValue(UrlProperty, value); }
+    }
+
+    public HyperlinkSpan()
+    {
+        TextDecorations = TextDecorations.Underline;
+        this.SetAppThemeColor(TextColorProperty, Colors.Blue, Color.FromArgb("#8AB4FF"));
+        GestureRecognizers.Add(new TapGestureRecognizer
+        {
+            // Launcher.OpenAsync is provided by Essentials.
+            Command = new Command(async () => await Launcher.OpenAsync(Url))
+        });
+    }
+}
+```
+
+::: moniker-end
 
 The `HyperlinkSpan` class defines a `Url` property, and associated <xref:Microsoft.Maui.Controls.BindableProperty>, and the constructor sets the hyperlink appearance and the <xref:Microsoft.Maui.Controls.TapGestureRecognizer> that will respond when the hyperlink is tapped. When a `HyperlinkSpan` is tapped, the <xref:Microsoft.Maui.Controls.TapGestureRecognizer> will respond by executing the `Launcher.OpenAsync` method to open the URL, specified by the `Url` property, in a web browser.
 

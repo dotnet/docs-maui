@@ -1,12 +1,20 @@
 ---
 title: "Map"
 description: "Learn how to use the Map control, which is a cross-platform view for displaying and annotating maps. The Map control is available in the Microsoft.Maui.Controls.Maps NuGet package."
-ms.date: 05/24/2026
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ---
 
 # Map
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-map)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the WorkingWithMaps sample on iOS, which adds its own styling, such as a page header and a rounded card surface around each map. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Maps.Map> control is a cross-platform view for displaying and annotating maps. The <xref:Microsoft.Maui.Controls.Maps.Map> control uses the native map control on each platform, and is provided by the [Microsoft.Maui.Controls.Maps NuGet package](https://www.nuget.org/packages/Microsoft.Maui.Controls.Maps/).
 
@@ -260,7 +268,17 @@ namespace WorkingWithMaps
 
 This example calls the default <xref:Microsoft.Maui.Controls.Maps.Map> constructor, which centers the map on Maui, Hawaii:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/map-default.png" alt-text="Screenshot of map control with default location.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/map-default-net11.png" alt-text="Screenshot of map control with default location.":::
+
+::: moniker-end
 
 Alternatively, a `MapSpan` argument can be passed to a <xref:Microsoft.Maui.Controls.Maps.Map> constructor to set the center point and zoom level of the map when it's loaded. For more information, see [Display a specific location on a map](#display-a-specific-location-on-a-map).
 
@@ -333,7 +351,17 @@ This example creates a <xref:Microsoft.Maui.Controls.Maps.Map> object that shows
 
 The result is that when the map is displayed, it's centered on a specific location, and spans a specific number of latitude and longitude degrees:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/map-region.png" alt-text="Screenshot of map control with specified location.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/map-region-net11.png" alt-text="Screenshot of map control with specified location.":::
+
+::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
@@ -662,7 +690,17 @@ Distance distance4 = Distance.BetweenPositions(location1, location2);
 
 The <xref:Microsoft.Maui.Controls.Maps.Map> control allows locations to be marked with `Pin` objects. A `Pin` is a map marker that opens an information window when tapped:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/pin-and-information-window.png" alt-text="Screenshot of a map pin and its information window.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/pin-and-information-window-net11.png" alt-text="Screenshot of a map pin and its information window.":::
+
+::: moniker-end
 
 When a `Pin` object is added to the `Map.Pins` collection, the pin is rendered on the map.
 
@@ -752,13 +790,33 @@ map.Pins.Add(pin);
 
 This example code results in a single pin being rendered on a map:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/pin-only.png" alt-text="Screenshot of a map pin.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/pin-only-net11.png" alt-text="Screenshot of a map pin.":::
+
+::: moniker-end
 
 ### Interact with a pin
 
 By default, when a `Pin` is tapped its information window is displayed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/pin-and-information-window.png" alt-text="Screenshot of a map pin and its information window.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/pin-and-information-window-net11.png" alt-text="Screenshot of a map pin and its information window.":::
+
+::: moniker-end
 
 Tapping elsewhere on the map closes the information window.
 
@@ -977,7 +1035,17 @@ The appearance of each item in the `IEnumerable` collection is defined by settin
 
 The following screenshot shows a <xref:Microsoft.Maui.Controls.Maps.Map> displaying a `Pin` collection using data binding:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/pins-itemssource.png" alt-text="Screenshot of map with data bound pins.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/pins-itemssource-net11.png" alt-text="Screenshot of map with data bound pins.":::
+
+::: moniker-end
 
 #### Choose item appearance at runtime
 
@@ -1048,7 +1116,17 @@ For more information about data template selectors, see [Create a DataTemplateSe
 
 `Polygon`, `Polyline`, and `Circle` elements allow you to highlight specific areas on a map. A `Polygon` is a fully enclosed shape that can have a stroke and fill color. A `Polyline` is a line that does not fully enclose an area. A `Circle` highlights a circular area of the map:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/polygon-polyline.png" alt-text="Polygon and polyline on a map."::: :::image type="content" source="media/map/circle.png" alt-text="Circle on a map.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/polygon-polyline-net11.png" alt-text="Polygon and polyline on a map."::: :::image type="content" source="media/map/circle-net11.png" alt-text="Circle on a map.":::
+
+::: moniker-end
 
 The `Polygon`, `Polyline`, and `Circle` classes derive from the `MapElement` class, which exposes the following bindable properties:
 
@@ -1163,6 +1241,8 @@ The `StrokeColor` and `StrokeWidth` properties are specified to set the polygon'
 
 A `Polyline` object can be added to a map by instantiating it and adding it to the map's `MapElements` collection:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage ...
              xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
@@ -1192,7 +1272,44 @@ A `Polyline` object can be added to a map by instantiating it and adding it to t
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage ...
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             xmlns:sensors="clr-namespace:Microsoft.Maui.Devices.Sensors;assembly=Microsoft.Maui.Essentials">
+    <maps:Map>
+        <maps:Map.MapElements>
+            <maps:Polyline StrokeColor="#7C5CFF"
+                           StrokeWidth="12">
+                <maps:Polyline.Geopath>
+                    <sensors:Location>
+                        <x:Arguments>
+                            <x:Double>47.6381401</x:Double>
+                            <x:Double>-122.1317367</x:Double>
+                        </x:Arguments>
+                    </sensors:Location>
+                    <sensors:Location>
+                        <x:Arguments>
+                            <x:Double>47.6381473</x:Double>
+                            <x:Double>-122.1350841</x:Double>
+                        </x:Arguments>
+                    </sensors:Location>
+                    ...
+                </maps:Polyline.Geopath>
+            </maps:Polyline>
+        </maps:Map.MapElements>
+    </maps:Map>
+</ContentPage>
+```
+
+::: moniker-end
+
 The equivalent C# code is:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 using Microsoft.Maui.Controls.Maps;
@@ -1218,6 +1335,37 @@ Polyline polyline = new Polyline
 // Add the Polyline to the map's MapElements collection
 map.MapElements.Add(polyline);
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+using Microsoft.Maui.Controls.Maps;
+using Microsoft.Maui.Maps;
+using Map = Microsoft.Maui.Controls.Maps.Map;
+...
+
+Map map = new Map();
+
+// instantiate a polyline
+Polyline polyline = new Polyline
+{
+    StrokeColor = Color.FromArgb("#7C5CFF"),
+    StrokeWidth = 12,
+    Geopath =
+    {
+        new Location(47.6381401, -122.1317367),
+        new Location(47.6381473, -122.1350841),
+        ...
+    }
+};
+
+// Add the Polyline to the map's MapElements collection
+map.MapElements.Add(polyline);
+```
+
+::: moniker-end
 
 The `StrokeColor` and `StrokeWidth` properties are specified to set the line appearance. The `GeoPath` property contains a list of `Location` objects defining the geographic coordinates of the polyline points. A `Polyline` object is rendered on the map once it has been added to the `MapElements` collection of the <xref:Microsoft.Maui.Controls.Maps.Map>.
 

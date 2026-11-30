@@ -1,7 +1,7 @@
 ---
 title: "Recognize a tap gesture"
 description: "This article explains how to recognize a tap gesture in a .NET MAUI app."
-ms.date: 08/18/2025
+ms.date: 11/30/2026
 ---
 
 # Recognize a tap gesture

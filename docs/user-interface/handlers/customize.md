@@ -1,7 +1,7 @@
 ---
 title: ".NET MAUI control customization with handlers"
 description: "Learn how to customize .NET MAUI handlers, to augment the appearance and behavior of a cross-platform control."
-ms.date: 05/03/2024
+ms.date: 11/30/2026
 ---
 
 # Customize controls with handlers
