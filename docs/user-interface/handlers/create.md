@@ -3025,7 +3025,7 @@ In this example, the `Video` control sets the `AreTransportControlsEnabled` prop
 
 ::: moniker range=">=net-maui-11.0"
 
-In this example, the `Video` control sets the `AreTransportControlsEnabled` property to `false` and defines a <xref:Microsoft.Maui.Controls.Button> that plays and pauses the video, and a <xref:Microsoft.Maui.Controls.Button> that stops video playback. Button appearance is defined using unicode characters and their text equivalents, to create buttons that consist of an icon and text. The play button has a solid violet background, and the stop button has a light violet background with dark violet text:
+In this example, the `Video` control sets the `AreTransportControlsEnabled` property to `false` and defines a <xref:Microsoft.Maui.Controls.Button> that plays and pauses the video, and a <xref:Microsoft.Maui.Controls.Button> that stops video playback. Button appearance is defined using unicode characters and their text equivalents, to create buttons that consist of an icon and text. In light theme, the play button has a solid violet background, and the stop button has a light violet background with dark violet text:
 
 ::: moniker-end
 

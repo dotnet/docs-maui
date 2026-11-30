@@ -9,6 +9,9 @@ ai-usage: ai-assisted
 
 ::: moniker range=">=net-maui-11.0"
 
+> [!NOTE]
+> The screenshots in this article come from the LongPressGesture sample, which adds its own UI around each example, such as page headers, cards, status chips, and an event log. The examples in this article show only the gesture recognizer code.
+
 A .NET Multi-platform App UI (.NET MAUI) long press gesture recognizer is used to detect when the user presses and holds on an element for a specified duration. It is implemented with the `LongPressGestureRecognizer` class.
 
 The `LongPressGestureRecognizer` class defines the following properties:
@@ -17,7 +20,7 @@ The `LongPressGestureRecognizer` class defines the following properties:
 - `LongPressGestureRecognizer.CommandParameter`, of type `object`, which is the parameter that's passed to the `Command`.
 - `LongPressGestureRecognizer.MinimumPressDuration`, of type `int`, which represents the minimum duration in milliseconds the user must press before the gesture is recognized. The default value is 500.
 - `LongPressGestureRecognizer.NumberOfTouchesRequired`, of type `int`, which represents the number of fingers required for the gesture to be recognized. The default value is 1. This property is only supported on iOS and Mac Catalyst.
-- `LongPressGestureRecognizer.AllowableMovement`, of type `double`, which represents the maximum distance in pixels the touch can move before the gesture is cancelled. The default value is 10.
+- `LongPressGestureRecognizer.AllowableMovement`, of type `double`, which represents the maximum distance in pixels the touch can move before the gesture is canceled. The default value is 10.
 - `LongPressGestureRecognizer.State`, of type <xref:Microsoft.Maui.GestureStatus>, which gets the current state of the gesture.
 
 These properties are backed by <xref:Microsoft.Maui.Controls.BindableProperty> objects, which means that they can be targets of data bindings, and styled.
@@ -74,7 +77,19 @@ The `LongPressGestureRecognizer.Command` property provides an alternative to the
 </BoxView>
 ```
 
-In this example, the `LongPressCommand` property is defined in the view model that's the binding context of the page, and it receives `"BoxView"` as its parameter.
+In this example, the `LongPressCommand` property is defined in the view model that's the binding context of the page, and it receives `"BoxView"` as its parameter:
+
+```csharp
+public class LongPressViewModel
+{
+    public ICommand LongPressCommand { get; } = new Command<string>(parameter =>
+    {
+        // Handle the long press on the element named by parameter
+    });
+}
+```
+
+Set the page's `BindingContext` to an instance of the view model, for example `BindingContext = new LongPressViewModel();` in the page constructor.
 
 ## Configure the press duration
 
@@ -100,8 +115,8 @@ The `LongPressGestureRecognizer.LongPressing` event provides real-time state upd
 |--------|-------------|
 | `Started` | The press has been held long enough for the gesture to be recognized. |
 | `Running` | The touch is still being held down after recognition. |
-| `Completed` | The user has released the touch after a successful long press. |
-| `Canceled` | The gesture was cancelled, for example because the touch moved beyond the `LongPressGestureRecognizer.AllowableMovement` threshold. |
+| `Completed` | The long press succeeded. On iOS and Mac Catalyst, the user has released the touch. On Android and Windows, the minimum duration has elapsed while the touch is still held. |
+| `Canceled` | The gesture was canceled, for example because the touch moved beyond the `LongPressGestureRecognizer.AllowableMovement` threshold. |
 
 The following example shows how to handle state changes:
 
@@ -121,23 +136,39 @@ longPressGesture.LongPressing += (s, e) =>
             statusLabel.Text = "Long press completed!";
             break;
         case GestureStatus.Canceled:
-            statusLabel.Text = "Long press cancelled.";
+            statusLabel.Text = "Long press canceled.";
             break;
     }
 };
 image.GestureRecognizers.Add(longPressGesture);
 ```
 
-The following screenshot shows the `LongPressing` events that iOS reports while the user holds a view and then releases it:
+The following screenshot shows the `LongPressing` events that iOS reports while the user holds a view and then releases it. The sample logs each event, newest first, so `Completed` appears above the `Running` events that preceded it:
 
-:::image type="content" source="media/long-press/long-press-state.png" alt-text="Screenshot of a log of LongPressing events, with several Running events followed by Completed.":::
+:::image type="content" source="media/long-press/long-press-state.png" alt-text="Screenshot of a log of LongPressing events, newest first, with Completed above several Running events.":::
 
 > [!NOTE]
 > On Android and Windows, the `LongPressing` event fires only with the `Completed` status, when the long press is recognized. It doesn't provide `Started`, `Running`, or `Canceled` state updates. Full state tracking is available on iOS and Mac Catalyst.
 
 ## Get the gesture position
 
-The position at which the long press gesture occurred can be obtained by calling the `GetPosition` method on a `LongPressedEventArgs` or `LongPressingEventArgs` object. The `GetPosition` method accepts an `Element?` argument, and returns the position as a `Point?` object:
+The position at which the long press gesture occurred can be obtained by calling the `GetPosition` method on a `LongPressedEventArgs` or `LongPressingEventArgs` object. The `GetPosition` method accepts an `Element?` argument, and returns the position as a `Point?` object.
+
+The following XAML example attaches a `LongPressGestureRecognizer` to a <xref:Microsoft.Maui.Controls.Grid> that contains an <xref:Microsoft.Maui.Controls.Image>. The `Grid` needs a background so that its empty area responds to touch:
+
+```xaml
+<Grid BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+    <Grid.GestureRecognizers>
+        <LongPressGestureRecognizer LongPressed="OnLongPressed" />
+    </Grid.GestureRecognizers>
+    <Image x:Name="image"
+           Source="dotnet_bot.png"
+           WidthRequest="200"
+           HeightRequest="125" />
+</Grid>
+```
+
+The `OnLongPressed` event handler gets the position relative to the window, the image, and the `Grid`:
 
 ```csharp
 void OnLongPressed(object? sender, LongPressedEventArgs e)
@@ -153,9 +184,9 @@ void OnLongPressed(object? sender, LongPressedEventArgs e)
 }
 ```
 
-Supplying `null` as the argument means that the `GetPosition` method returns a `Point?` object that defines the position of the long press gesture inside the window.
+On iOS and Mac Catalyst, supplying `null` as the argument means that the `GetPosition` method returns a `Point?` object that defines the position of the long press gesture inside the window. On Android and Windows, supplying `null` returns the position relative to the view that the gesture recognizer is attached to.
 
-The following screenshot shows the three positions for a long press on a container view that holds an image. The marker shows where the user pressed:
+The following screenshot shows the three positions on iOS for a long press on the `Grid`, near the image. The marker shows where the user pressed:
 
 :::image type="content" source="media/long-press/long-press-position.png" alt-text="Screenshot of a long press marker on an image, with the positions returned by GetPosition for the window, the image, and the container view.":::
 
