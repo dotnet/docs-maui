@@ -258,7 +258,7 @@ namespace WorkingWithMaps
 }
 ```
 
-This example calls the default <xref:Microsoft.Maui.Controls.Maps.Map> constructor, which centers the map on Maui, Hawaii::
+This example calls the default <xref:Microsoft.Maui.Controls.Maps.Map> constructor, which centers the map on Maui, Hawaii:
 
 :::image type="content" source="media/map/map-default.png" alt-text="Screenshot of map control with default location.":::
 
@@ -1205,7 +1205,7 @@ Map map = new Map();
 // instantiate a polyline
 Polyline polyline = new Polyline
 {
-    StrokeColor = Colors.Blue,
+    StrokeColor = Colors.Black,
     StrokeWidth = 12,
     Geopath =
     {

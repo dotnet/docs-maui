@@ -184,7 +184,7 @@ Alternatively, for greater readability the HTML can be inlined in a `CDATA` sect
 ```xaml
 <Label TextType="Html">
     <![CDATA[
-    <Label Text="This is &lt;span style=&quot;color:red&quot;&gt;&lt;strong&gt;HTML&lt;/strong&gt;&lt;/span&gt; text."
+    This is <span style="color:red;"><strong>HTML</strong></span> text.
     ]]>
 </Label>
 ```
@@ -291,12 +291,12 @@ The equivalent C# code is:
 
 ```csharp
 FormattedString formattedString = new FormattedString ();
-formattedString.Spans.Add (new Span { Text = "Red bold, ", TextColor = Colors.Red, FontAttributes = FontAttributes.Bold });
+formattedString.Spans.Add (new Span { Text = "Red Bold, ", TextColor = Colors.Red, FontAttributes = FontAttributes.Bold });
 
-Span span = new Span { Text = "default, " };
+Span span = new Span { Text = "default, ", FontSize = 14 };
 span.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(async () => await DisplayAlert("Tapped", "This is a tapped Span.", "OK")) });
 formattedString.Spans.Add(span);
-formattedString.Spans.Add (new Span { Text = "italic small.", FontAttributes = FontAttributes.Italic, FontSize = 14 });
+formattedString.Spans.Add (new Span { Text = "italic small.", FontAttributes = FontAttributes.Italic, FontSize = 12 });
 
 Label label = new Label { FormattedText = formattedString };
 ```
@@ -307,12 +307,12 @@ Label label = new Label { FormattedText = formattedString };
 
 ```csharp
 FormattedString formattedString = new FormattedString ();
-formattedString.Spans.Add (new Span { Text = "Red bold, ", TextColor = Colors.Red, FontAttributes = FontAttributes.Bold });
+formattedString.Spans.Add (new Span { Text = "Red Bold, ", TextColor = Colors.Red, FontAttributes = FontAttributes.Bold });
 
-Span span = new Span { Text = "default, " };
+Span span = new Span { Text = "default, ", FontSize = 14 };
 span.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(async () => await DisplayAlertAsync("Tapped", "This is a tapped Span.", "OK")) });
 formattedString.Spans.Add(span);
-formattedString.Spans.Add (new Span { Text = "italic small.", FontAttributes = FontAttributes.Italic, FontSize = 14 });
+formattedString.Spans.Add (new Span { Text = "italic small.", FontAttributes = FontAttributes.Italic, FontSize = 12 });
 
 Label label = new Label { FormattedText = formattedString };
 ```

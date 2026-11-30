@@ -15,7 +15,7 @@ A .NET Multi-platform App UI (.NET MAUI) tap gesture recognizer is used for tap 
 
 This class defines the following properties:
 
-- <xref:Microsoft.Maui.Controls.TapGestureRecognizer.Buttons>, of type <xref:Microsoft.Maui.Controls.ButtonsMask>, which defines whether the primary or secondary mouse button, or both, triggers the gesture on Android, Mac Catalyst, and Windows. For more information, see [Define the button masks](#define-the-button-mask).
+- <xref:Microsoft.Maui.Controls.TapGestureRecognizer.Buttons>, of type <xref:Microsoft.Maui.Controls.ButtonsMask>, which defines whether the primary or secondary mouse button, or both, triggers the gesture on Android, Mac Catalyst, and Windows. For more information, see [Define the button mask](#define-the-button-mask).
 - <xref:Microsoft.Maui.Controls.TapGestureRecognizer.Command>, of type <xref:System.Windows.Input.ICommand>, which is executed when a tap is recognized.
 - <xref:Microsoft.Maui.Controls.TapGestureRecognizer.CommandParameter>, of type `object`, which is the parameter that's passed to the `Command`.
 - <xref:Microsoft.Maui.Controls.TapGestureRecognizer.NumberOfTapsRequired>, of type `int`, which represents the number of taps required to recognize a tap gesture. The default value of this property is 1.
@@ -36,7 +36,7 @@ To make a <xref:Microsoft.Maui.Controls.View> recognize a tap gesture, create a 
     <Image.GestureRecognizers>
         <TapGestureRecognizer Tapped="OnTapGestureRecognizerTapped"
                               NumberOfTapsRequired="2" />
-  </Image.GestureRecognizers>
+    </Image.GestureRecognizers>
 </Image>
 ```
 
@@ -76,8 +76,8 @@ The following example shows how to migrate from `ClickGestureRecognizer` to `Tap
 <Image Source="dotnet_bot.png">
     <Image.GestureRecognizers>
         <ClickGestureRecognizer Clicked="OnClicked"
-                                                        NumberOfClicksRequired="1"
-                                                        Buttons="Primary,Secondary" />
+                                NumberOfClicksRequired="1"
+                                Buttons="Primary,Secondary" />
     </Image.GestureRecognizers>
 </Image>
 
@@ -85,8 +85,8 @@ The following example shows how to migrate from `ClickGestureRecognizer` to `Tap
 <Image Source="dotnet_bot.png">
     <Image.GestureRecognizers>
         <TapGestureRecognizer Tapped="OnTapped"
-                                                    NumberOfTapsRequired="1"
-                                                    Buttons="Primary,Secondary" />
+                              NumberOfTapsRequired="1"
+                              Buttons="Primary,Secondary" />
     </Image.GestureRecognizers>
 </Image>
 ```
@@ -96,14 +96,14 @@ In code-behind, handle the <xref:Microsoft.Maui.Controls.TapGestureRecognizer.Ta
 ```csharp
 void OnTapped(object sender, TappedEventArgs e)
 {
-        if (e.Buttons == ButtonsMask.Secondary)
-        {
-                // Handle secondary/right click
-        }
-        else
-        {
-                // Handle primary/left click
-        }
+    if (e.Buttons == ButtonsMask.Secondary)
+    {
+        // Handle secondary/right click
+    }
+    else
+    {
+        // Handle primary/left click
+    }
 }
 ```
 
@@ -124,7 +124,7 @@ The following example shows a <xref:Microsoft.Maui.Controls.TapGestureRecognizer
     <Image.GestureRecognizers>
         <TapGestureRecognizer Tapped="OnTapGestureRecognizerTapped"
                               Buttons="Secondary" />
-  </Image.GestureRecognizers>
+    </Image.GestureRecognizers>
 </Image>
 ```
 
@@ -151,7 +151,7 @@ TapGestureRecognizer tapGestureRecognizer = new TapGestureRecognizer
 tapGestureRecognizer.Tapped += (s, e) =>
 {
     // Handle the tap
-    if (args.Buttons == ButtonsMask.Secondary)
+    if (e.Buttons == ButtonsMask.Secondary)
     {
         // Do something
     }

@@ -2689,7 +2689,6 @@ The `Video` control can play a video from a URL, as shown in the following examp
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.PlayWebVideoPage"
-             Unloaded="OnContentPageUnloaded"
              Title="Play web video">
     <controls:Video x:Name="video"
                     Source="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4" />
@@ -2707,7 +2706,6 @@ Video files that are embedded in the *Resources\Raw* folder of the app, with a *
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.PlayVideoResourcePage"
-             Unloaded="OnContentPageUnloaded"
              Title="Play video resource">
     <controls:Video x:Name="video"
                     Source="video.mp4" />
@@ -2725,7 +2723,6 @@ Video files that are stored on the device can be retrieved and then played by th
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.PlayLibraryVideoPage"
-             Unloaded="OnContentPageUnloaded"
              Title="Play library video">
     <Grid RowDefinitions="*,Auto">
         <controls:Video x:Name="video" />
@@ -2781,7 +2778,7 @@ You can suppress the transport controls by setting the `AreTransportControlsEnab
 
 If you set `AutoPlay` and `AreTransportControlsEnabled` to `false`, the video won't begin playing and there will be no way to start it playing. In this scenario you'd need to call the `Play` method from the code-behind file, or create your own transport controls.
 
-In addition, you can set a video to loop by setting the `IsLooping` property to `true:`
+In addition, you can set a video to loop by setting the `IsLooping` property to `true`:
 
 ```xaml
 <controls:Video x:Name="video"
@@ -2800,7 +2797,6 @@ The following XAML example shows custom transport controls that play, pause, and
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.CustomTransportPage"
-             Unloaded="OnContentPageUnloaded"
              Title="Custom transport controls">
     <Grid x:DataType="controls:Video"
           RowDefinitions="*,Auto">
@@ -2862,9 +2858,9 @@ The following XAML example shows custom transport controls that play, pause, and
 </ContentPage>
 ```
 
-In this example, the `Video` control sets the `AreTransportControlsEnabled` property to `false` and defines a <xref:Microsoft.Maui.Controls.Button> that plays and pauses the video, and a <xref:Microsoft.Maui.Controls.Button> that stop video playback. Button appearance is defined using unicode characters and their text equivalents, to create buttons that consist of an icon and text:
+In this example, the `Video` control sets the `AreTransportControlsEnabled` property to `false` and defines a <xref:Microsoft.Maui.Controls.Button> that plays and pauses the video, and a <xref:Microsoft.Maui.Controls.Button> that stops video playback. Button appearance is defined using unicode characters and their text equivalents, to create buttons that consist of an icon and text:
 
-:::image type="content" source="media/create/play-stop.png" alt-text="Screenshot of play and pause buttons.":::
+:::image type="content" source="media/create/play-stop.png" alt-text="Screenshot of play and stop buttons.":::
 
 When the video is playing, the play button is updated to a pause button:
 
@@ -2907,7 +2903,6 @@ The following example shows a custom positioning bar, `PositionSlider`, being co
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.CustomPositionBarPage"
-             Unloaded="OnContentPageUnloaded"
              Title="Custom position bar">
     <Grid x:DataType="controls:Video"
           RowDefinitions="*,Auto,Auto">
