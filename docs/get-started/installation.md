@@ -1,13 +1,13 @@
 ---
-title: "Install Visual Studio 2022 and Visual Studio Code to develop cross-platform apps using .NET MAUI"
-description: "Learn how to install Visual Studio 2022 and Visual Studio Code with the .NET MAUI extension to develop native, cross-platform apps using .NET MAUI."
-ms.date: 06/15/2026
+title: "Install Visual Studio 2026 and Visual Studio Code to develop cross-platform apps using .NET MAUI"
+description: "Learn how to install Visual Studio 2026 and Visual Studio Code with the .NET MAUI extension to develop native, cross-platform apps using .NET MAUI."
+ms.date: 11/29/2026
 monikerRange: ">=net-maui-9.0"
 ---
 
 # Installation
 
-Developing native, cross-platform .NET Multi-platform App UI (.NET MAUI) apps requires Visual Studio 2022 17.12 or greater, or the latest Visual Studio Code with the .NET MAUI extension.
+Developing native, cross-platform .NET Multi-platform App UI (.NET MAUI) apps requires Visual Studio 2022 17.12 or greater (Visual Studio 2026 recommended), or the latest Visual Studio Code with the .NET MAUI extension.
 
 <!-- markdownlint-disable MD025 -->
 # [Visual Studio](#tab/visual-studio)
@@ -31,13 +31,13 @@ Alternatively, to deploy debug builds of your app directly from Windows to your 
 
 ## Installation
 
-1. To create .NET MAUI apps, you'll need to download the latest version of Visual Studio 2022:
+1. To create .NET MAUI apps, you'll need to download the latest version of Visual Studio 2026:
 
-    - [Download Visual Studio 2022 Community](https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=Community&channel=Release&Version=VS2022&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.CoreEditor&add=Microsoft.VisualStudio.Workload.NetCrossPlat;includeRecommended&cid=2305)
+    - [Download Visual Studio 2026 Community](https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=Community&channel=Release&Version=VS2026&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.CoreEditor&add=Microsoft.VisualStudio.Workload.NetCrossPlat;includeRecommended&cid=2305)
 
-    - [Download Visual Studio 2022 Professional](https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=Professional&channel=Release&Version=VS2022&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.CoreEditor&add=Microsoft.VisualStudio.Workload.NetCrossPlat;includeRecommended&cid=2305)
+    - [Download Visual Studio 2026 Professional](https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=Professional&channel=Release&Version=VS2026&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.CoreEditor&add=Microsoft.VisualStudio.Workload.NetCrossPlat;includeRecommended&cid=2305)
 
-    - [Download Visual Studio 2022 Enterprise](https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=Enterprise&channel=Release&Version=VS2022&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.CoreEditor&add=Microsoft.VisualStudio.Workload.NetCrossPlat;includeRecommended&cid=2305)
+    - [Download Visual Studio 2026 Enterprise](https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=Enterprise&channel=Release&Version=VS2026&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.CoreEditor&add=Microsoft.VisualStudio.Workload.NetCrossPlat;includeRecommended&cid=2305)
 
 1. Either install Visual Studio, or modify your existing installation through the Visual Studio installer, and install the .NET Multi-platform App UI development workload with its default optional installation options:
 
@@ -570,7 +570,7 @@ To provide feedback about the .NET MAUI extension from inside Visual Studio Code
 
 ## Next steps
 
-To learn how to create and run your first .NET MAUI app in Visual Studio 2022 on Windows, or Visual Studio Code, click the button below.
+To learn how to create and run your first .NET MAUI app in Visual Studio 2026 on Windows, or Visual Studio Code, click the button below.
 
 > [!div class="nextstepaction"]
 > [Build your first app](first-app.md)
