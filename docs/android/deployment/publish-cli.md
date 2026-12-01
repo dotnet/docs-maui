@@ -1,7 +1,8 @@
 ---
 title: "Publish an Android app using the command line"
 description: "Learn how to publish and sign a .NET MAUI Android app using the command line."
-ms.date: 09/30/2024
+ms.date: 10/08/2026
+ai-usage: ai-assisted
 ---
 
 # Publish an Android app using the command line
@@ -128,6 +129,8 @@ For more information about the `dotnet publish` command, see [dotnet publish](/d
 
 > [!NOTE]
 > For Android apps, `dotnet build` can also be used to build and sign your app. However, AAB and APK files will be created in the *bin\\Release\\net8.0-android* folder rather than the *publish* subfolder. `dotnet build` also defaults to a `Debug` configuration, so the `-c` parameter is required to specify the `Release` configuration.
+>
+> This describes running `dotnet build` from a terminal, not selecting **Build Solution** in Visual Studio. For the Visual Studio workflow to publish a signed APK, see [Publish an Android app for ad-hoc distribution](publish-ad-hoc.md).
 
 ## Define build properties in your project file
 
@@ -193,7 +196,35 @@ Alternatively, to use a file located at *C:\Users\user1\AndroidSigningPassword.t
 </PropertyGroup>
 ```
 
+::: moniker range=">=net-maui-11.0"
+
+## Control R8 optimization and obfuscation
+
+In .NET 11+, when R8 is enabled with `AndroidLinkTool=r8`, the
+`AndroidR8ObfuscationMode` property defaults to `private-members`. This policy
+enables R8 optimization and allows private and package-private Java members to
+be renamed. Java class names and public and protected member names are
+preserved for Java Native Interface (JNI) interoperability.
+
+Test Java code that uses reflection or looks up private members by name. If
+your app requires the previous R8 policy, set `AndroidR8ObfuscationMode` to
+`disabled`:
+
+```xml
+<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
+    <AndroidR8ObfuscationMode>disabled</AndroidR8ObfuscationMode>
+</PropertyGroup>
+```
+
+The `disabled` mode preserves all Java names and uses the previous
+non-optimizing configuration. Both modes still shrink unused Java code. This
+property doesn't enable or disable R8 itself.
+
+::: moniker-end
+
 ## Distribute the app
+
+Before you publish to Google Play, review the [Google Play code optimization requirements](publish-google-play.md#google-play-code-optimization-requirements), including the required .NET for Android version and R8 settings for Release builds.
 
 The signed APK or AAB file can be distributed with one of the following approaches:
 

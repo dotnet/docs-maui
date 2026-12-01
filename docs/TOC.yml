@@ -131,6 +131,8 @@
               href: xaml/fundamentals/mvvm.md
         - name: Compilation
           href: xaml/xamlc.md
+        - name: C# expressions
+          href: xaml/csharp-expressions.md
         - name: Class modifiers
           href: xaml/class-modifiers.md
         - name: Field modifiers
@@ -965,6 +967,8 @@
               href: ios/apple-account-management.md
             - name: Apple privacy manifest
               href: ios/privacy-manifest.md
+            - name: Migrate to the UIKit scene lifecycle
+              href: ios/uikit-scene-lifecycle.md
             - name: Build apps
               items:
                 - name: Build targets
@@ -1003,7 +1007,7 @@
               href: macios/info-plist.md
             - name: Linking
               href: ios/linking.md
-            - name: Mono interpreter
+            - name: Interpreters
               href: macios/interpreter.md
             - name: Set up device for development
               items:
@@ -1029,11 +1033,13 @@
                   href: mac-catalyst/capabilities.md
                 - name: Entitlements
                   href: mac-catalyst/entitlements.md
+            - name: Migrate to the UIKit scene lifecycle
+              href: ios/uikit-scene-lifecycle.md
             - name: Information property list
               href: macios/info-plist.md
             - name: Linking
               href: mac-catalyst/linking.md
-            - name: Mono interpreter
+            - name: Interpreters
               href: macios/interpreter.md
             - name: Specify the UI idiom
               href: mac-catalyst/user-interface-idiom.md
@@ -1350,6 +1356,8 @@
       items:
         - name: Overview
           href: developer-tools/index.md
+        - name: Agent skills marketplace
+          href: developer-tools/agent-skills.md
         - name: .NET MAUI CLI
           items:
             - name: Overview

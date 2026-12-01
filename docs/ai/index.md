@@ -1,84 +1,38 @@
 ---
 title: Microsoft.Maui.Essentials.AI overview
-description: Learn how Microsoft.Maui.Essentials.AI brings on-device AI to .NET MAUI apps through standard Microsoft.Extensions.AI interfaces backed by native platform AI frameworks.
-ms.date: 03/11/2026
+description: Learn how Microsoft.Maui.Essentials.AI brings on-device chat and text embeddings to .NET MAUI apps through Microsoft.Extensions.AI, using Apple Intelligence, Windows AI, and Gemini Nano.
+ms.date: 11/17/2026
+ai-usage: ai-assisted
 ---
 
 # Microsoft.Maui.Essentials.AI overview
 
-`Microsoft.Maui.Essentials.AI` is a cross-platform library that brings on-device AI capabilities to .NET MAUI applications through seamless integration with [Microsoft.Extensions.AI](/dotnet/ai/ai-extensions). It surfaces native platform AI frameworks behind the standard `IChatClient` and `IEmbeddingGenerator` interfaces, so you can write portable AI code that runs entirely on-device without sending data to external servers.
-
-> [!NOTE]
-> `Microsoft.Maui.Essentials.AI` is designed for all .NET MAUI platforms. **Apple Intelligence** (iOS, macOS, Mac Catalyst, tvOS) is the first implementation available. Android and Windows support are not yet available and will be added in future releases.
+`Microsoft.Maui.Essentials.AI` brings on-device AI to .NET MAUI apps through [Microsoft.Extensions.AI](/dotnet/ai/microsoft-extensions-ai). It implements the standard `IChatClient` and `IEmbeddingGenerator<string, Embedding<float>>` interfaces on top of each platform's built-in models, so you write portable AI code that runs entirely on the device. Prompts and responses aren't sent to a cloud service.
 
 > [!IMPORTANT]
-> This API is experimental and is subject to change. Using it produces diagnostic warning **MAUIAI0001**. You must suppress this warning to use the library.
->
-> To suppress the warning project-wide, add the following to your `.csproj` file:
->
-> ```xml
-> <PropertyGroup>
->   <NoWarn>$(NoWarn);MAUIAI0001</NoWarn>
-> </PropertyGroup>
-> ```
->
-> To suppress the warning for a specific file or block of code, use a pragma:
->
-> ```csharp
-> #pragma warning disable MAUIAI0001
-> // Your code using Microsoft.Maui.Essentials.AI
-> #pragma warning restore MAUIAI0001
-> ```
+> `Microsoft.Maui.Essentials.AI` is experimental and subject to change. Using it produces diagnostic warning `MAUIAI0001`, which you must [suppress](getting-started.md#suppress-the-experimental-warning).
 
-## What is Microsoft.Maui.Essentials.AI?
+## Platform support
 
-`Microsoft.Maui.Essentials.AI` is a bridge between the [Microsoft.Extensions.AI abstractions](/dotnet/ai/ai-extensions) and native on-device AI frameworks. Rather than calling platform-specific APIs directly, you interact with well-known interfaces (`IChatClient`, `IEmbeddingGenerator<string, Embedding<float>>`) that the library implements on top of the underlying OS frameworks.
+| Platform | Chat (`IChatClient`) | Image input | Text embeddings (`IEmbeddingGenerator`) |
+|----------|----------------------|-------------|-----------------------------------------|
+| iOS and Mac Catalyst 26+ | Apple Intelligence, with tools and structured output | Version 27+ | Apple Natural Language |
+| Windows 11 24H2+ | Windows AI on Copilot+ PCs, with structured output | Not supported | Not supported |
+| Android API 26+ | Gemini Nano on supported devices, with structured output and tools on capable models | Supported | Not supported |
 
-### Currently available (Apple platforms)
+Each platform also has hardware and model requirements. See [Requirements](requirements.md).
 
-- **Chat client** — `AppleIntelligenceChatClient` implements `IChatClient` using Apple's Foundation Models framework (Apple Intelligence). Requires iOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, or tvOS 26.0+.
-- **Embedding generator** — `NLEmbeddingGenerator` implements `IEmbeddingGenerator<string, Embedding<float>>` using Apple's Natural Language framework. Available from iOS 13.0+, macOS 10.15+, Mac Catalyst 13.1+, and tvOS 13.0+.
+Because the library uses the standard Microsoft.Extensions.AI interfaces, the same code works with middleware such as logging, telemetry, and function invocation, and with libraries built on those interfaces, such as the [Microsoft Agent Framework](agents/index.md). You can also substitute another `IChatClient` or `IEmbeddingGenerator` provider. If your app falls back to a cloud provider, make that choice and its data handling clear to users.
 
-### Planned (not yet available)
+## Next steps
 
-- **Android** — on-device AI support for Android is planned for a future release.
-- **Windows** — on-device AI support for Windows is planned for a future release.
-
-Because all implementations conform to the standard Microsoft.Extensions.AI interfaces, you can substitute any `IChatClient` or `IEmbeddingGenerator` provider without changing your application logic. This makes it straightforward to switch between on-device models or cloud-backed providers.
-
-## Key benefits
-
-- **Unified API**: Program against `IChatClient` and `IEmbeddingGenerator<string, Embedding<float>>`—the same interfaces used across the .NET AI ecosystem.
-- **On-device processing**: AI inference runs locally on the device. No network call is required.
-- **Privacy-first**: Data never leaves the device and is never sent to external servers.
-- **Platform-optimized**: Each platform implementation is accelerated by native hardware-level ML capabilities.
-- **Microsoft.Extensions.AI compatible**: Works out-of-the-box with logging middleware, dependency injection, telemetry, and the full breadth of the .NET AI ecosystem.
-
-## What you can build
-
-`Microsoft.Maui.Essentials.AI` provides the primitives for a wide range of on-device AI scenarios:
-
-- **Chat assistants with tool calling** — Build conversational experiences that call application functions using the standard `IChatClient` [tool-calling API](/dotnet/ai/ichatclient#tool-calling).
-- **Semantic search with on-device text embeddings** — Use `IEmbeddingGenerator` to embed strings and compare semantic similarity entirely on-device.
-- **Multi-agent AI workflows** — Compose multiple `IChatClient` instances using [Microsoft.Extensions.AI middleware pipelines](/dotnet/ai/ai-extensions#middleware).
-- **Structured data extraction with JSON schema** — Request structured, strongly-typed responses by specifying a JSON schema in the chat options.
-
-## In this section
-
-| Article | Description |
-|---------|-------------|
-| [Get started](getting-started.md) | Install the package and register the chat client and embedding generator services. |
-| [Chat](chat.md) | Use `IChatClient` for basic chat, streaming, multi-turn conversations, tool calling, and structured output. |
-| [Text embeddings](embeddings.md) | Use `IEmbeddingGenerator` to generate on-device text embeddings for semantic search and similarity. |
-| [Agent framework integration](agent-framework.md) | Build multi-agent AI workflows with Microsoft.Agents.AI and Microsoft.Maui.Essentials.AI. |
-| [Feature comparison](feature-comparison.md) | Feature availability across all platforms. |
-| [Requirements](requirements-apple.md) | Supported OS versions and device requirements for iOS, macOS, Mac Catalyst, and tvOS. |
+- [Get started](getting-started.md): Install the package, register services, and check model readiness.
+- [Chat](chat.md): Use `IChatClient` for chat, streaming, tool calling, and structured output.
+- [Text embeddings](embeddings.md): Use `IEmbeddingGenerator` for on-device semantic search.
+- [Agents](agents/index.md): Build on-device agents and multi-agent workflows with Microsoft Agent Framework.
 
 ## See also
 
-- [Microsoft.Extensions.AI overview](/dotnet/ai/ai-extensions)
+- [Microsoft.Extensions.AI overview](/dotnet/ai/microsoft-extensions-ai)
 - [Use the IChatClient interface](/dotnet/ai/ichatclient)
 - [Use the IEmbeddingGenerator interface](/dotnet/ai/iembeddinggenerator)
-- [IChatClient API reference](/dotnet/api/microsoft.extensions.ai.ichatclient)
-- [IEmbeddingGenerator API reference](/dotnet/api/microsoft.extensions.ai.iembeddinggenerator-2)
-- [Apple Intelligence availability](https://support.apple.com/en-us/120898)
