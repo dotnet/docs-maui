@@ -161,7 +161,13 @@ The following example shows generating <xref:Microsoft.Maui.Controls.TabbedPage>
                                Text="{Binding Family}"
                                FontAttributes="Bold" />
                     </Grid>
-                    ...
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Genus"
+                               TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Genus}"
+                               FontAttributes="Bold" />
+                    </Grid>
                 </VerticalStackLayout>
             </ContentPage>
         </DataTemplate>
@@ -179,7 +185,7 @@ In this example, each tab consists of a <xref:Microsoft.Maui.Controls.ContentPag
 
 ::: moniker range=">=net-maui-11.0"
 
-In this example, each tab consists of a <xref:Microsoft.Maui.Controls.ContentPage> object that uses <xref:Microsoft.Maui.Controls.Image> and <xref:Microsoft.Maui.Controls.Label> objects to display data for the tab. The `PhotoUrl` property of each `MonkeyDataModel` object holds the file name of an image in the app's *Resources/Images* folder:
+In this example, each tab consists of a <xref:Microsoft.Maui.Controls.ContentPage> object that uses <xref:Microsoft.Maui.Controls.Border>, <xref:Microsoft.Maui.Controls.Image>, <xref:Microsoft.Maui.Controls.Label>, and <xref:Microsoft.Maui.Controls.Grid> objects to display data for the tab. The `PhotoUrl` property of each `MonkeyDataModel` object holds the file name of an image that's bundled with the app as a `MauiImage`, rather than a URL:
 
 ::: moniker-end
 

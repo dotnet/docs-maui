@@ -12,7 +12,7 @@ ai-usage: ai-assisted
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]
-> The flyout screenshot in this article comes from the FlyoutPageNavigation sample, which adds its own styling, such as a header above the list, a surface color, wider item padding, and a selected-item style. The examples in this article omit that styling.
+> The flyout screenshot in this article comes from the FlyoutPageNavigation sample, which adds its own styling, such as a header above the list, a surface color, wider item padding, and a selection highlight. The examples in this article omit that styling.
 
 ::: moniker-end
 
@@ -199,7 +199,7 @@ public partial class MainPage : FlyoutPage
 }
 ```
 
-In this example, the `OnSelectionChanged` event handler retrieves the `CurrentSelection` from the <xref:Microsoft.Maui.Controls.CollectionView> object and sets the detail page to an instance of the page type stored in the `TargetType` property of the `FlyoutPageItem`. It then clears the selection, so that selecting the same item again raises the `SelectionChanged` event. The detail page is displayed by setting the `FlyoutPage.IsPresented` property to `false`, provided that the `FlyoutPage` isn't using a split layout. When the `FlyoutPage` is using a split layout, the flyout and detail pages are both displayed and so it's not necessary to set the `FlyoutPage.IsPresented` property.
+In this example, the `OnSelectionChanged` event handler retrieves the `CurrentSelection` from the <xref:Microsoft.Maui.Controls.CollectionView> object and sets the detail page to an instance of the page type stored in the `TargetType` property of the `FlyoutPageItem`. It then clears the selection, so that selecting the same item again raises the `SelectionChanged` event. Clearing the selection also raises the `SelectionChanged` event, with an empty `CurrentSelection`, which the `null` check ignores. The detail page is displayed by setting the `FlyoutPage.IsPresented` property to `false`, provided that the `FlyoutPage` isn't using a split layout. When the `FlyoutPage` is using a split layout, the flyout and detail pages are both displayed and so it's not necessary to set the `FlyoutPage.IsPresented` property.
 
 ## Layout behavior
 
