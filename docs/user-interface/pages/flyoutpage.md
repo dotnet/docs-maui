@@ -1,12 +1,20 @@
 ---
 title: "FlyoutPage"
 description: "The .NET MAUI FlyoutPage is a page that manages two related pages of information – a flyout page that presents items, and a detail page that presents details about items on the flyout page."
-ms.date: 09/02/2026
+ms.date: 12/02/2026
+ai-usage: ai-assisted
 ---
 
 # FlyoutPage
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/navigation-flyoutpagenavigation)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The flyout screenshot in this article comes from the FlyoutPageNavigation sample, which adds its own styling, such as a header above the list, a surface color, wider item padding, and a selected-item style. The examples in this article omit that styling.
+
+::: moniker-end
 
 :::image type="content" source="media/flyoutpage/pages.png" alt-text=".NET MAUI FlyoutPage." border="false":::
 
@@ -152,7 +160,17 @@ A <xref:Microsoft.Maui.Controls.DataTemplate> is assigned to the `CollectionView
 
 The following screenshot shows the resulting flyout:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/flyoutpage/flyout.png" alt-text=".NET MAUI flyout.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/flyoutpage/flyout-net11.png" alt-text=".NET MAUI flyout.":::
+
+::: moniker-end
 
 ### Create and display the detail page
 
