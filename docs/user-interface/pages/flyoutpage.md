@@ -6,7 +6,7 @@ ms.date: 09/02/2026
 
 # FlyoutPage
 
-[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/navigation-flyoutpage)
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/navigation-flyoutpagenavigation)
 
 :::image type="content" source="media/flyoutpage/pages.png" alt-text=".NET MAUI FlyoutPage." border="false":::
 
@@ -139,9 +139,9 @@ In this example, the flyout page consists of a <xref:Microsoft.Maui.Controls.Col
 ```csharp
 public class FlyoutPageItem
 {
-    public string Title { get; set; }
-    public string IconSource { get; set; }
-    public Type TargetType { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string IconSource { get; set; } = string.Empty;
+    public Type TargetType { get; set; } = typeof(Page);
 }
 ```
 
@@ -167,12 +167,13 @@ public partial class MainPage : FlyoutPage
         flyoutPage.collectionView.SelectionChanged += OnSelectionChanged;
     }
 
-    void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         var item = e.CurrentSelection.FirstOrDefault() as FlyoutPageItem;
         if (item != null)
-        {            
-            Detail = new NavigationPage((Page)Activator.CreateInstance(item.TargetType));
+        {
+            Detail = new NavigationPage((Page)Activator.CreateInstance(item.TargetType)!);
+            flyoutPage.collectionView.SelectedItem = null;
             if (!((IFlyoutPageController)this).ShouldShowSplitMode)
                 IsPresented = false;
         }
@@ -180,7 +181,7 @@ public partial class MainPage : FlyoutPage
 }
 ```
 
-In this example, the `OnSelectionChanged` event handler retrieves the `CurrentSelection` from the <xref:Microsoft.Maui.Controls.CollectionView> object and sets the detail page to an instance of the page type stored in the `TargetType` property of the `FlyoutPageItem`. The detail page is displayed by setting the `FlyoutPage.IsPresented` property to `false`, provided that the `FlyoutPage` isn't using a split layout. When the `FlyoutPage` is using a split layout, the flyout and detail pages are both displayed and so it's not necessary to set the `FlyoutPage.IsPresented` property.
+In this example, the `OnSelectionChanged` event handler retrieves the `CurrentSelection` from the <xref:Microsoft.Maui.Controls.CollectionView> object and sets the detail page to an instance of the page type stored in the `TargetType` property of the `FlyoutPageItem`. It then clears the selection, so that selecting the same item again raises the `SelectionChanged` event. The detail page is displayed by setting the `FlyoutPage.IsPresented` property to `false`, provided that the `FlyoutPage` isn't using a split layout. When the `FlyoutPage` is using a split layout, the flyout and detail pages are both displayed and so it's not necessary to set the `FlyoutPage.IsPresented` property.
 
 ## Layout behavior
 
