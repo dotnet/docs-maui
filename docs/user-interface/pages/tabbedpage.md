@@ -10,7 +10,7 @@ ai-usage: ai-assisted
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]
-> The screenshots in this article come from the TabbedPageWithNavigationPage and TabbedPageDemo samples on iOS, which add their own styling, such as page headers, cards, and fonts. The examples in this article omit that styling, and use the samples' colors as literal values.
+> The screenshots in this article come from the TabbedPageWithNavigationPage and TabbedPageDemo samples on Android, which add their own styling, such as page headers, cards, and fonts. The examples in this article omit that styling, and use the samples' colors as literal values.
 
 ::: moniker-end
 
