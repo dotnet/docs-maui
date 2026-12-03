@@ -1,7 +1,7 @@
 ---
 title: "Relative bindings"
 description: ".NET MAUI relative bindings are created with the RelativeSource markup extension, which sets the binding source relative to the position of the binding target."
-ms.date: 11/28/2026
+ms.date: 12/04/2026
 ai-usage: ai-assisted
 ---
 
@@ -77,6 +77,12 @@ In this example, the <xref:Microsoft.Maui.Controls.BoxView> sets its <xref:Micro
 ::: moniker range=">=net-maui-11.0"
 
 :::image type="content" source="media/relative-bindings/self-relative-binding-net11.png" alt-text="Screenshot of a Self mode relative binding.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-12.0"
+
+In .NET MAUI 12, the XAML source generator compiles a `Self` binding against the type of the target element, so the `x:DataType="BoxView"` annotation isn't required. `Self` bindings in style setters still use reflection-based bindings. For more information, see [Compiled bindings](compiled-bindings.md#compile-xreference-self-and-templatedparent-bindings).
 
 ::: moniker-end
 
@@ -283,4 +289,52 @@ In this example, the <xref:Microsoft.Maui.Controls.Border>, which is the root el
 
 ::: moniker-end
 
+::: moniker range=">=net-maui-12.0"
+
+In .NET MAUI 12, you can set the `TargetType` property of the <xref:Microsoft.Maui.Controls.ControlTemplate> instead of `x:DataType`. The XAML source generator then compiles `TemplatedParent` bindings and `TemplateBinding` expressions in the template against that type:
+
+```xaml
+<ControlTemplate x:Key="CardViewControlTemplate"
+                 TargetType="controls:CardView">
+    <Border BindingContext="{Binding Source={RelativeSource TemplatedParent}}"
+            BackgroundColor="{Binding CardColor}">
+        ...
+    </Border>
+</ControlTemplate>
+```
+
+::: moniker-end
+
 For more information about control templates, see [Control templates](~/fundamentals/controltemplate.md).
+
+::: moniker range=">=net-maui-12.0"
+
+## Bindings in behaviors
+
+A <xref:Microsoft.Maui.Controls.Behavior> isn't part of the visual tree, but in .NET MAUI 12 you can use relative bindings on its bindable properties:
+
+- `Self` refers to the behavior.
+- `FindAncestor` and `FindAncestorBindingContext` search from the element that the behavior is attached to, starting with that element.
+- `TemplatedParent` refers to the templated parent of the element that the behavior is attached to.
+
+The following example binds a property of a behavior to a property of the page's viewmodel:
+
+```xaml
+<ContentPage ...
+             x:DataType="local:SearchViewModel">
+    <Entry>
+        <Entry.Behaviors>
+            <local:MaxLengthBehavior
+                MaxLength="{Binding Source={RelativeSource AncestorType={x:Type local:SearchViewModel}}, Path=MaxQueryLength}" />
+        </Entry.Behaviors>
+    </Entry>
+</ContentPage>
+```
+
+The XAML source generator compiles this binding because `AncestorType` determines the source type.
+
+A relative binding on a behavior resolves only while the behavior is attached to exactly one element. If the behavior is detached, or attached to more than one element, the `FindAncestor`, `FindAncestorBindingContext`, and `TemplatedParent` sources are `null`. The binding is applied again when the behavior is attached or detached.
+
+A behavior doesn't inherit the <xref:Microsoft.Maui.Controls.BindableObject.BindingContext> of the element it's attached to. Therefore, a `{Binding}` on a behavior doesn't inherit the `x:DataType` of the enclosing element either. To compile such a binding, use a relative or `x:Reference` source, or give the behavior its own `BindingContext` and `x:DataType`.
+
+::: moniker-end

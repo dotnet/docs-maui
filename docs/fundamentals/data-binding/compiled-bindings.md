@@ -1,7 +1,7 @@
 ---
 title: "Compiled bindings"
 description: "Compiled bindings can be used to improve data binding performance in .NET MAUI applications."
-ms.date: 11/28/2026
+ms.date: 12/04/2026
 ai-usage: ai-assisted
 ---
 
@@ -118,6 +118,8 @@ For more information about this color selector, see [ViewModels and property-cha
 
 ### Use compiled bindings in XAML in a DataTemplate
 
+::: moniker range="<=net-maui-11.0"
+
 Bindings in a <xref:Microsoft.Maui.Controls.DataTemplate> are interpreted in the context of the object being templated. Therefore, when using compiled bindings in a <xref:Microsoft.Maui.Controls.DataTemplate>, the <xref:Microsoft.Maui.Controls.DataTemplate> needs to declare the type of its data object using the `x:DataType` attribute. Failure to do this could result in the <xref:Microsoft.Maui.Controls.DataTemplate> inheriting an incorrect `x:DataType` from its parent scope:
 
 ```xaml
@@ -134,6 +136,16 @@ Bindings in a <xref:Microsoft.Maui.Controls.DataTemplate> are interpreted in the
     </CollectionView>
 </ContentPage>
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-12.0"
+
+Bindings in a <xref:Microsoft.Maui.Controls.DataTemplate> are interpreted in the context of the object being templated. From .NET MAUI 12, the XAML source generator infers the item type of a <xref:Microsoft.Maui.Controls.DataTemplate> that doesn't declare `x:DataType` when the type of the `ItemsSource` collection can be determined at compile time. For more information, see [Infer the data type of a DataTemplate](#infer-the-data-type-of-a-datatemplate).
+
+You can still declare the type of the template's data object explicitly with the `x:DataType` attribute. An explicit `x:DataType` always takes precedence over the inferred type:
+
+::: moniker-end
 
 The following example demonstrates correctly setting the `x:DataType` on a <xref:Microsoft.Maui.Controls.DataTemplate>:
 
@@ -215,11 +227,149 @@ In .NET MAUI 11, the XAML source generator can compile a binding that uses [`Rel
 
 When the ancestor type and binding path can be resolved at compile time, the source generator generates a trim-safe compiled binding rather than a reflection-based binding. This makes the binding safe for full trimming and NativeAOT.
 
-`RelativeSource` bindings that use `Self` or `TemplatedParent` continue to use runtime bindings.
-
 For an `x:Reference` binding, the source generator resolves the referenced element type and compiles the binding when it can resolve the binding path. If it resolves the element type but can't compile the path, it generates a string-based runtime binding and suppresses the `MAUIG2045` warning. An `x:Reference` name that isn't found in any XAML namescope produces a `MAUIG1001` XAML compiler error.
 
 Similarly, if `AncestorType` can't be resolved, XAML compilation fails.
+
+::: moniker-end
+
+::: moniker range="=net-maui-11.0"
+
+`RelativeSource` bindings that use `Self` or `TemplatedParent` continue to use runtime bindings.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-12.0"
+
+## Binding source type inference
+
+In .NET MAUI 12, the XAML source generator infers the binding source type in more places. More bindings compile to trim-safe compiled bindings without extra `x:DataType` annotations. The source generator infers a type only when it can prove the type at compile time. Otherwise, it generates a reflection-based binding instead of a binding with the wrong type.
+
+An explicit `x:DataType` always takes precedence over an inferred type. To opt out of inference and use reflection-based bindings, set `x:DataType="{x:Null}"` on the binding, the template, or any enclosing element.
+
+### Infer the data type of a DataTemplate
+
+When a <xref:Microsoft.Maui.Controls.DataTemplate> doesn't declare `x:DataType`, the source generator infers the item type from the `ItemsSource` of its control. The following example compiles `{Binding Name}` against `Product.Name` because `ProductsViewModel.Products` is an `ObservableCollection<Product>`. The `IsGrouped` property is set explicitly, so the source generator knows that each item is a `Product` rather than a group:
+
+Before .NET MAUI 12:
+
+```xaml
+<ContentPage ...
+             x:Name="Root"
+             x:DataType="local:ProductsViewModel">
+    <CollectionView ItemsSource="{Binding Products}"
+                    IsGrouped="False">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="local:Product">
+                <HorizontalStackLayout>
+                    <Label Text="{Binding Name}" />
+                    <Button Text="Delete"
+                            Command="{Binding BindingContext.DeleteCommand, Source={x:Reference Root}}"
+                            CommandParameter="{Binding}" />
+                </HorizontalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
+```
+
+In .NET MAUI 12:
+
+```xaml
+<ContentPage ...
+             x:Name="Root"
+             x:DataType="local:ProductsViewModel">
+    <CollectionView ItemsSource="{Binding Products}"
+                    IsGrouped="False">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <HorizontalStackLayout>
+                    <Label Text="{Binding Name}" />
+                    <Button Text="Delete"
+                            Command="{Binding BindingContext.DeleteCommand, Source={x:Reference Root}}"
+                            CommandParameter="{Binding}" />
+                </HorizontalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
+```
+
+The `x:Reference` binding is also compiled, as described in [Compile x:Reference, Self, and TemplatedParent bindings](#compile-xreference-self-and-templatedparent-bindings). If you use [C# expressions in XAML](~/xaml/csharp-expressions.md), you can write the command binding as `Command="{Root.BindingContext.DeleteCommand}"`.
+
+Inference applies to:
+
+- <xref:Microsoft.Maui.Controls.CollectionView> item templates, and the group header and footer templates of a grouped <xref:Microsoft.Maui.Controls.CollectionView>. Set `IsGrouped` to `True` or `False`.
+- <xref:Microsoft.Maui.Controls.ListView> item templates. Set `IsGroupingEnabled` to `True` or `False`.
+- Templates set with the <xref:Microsoft.Maui.Controls.BindableLayout> `ItemTemplate` attached property.
+
+The source generator doesn't infer the item type, and the template keeps its previous behavior, when:
+
+- The control doesn't set `IsGrouped` or `IsGroupingEnabled` to a literal value. Because the default value of these properties isn't assumed, set them explicitly to enable inference.
+- The control sets its own `BindingContext`.
+- The `ItemsSource` binding defines a `Converter`, `StringFormat`, `TargetNullValue`, or `FallbackValue`, or uses the `OneWayToSource` mode.
+- The `ItemsSource` binding has a `Source` whose type can't be determined.
+- The `ItemsSource` type isn't a generic collection, such as `IEnumerable<T>`.
+
+When a template declares an `x:DataType` that differs from the inferred type, the source generator keeps the explicit type and reports the informational diagnostic `MAUIG2047`. If the explicit type is intentional, for example a base type of the items, you can keep it and suppress the diagnostic with the `$(NoWarn)` build property.
+
+#### Restore the previous template behavior
+
+Template inference is enabled by default. An unannotated template that relied on the `x:DataType` inherited from the page can bind differently, or produce a build diagnostic, when its item type is inferred. To fix this, give the binding an explicit source or annotate the template. Alternatively, set the `$(MauiXamlInferDataTemplateDataType)` build property to `false` in your app's project file to restore the previous behavior, in which templates inherit `x:DataType` from their parent scope:
+
+```xml
+<MauiXamlInferDataTemplateDataType>false</MauiXamlInferDataTemplateDataType>
+```
+
+This property only affects templates. It doesn't disable the other inference described in this section.
+
+### Infer the type of a BindingContext or binding Source
+
+When an element sets its <xref:Microsoft.Maui.Controls.BindableObject.BindingContext> to a value whose type is known at compile time, the bindings of the element and its children are compiled against that type. A binding's `Source` property is treated in the same way. The source generator can infer the type from:
+
+- An `x:Reference` to a named element.
+- A `StaticResource` defined in the same XAML file.
+- An `x:Static` member with a known type.
+- A markup extension that implements `IMarkupExtension<T>`.
+- A compiled `{Binding}` path.
+- A `RelativeSource` with `Self`, `TemplatedParent`, or a resolvable `AncestorType`.
+
+The following example compiles `{Binding Name}` against `ChildViewModel` without an `x:DataType` annotation:
+
+```xaml
+<ContentPage.Resources>
+    <local:ChildViewModel x:Key="Child" />
+</ContentPage.Resources>
+
+<VerticalStackLayout BindingContext="{StaticResource Child}">
+    <Label Text="{Binding Name}" />
+</VerticalStackLayout>
+```
+
+The source generator doesn't infer the type from resources defined in other files or in merged resource dictionaries, or from values typed as `object` or `dynamic`. Declare `x:DataType` for these bindings.
+
+### Compile x:Reference, Self, and TemplatedParent bindings
+
+The source generator compiles the following bindings, which previously required an `x:DataType` annotation or used reflection:
+
+- A binding with `Source={x:Reference name}` is compiled against the type of the referenced element. A path through the element's `BindingContext`, such as `BindingContext.DeleteCommand`, is compiled only when the source generator can determine the type of that `BindingContext`. Otherwise, it uses a reflection-based binding.
+- A binding with `Source={RelativeSource Self}` is compiled against the type of the target element. Bindings in style setters still use reflection-based bindings because the target type isn't known.
+- A `TemplateBinding`, or a binding with `Source={RelativeSource TemplatedParent}`, is compiled when its <xref:Microsoft.Maui.Controls.ControlTemplate> sets the `TargetType` property:
+
+```xaml
+<ControlTemplate x:Key="CardViewTemplate"
+                 TargetType="local:CardView">
+    <Border>
+        <Label Text="{TemplateBinding CardTitle}" />
+    </Border>
+</ControlTemplate>
+```
+
+A <xref:Microsoft.Maui.Controls.ControlTemplate> that doesn't set `TargetType` continues to use reflection-based bindings.
+
+### Bindings in behaviors
+
+A behavior doesn't inherit the `BindingContext` of the element it's attached to. Therefore, bindings on a behavior inside `<VisualElement.Behaviors>` don't inherit the enclosing `x:DataType` and aren't compiled against the wrong type. To compile a binding on a behavior, give the behavior its own `x:DataType` and `BindingContext`, or use `x:Reference` or `RelativeSource`. For more information, see [Bindings in behaviors](relative-bindings.md#bindings-in-behaviors).
 
 ::: moniker-end
 
