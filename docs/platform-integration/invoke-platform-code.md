@@ -2,6 +2,7 @@
 title: ".NET MAUI invoking platform code"
 description: "Learn how to invoke platform code in a .NET MAUI app by using conditional compilation, or by using partial classes and partial methods."
 ms.date: 12/03/2026
+ai-usage: ai-assisted
 ---
 
 # Invoke platform code
@@ -98,6 +99,8 @@ namespace InvokePlatformCodeDemos.Services.ConditionalCompilation
             UIInterfaceOrientation orientation = UIApplication.SharedApplication.ConnectedScenes
                 .OfType<UIWindowScene>()
                 .FirstOrDefault()?.InterfaceOrientation ?? UIInterfaceOrientation.Unknown;
+            if (orientation == UIInterfaceOrientation.Unknown)
+                return DeviceOrientation.Undefined;
             bool isPortrait = orientation == UIInterfaceOrientation.Portrait || orientation == UIInterfaceOrientation.PortraitUpsideDown;
             return isPortrait ? DeviceOrientation.Portrait : DeviceOrientation.Landscape;
 #else
@@ -110,13 +113,13 @@ namespace InvokePlatformCodeDemos.Services.ConditionalCompilation
 
 ::: moniker-end
 
-In this example, platform implementations of the `GetOrientation` method are provided for Android and iOS. On other platforms, `DeviceOrientation.Undefined` is returned. Alternatively, rather than returning `DeviceOrientation.Undefined` you could throw a `PlatformNotSupportedException` that specifies the platforms that implementations are provided for:
-
 ::: moniker range=">=net-maui-11.0"
 
-On iOS, the example gets the orientation from the app's first <xref:UIKit.UIWindowScene>. Starting with .NET 11, .NET MAUI apps use the scene-based app life cycle, and the deprecated `UIApplication.StatusBarOrientation` property doesn't report the orientation in scene-based apps.
+On iOS, the example gets the orientation from the app's first <xref:UIKit.UIWindowScene>. The .NET 11 app template uses the scene-based app life cycle, which it enables with the `UIApplicationSceneManifest` key in *Info.plist*. In a scene-based app, the deprecated `UIApplication.StatusBarOrientation` property doesn't return reliable values. If the app has no window scene, the orientation is `Unknown`, and the method returns `DeviceOrientation.Undefined`.
 
 ::: moniker-end
+
+In this example, platform implementations of the `GetOrientation` method are provided for Android and iOS. On other platforms, `DeviceOrientation.Undefined` is returned. Alternatively, rather than returning `DeviceOrientation.Undefined` you could throw a `PlatformNotSupportedException` that specifies the platforms that implementations are provided for:
 
 ```csharp
 throw new PlatformNotSupportedException("GetOrientation is only supported on Android and iOS.");
@@ -269,11 +272,19 @@ public partial class DeviceOrientationService
         UIInterfaceOrientation orientation = UIApplication.SharedApplication.ConnectedScenes
             .OfType<UIWindowScene>()
             .FirstOrDefault()?.InterfaceOrientation ?? UIInterfaceOrientation.Unknown;
+        if (orientation == UIInterfaceOrientation.Unknown)
+            return DeviceOrientation.Undefined;
         bool isPortrait = orientation == UIInterfaceOrientation.Portrait || orientation == UIInterfaceOrientation.PortraitUpsideDown;
         return isPortrait ? DeviceOrientation.Portrait : DeviceOrientation.Landscape;
     }
 }
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+As in the conditional compilation example, the iOS implementation gets the orientation from the app's first <xref:UIKit.UIWindowScene>, because the deprecated `UIApplication.StatusBarOrientation` property doesn't return reliable values in scene-based apps.
 
 ::: moniker-end
 

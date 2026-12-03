@@ -1196,7 +1196,7 @@ The <xref:UIKit.UIView> object can then be added to a view in your view controll
 stackView.AddArrangedSubView(new ContainerView(nativeView));
 ```
 
-`ContainerView` is a custom type that wraps the .NET MAUI view to ensure that it's sized correctly. This is achieved by redirecting `IntrinsicContentSize` to the .NET MAUI view's `SizeThatFits`, measured at the width that the stack view gives the `ContainerView`:
+`ContainerView` is a custom type that wraps the .NET MAUI view to ensure that it's sized correctly. This is achieved by redirecting `IntrinsicContentSize` to the .NET MAUI view's `SizeThatFits`. The measurement uses the width that the stack view gives the `ContainerView`:
 
 ```csharp
 class ContainerView : UIView
@@ -1220,6 +1220,7 @@ class ContainerView : UIView
         if (Subviews?.FirstOrDefault() is { } view)
             view.Frame = Bounds;
 
+        // Measure again when the width changes, including after the first layout pass.
         if (Bounds.Width != _lastWidth)
         {
             _lastWidth = Bounds.Width;
@@ -1235,7 +1236,7 @@ class ContainerView : UIView
 }
 ```
 
-Measuring at the available width lets text in the .NET MAUI view wrap, so the `ContainerView` reports the full height of its content instead of clipping it. When the width changes, `LayoutSubviews` invalidates the intrinsic size so that the view is measured again.
+Measuring at the available width lets text in the .NET MAUI view wrap, so the `ContainerView` reports the full height of its content instead of clipping it. Before the first layout pass, the `ContainerView` has no width yet, so it measures without a width constraint. When the width changes, including after the first layout pass, `LayoutSubviews` invalidates the intrinsic size so that UIKit measures the view again at its actual width.
 
 ::: moniker-end
 

@@ -532,7 +532,7 @@ On Android, when a notification is sent it appears as an icon in the status bar:
 
 ::: moniker range=">=net-maui-11.0"
 
-:::image type="content" source="media/local-notifications/android-notification-area-net11.png" alt-text="A notification icon in the status bar on Android.":::
+:::image type="content" source="media/local-notifications/android-notification-area-net11.png" alt-text="A notification icon, highlighted with a red box, in the status bar on Android.":::
 
 ::: moniker-end
 
