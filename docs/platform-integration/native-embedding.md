@@ -1196,18 +1196,21 @@ The <xref:UIKit.UIView> object can then be added to a view in your view controll
 stackView.AddArrangedSubView(new ContainerView(nativeView));
 ```
 
-`ContainerView` is a custom type that wraps the .NET MAUI view to ensure that it's sized correctly. This is achieved by redirecting `IntrinsicContentSize` to the .NET MAUI view's `SizeThatFits`:
+`ContainerView` is a custom type that wraps the .NET MAUI view to ensure that it's sized correctly. This is achieved by redirecting `IntrinsicContentSize` to the .NET MAUI view's `SizeThatFits`, measured at the width that the stack view gives the `ContainerView`:
 
 ```csharp
 class ContainerView : UIView
 {
+    nfloat _lastWidth;
+
     public ContainerView(UIView view)
     {
         AddSubview(view);
     }
 
+    // Measure at the width the stack view gives this view, so wrapping text gets its full height.
     public override CGSize IntrinsicContentSize =>
-        SizeThatFits(new CGSize(nfloat.MaxValue, nfloat.MaxValue));
+        SizeThatFits(new CGSize(Bounds.Width > 0 ? Bounds.Width : nfloat.MaxValue, nfloat.MaxValue));
 
     public override CGSize SizeThatFits(CGSize size) =>
         Subviews?.FirstOrDefault()?.SizeThatFits(size) ?? CGSize.Empty;
@@ -1216,15 +1219,23 @@ class ContainerView : UIView
     {
         if (Subviews?.FirstOrDefault() is { } view)
             view.Frame = Bounds;
+
+        if (Bounds.Width != _lastWidth)
+        {
+            _lastWidth = Bounds.Width;
+            InvalidateIntrinsicContentSize();
+        }
     }
 
     public override void SetNeedsLayout()
     {
         base.SetNeedsLayout();
-          InvalidateIntrinsicContentSize();
+        InvalidateIntrinsicContentSize();
     }
 }
 ```
+
+Measuring at the available width lets text in the .NET MAUI view wrap, so the `ContainerView` reports the full height of its content instead of clipping it. When the width changes, `LayoutSubviews` invalidates the intrinsic size so that the view is measured again.
 
 ::: moniker-end
 
