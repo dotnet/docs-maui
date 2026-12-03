@@ -1,7 +1,7 @@
 ---
 title: ".NET MAUI invoking platform code"
 description: "Learn how to invoke platform code in a .NET MAUI app by using conditional compilation, or by using partial classes and partial methods."
-ms.date: 06/28/2022
+ms.date: 12/03/2026
 ---
 
 # Invoke platform code
@@ -31,6 +31,8 @@ namespace InvokePlatformCodeDemos.Services
 ```
 
 Retrieving the orientation of your device requires writing platform code. This can be accomplished by writing a method that uses conditional compilation to target different platforms:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 #if ANDROID
@@ -66,7 +68,55 @@ namespace InvokePlatformCodeDemos.Services.ConditionalCompilation
 }
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+#if ANDROID
+using Android.Content;
+using Android.Views;
+using Android.Runtime;
+#elif IOS
+using UIKit;
+#endif
+
+using InvokePlatformCodeDemos.Services;
+
+namespace InvokePlatformCodeDemos.Services.ConditionalCompilation
+{
+    public class DeviceOrientationService
+    {
+        public DeviceOrientation GetOrientation()
+        {
+#if ANDROID
+            IWindowManager windowManager = Android.App.Application.Context.GetSystemService(Context.WindowService).JavaCast<IWindowManager>();
+            SurfaceOrientation orientation = windowManager.DefaultDisplay.Rotation;
+            bool isLandscape = orientation == SurfaceOrientation.Rotation90 || orientation == SurfaceOrientation.Rotation270;
+            return isLandscape ? DeviceOrientation.Landscape : DeviceOrientation.Portrait;
+#elif IOS
+            UIInterfaceOrientation orientation = UIApplication.SharedApplication.ConnectedScenes
+                .OfType<UIWindowScene>()
+                .FirstOrDefault()?.InterfaceOrientation ?? UIInterfaceOrientation.Unknown;
+            bool isPortrait = orientation == UIInterfaceOrientation.Portrait || orientation == UIInterfaceOrientation.PortraitUpsideDown;
+            return isPortrait ? DeviceOrientation.Portrait : DeviceOrientation.Landscape;
+#else
+            return DeviceOrientation.Undefined;
+#endif
+        }
+    }
+}
+```
+
+::: moniker-end
+
 In this example, platform implementations of the `GetOrientation` method are provided for Android and iOS. On other platforms, `DeviceOrientation.Undefined` is returned. Alternatively, rather than returning `DeviceOrientation.Undefined` you could throw a `PlatformNotSupportedException` that specifies the platforms that implementations are provided for:
+
+::: moniker range=">=net-maui-11.0"
+
+On iOS, the example gets the orientation from the app's first <xref:UIKit.UIWindowScene>. Starting with .NET 11, .NET MAUI apps use the scene-based app life cycle, and the deprecated `UIApplication.StatusBarOrientation` property doesn't report the orientation in scene-based apps.
+
+::: moniker-end
 
 ```csharp
 throw new PlatformNotSupportedException("GetOrientation is only supported on Android and iOS.");
@@ -185,6 +235,8 @@ public partial class DeviceOrientationService
 
 The following example shows the implementation of the `GetOrientation` method on iOS:
 
+::: moniker range="<=net-maui-10.0"
+
 ```csharp
 using UIKit;
 
@@ -200,6 +252,30 @@ public partial class DeviceOrientationService
     }
 }
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+using UIKit;
+
+namespace InvokePlatformCodeDemos.Services.PartialMethods;
+
+public partial class DeviceOrientationService
+{
+    public partial DeviceOrientation GetOrientation()
+    {
+        UIInterfaceOrientation orientation = UIApplication.SharedApplication.ConnectedScenes
+            .OfType<UIWindowScene>()
+            .FirstOrDefault()?.InterfaceOrientation ?? UIInterfaceOrientation.Unknown;
+        bool isPortrait = orientation == UIInterfaceOrientation.Portrait || orientation == UIInterfaceOrientation.PortraitUpsideDown;
+        return isPortrait ? DeviceOrientation.Portrait : DeviceOrientation.Landscape;
+    }
+}
+```
+
+::: moniker-end
 
 ### Invoke the cross-platform API
 

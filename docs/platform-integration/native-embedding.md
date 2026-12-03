@@ -1,7 +1,7 @@
 ---
 title: "Native embedding"
 description: "Learn how to consume .NET MAUI controls inside .NET for iOS, .NET for Android, and WinUI native apps."
-ms.date: 10/18/2024
+ms.date: 12/03/2026
 zone_pivot_groups: devices-platforms
 ---
 
