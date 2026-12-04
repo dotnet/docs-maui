@@ -1,10 +1,18 @@
 ---
 title: "TabbedPage"
 description: "The .NET MAUI TabbedPage consists of a series of pages that are navigable by tabs across the top or bottom of the page, with each tab loading the page content."
-ms.date: 09/02/2026
+ms.date: 12/02/2026
+ai-usage: ai-assisted
 ---
 
 # TabbedPage
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the TabbedPageWithNavigationPage and TabbedPageDemo samples on Android, which add their own styling, such as page headers, cards, and fonts. The examples in this article omit that styling, and use the samples' colors as literal values.
+
+::: moniker-end
 
 :::image type="content" source="media/tabbedpage/pages.png" alt-text=".NET MAUI TabbedPage." border="false":::
 
@@ -62,7 +70,17 @@ A <xref:Microsoft.Maui.Controls.TabbedPage> can be populated with a collection o
 
 The following screenshot shows the appearance of the resulting tab bar on the <xref:Microsoft.Maui.Controls.TabbedPage>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/tabbedpage/tabbar.png" alt-text=".NET MAUI tab bar on a TabbedPage.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/tabbedpage/tabbar-net11.png" alt-text=".NET MAUI tab bar on a TabbedPage.":::
+
+::: moniker-end
 
 The page content for a tab appears when the tab is selected.
 
@@ -72,15 +90,16 @@ The page content for a tab appears when the tab is selected.
 
 The following example shows generating <xref:Microsoft.Maui.Controls.TabbedPage> children dynamically:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <TabbedPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
             xmlns:local="clr-namespace:TabbedPageDemo"
             x:Class="TabbedPageDemo.MainPage"
-            ItemsSource="{x:Static local:MonkeyDataModel.All}"
-            x:DataType="local:Monkey">
+            ItemsSource="{x:Static local:MonkeyDataModel.All}">
     <TabbedPage.ItemTemplate>
-        <DataTemplate>
+        <DataTemplate x:DataType="local:MonkeyDataModel">
             <ContentPage Title="{Binding Name}"
                          IconImageSource="monkeyicon.png">
                 <StackLayout Padding="5, 25">
@@ -107,9 +126,80 @@ The following example shows generating <xref:Microsoft.Maui.Controls.TabbedPage>
 </TabbedPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<TabbedPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:local="clr-namespace:TabbedPageDemo"
+            x:Class="TabbedPageDemo.MainPage"
+            ItemsSource="{x:Static local:MonkeyDataModel.All}">
+    <TabbedPage.ItemTemplate>
+        <DataTemplate x:DataType="local:MonkeyDataModel">
+            <ContentPage Title="{Binding Name}"
+                         IconImageSource="monkeyicon.png">
+                <VerticalStackLayout Padding="20"
+                                     Spacing="16">
+                    <Label Text="{Binding Name}"
+                           FontAttributes="Bold"
+                           FontSize="28" />
+                    <Border WidthRequest="176"
+                            HeightRequest="176"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 88"
+                            Background="{AppThemeBinding Light=#ECE7FF, Dark=#2D2363}">
+                        <Image Source="{Binding PhotoUrl}"
+                               WidthRequest="128"
+                               HeightRequest="128" />
+                    </Border>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Family"
+                               TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Family}"
+                               FontAttributes="Bold" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Genus"
+                               TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Genus}"
+                               FontAttributes="Bold" />
+                    </Grid>
+                </VerticalStackLayout>
+            </ContentPage>
+        </DataTemplate>
+    </TabbedPage.ItemTemplate>
+</TabbedPage>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, each tab consists of a <xref:Microsoft.Maui.Controls.ContentPage> object that uses <xref:Microsoft.Maui.Controls.Image> and <xref:Microsoft.Maui.Controls.Label> objects to display data for the tab:
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, each tab consists of a <xref:Microsoft.Maui.Controls.ContentPage> object that uses <xref:Microsoft.Maui.Controls.Border>, <xref:Microsoft.Maui.Controls.Image>, <xref:Microsoft.Maui.Controls.Label>, and <xref:Microsoft.Maui.Controls.Grid> objects to display data for the tab. The `PhotoUrl` property of each `MonkeyDataModel` object holds the file name of an image that's bundled with the app as a `MauiImage`, rather than a URL:
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/tabbedpage/tabbedpage.png" alt-text="Screenshot of a .NET MAUI TabbedPage.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/tabbedpage/tabbedpage-net11.png" alt-text="Screenshot of a .NET MAUI TabbedPage.":::
+
+::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
