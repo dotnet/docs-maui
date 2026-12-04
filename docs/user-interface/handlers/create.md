@@ -1,12 +1,20 @@
 ---
 title: "Create custom controls with .NET MAUI handlers"
 description: "Learn how to create a .NET MAUI handler, to provide the platform implementations for a cross-platform video control."
-ms.date: 03/24/2026
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 ---
 
 # Create a custom control using handlers
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-createhandler)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the VideoDemos sample, which adds its own styling, such as a page header, rounded card surfaces around the video, fonts, and themed button styles. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 A standard requirement for apps is the ability to play videos. This article examines how to create a .NET Multi-platform App UI (.NET MAUI) cross-platform `Video` control that uses a handler to map the cross-platform control API to the native views on Android, iOS, and Mac Catalyst that play videos. This control can play video from three sources:
 
@@ -16,7 +24,17 @@ A standard requirement for apps is the ability to play videos. This article exam
 
 Video controls require *transport controls*, which are buttons for playing and pausing the video, and a positioning bar that shows the progress through the video and allows the user to move quickly to a different location. The `Video` control can either use the transport controls and positioning bar provided by the platform, or you can supply custom transport controls and a positioning bar. The following screenshots show the control on iOS, with and without custom transport controls:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/create/play-video.png" alt-text="Screenshot of video playback on iOS."::: :::image type="content" source="media/create/custom-transport-controls.png" alt-text="Screenshot of video playback using custom transport controls on iOS.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/create/play-video-net11.png" alt-text="Screenshot of video playback on iOS."::: :::image type="content" source="media/create/custom-transport-controls-net11.png" alt-text="Screenshot of video playback using custom transport controls on iOS.":::
+
+::: moniker-end
 
 A more sophisticated video control would have additional features, such as a volume control, a mechanism to interrupt video playback when a call is received, and a way of keeping the screen active during playback.
 
@@ -2689,7 +2707,6 @@ The `Video` control can play a video from a URL, as shown in the following examp
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.PlayWebVideoPage"
-             Unloaded="OnContentPageUnloaded"
              Title="Play web video">
     <controls:Video x:Name="video"
                     Source="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4" />
@@ -2707,7 +2724,6 @@ Video files that are embedded in the *Resources\Raw* folder of the app, with a *
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.PlayVideoResourcePage"
-             Unloaded="OnContentPageUnloaded"
              Title="Play video resource">
     <controls:Video x:Name="video"
                     Source="video.mp4" />
@@ -2720,12 +2736,13 @@ In this example, the `VideoSourceConverter` class converts the string that repre
 
 Video files that are stored on the device can be retrieved and then played by the `Video` control:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.PlayLibraryVideoPage"
-             Unloaded="OnContentPageUnloaded"
              Title="Play library video">
     <Grid RowDefinitions="*,Auto">
         <controls:Video x:Name="video" />
@@ -2738,7 +2755,31 @@ Video files that are stored on the device can be retrieved and then played by th
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:VideoDemos.Controls"
+             x:Class="VideoDemos.Views.PlayLibraryVideoPage"
+             Title="Play library video">
+    <Grid RowDefinitions="*,Auto">
+        <controls:Video x:Name="video" />
+        <Button Grid.Row="1"
+                Text="Show Video Library"
+                Margin="16"
+                Clicked="OnShowVideoLibraryClicked" />
+    </Grid>
+</ContentPage>
+```
+
+::: moniker-end
+
 When the <xref:Microsoft.Maui.Controls.Button> is tapped its `Clicked` event handler is executed, which is shown in the following code example:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 async void OnShowVideoLibraryClicked(object sender, EventArgs e)
@@ -2759,7 +2800,43 @@ async void OnShowVideoLibraryClicked(object sender, EventArgs e)
 }
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+async void OnShowVideoLibraryClicked(object sender, EventArgs e)
+{
+    Button button = sender as Button;
+    button.IsEnabled = false;
+
+    var pickedVideos = await MediaPicker.PickVideosAsync(new MediaPickerOptions { SelectionLimit = 1 });
+    var pickedVideo = pickedVideos.FirstOrDefault();
+    if (!string.IsNullOrWhiteSpace(pickedVideo?.FileName))
+    {
+        video.Source = new FileVideoSource
+        {
+            File = pickedVideo.FullPath
+        };
+    }
+
+    button.IsEnabled = true;
+}
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 The `Clicked` event handler uses .NET MAUI's `MediaPicker` class to let the user pick a video file from the device. The picked video file is then encapsulated as a `FileVideoSource` object and set as the `Source` property of the `Video` control. For more information about the `MediaPicker` class, see [Media picker](~/platform-integration/device-media/picker.md). For each platform, the video begins playing almost immediately after the video source is set because the file is on the device and doesn't need to be downloaded. On each platform, the transport controls fade out if they're not used but can be restored by tapping on the video.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+The `Clicked` event handler uses .NET MAUI's `MediaPicker` class to let the user pick a video file from the device. The `PickVideosAsync` method returns a list of picked videos, so the event handler requests a single video by setting the `SelectionLimit` property of `MediaPickerOptions` to 1, and uses the first video in the list. Windows doesn't support `SelectionLimit`, and some Android picker UIs don't enforce it, so on those platforms the user might pick several videos and the event handler ignores all but the first. The picked video file is then encapsulated as a `FileVideoSource` object and set as the `Source` property of the `Video` control. For more information about the `MediaPicker` class, see [Media picker](~/platform-integration/device-media/picker.md). For each platform, the video begins playing almost immediately after the video source is set because the file is on the device and doesn't need to be downloaded. On each platform, the transport controls fade out if they're not used but can be restored by tapping on the video.
+
+::: moniker-end
 
 ### Configure the Video control
 
@@ -2781,7 +2858,7 @@ You can suppress the transport controls by setting the `AreTransportControlsEnab
 
 If you set `AutoPlay` and `AreTransportControlsEnabled` to `false`, the video won't begin playing and there will be no way to start it playing. In this scenario you'd need to call the `Play` method from the code-behind file, or create your own transport controls.
 
-In addition, you can set a video to loop by setting the `IsLooping` property to `true:`
+In addition, you can set a video to loop by setting the `IsLooping` property to `true`:
 
 ```xaml
 <controls:Video x:Name="video"
@@ -2795,12 +2872,13 @@ If you set the `IsLooping` property to `true` this ensures that the `Video` cont
 
 The following XAML example shows custom transport controls that play, pause, and stop the video:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.CustomTransportPage"
-             Unloaded="OnContentPageUnloaded"
              Title="Custom transport controls">
     <Grid x:DataType="controls:Video"
           RowDefinitions="*,Auto">
@@ -2862,13 +2940,120 @@ The following XAML example shows custom transport controls that play, pause, and
 </ContentPage>
 ```
 
-In this example, the `Video` control sets the `AreTransportControlsEnabled` property to `false` and defines a <xref:Microsoft.Maui.Controls.Button> that plays and pauses the video, and a <xref:Microsoft.Maui.Controls.Button> that stop video playback. Button appearance is defined using unicode characters and their text equivalents, to create buttons that consist of an icon and text:
+::: moniker-end
 
-:::image type="content" source="media/create/play-stop.png" alt-text="Screenshot of play and pause buttons.":::
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:VideoDemos.Controls"
+             x:Class="VideoDemos.Views.CustomTransportPage"
+             Title="Custom transport controls">
+    <Grid x:DataType="controls:Video"
+          RowDefinitions="*,Auto">
+        <controls:Video x:Name="video"
+                        AutoPlay="False"
+                        AreTransportControlsEnabled="False"
+                        Source="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4" />
+        <ActivityIndicator Color="White"
+                           IsVisible="False">
+            <ActivityIndicator.Triggers>
+                <DataTrigger TargetType="ActivityIndicator"
+                             Binding="{Binding Source={x:Reference video},
+                                               Path=Status}"
+                             Value="{x:Static controls:VideoStatus.NotReady}">
+                    <Setter Property="IsVisible"
+                            Value="True" />
+                    <Setter Property="IsRunning"
+                            Value="True" />
+                </DataTrigger>
+            </ActivityIndicator.Triggers>
+        </ActivityIndicator>
+        <Grid Grid.Row="1"
+              Padding="16"
+              ColumnSpacing="12"
+              ColumnDefinitions="0.5*,0.5*"
+              BindingContext="{x:Reference video}">
+            <Button Text="&#x25B6;&#xFE0F; Play"
+                    FontAttributes="Bold"
+                    BackgroundColor="{AppThemeBinding Light=#512BD4, Dark=#A893FF}"
+                    TextColor="{AppThemeBinding Light=#FFFFFF, Dark=#1B0C52}"
+                    Clicked="OnPlayPauseButtonClicked">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding Status}"
+                                 Value="{x:Static controls:VideoStatus.Playing}">
+                        <Setter Property="Text"
+                                Value="&#x23F8; Pause" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding Status}"
+                                 Value="{x:Static controls:VideoStatus.NotReady}">
+                        <Setter Property="IsEnabled"
+                                Value="False" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            <Button Grid.Column="1"
+                    Text="&#x23F9; Stop"
+                    FontAttributes="Bold"
+                    BackgroundColor="{AppThemeBinding Light=#ECE7FF, Dark=#2D2363}"
+                    TextColor="{AppThemeBinding Light=#2A1077, Dark=#E5DEFF}"
+                    Clicked="OnStopButtonClicked">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding Status}"
+                                 Value="{x:Static controls:VideoStatus.NotReady}">
+                        <Setter Property="IsEnabled"
+                                Value="False" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+        </Grid>
+    </Grid>
+</ContentPage>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
+In this example, the `Video` control sets the `AreTransportControlsEnabled` property to `false` and defines a <xref:Microsoft.Maui.Controls.Button> that plays and pauses the video, and a <xref:Microsoft.Maui.Controls.Button> that stops video playback. Button appearance is defined using unicode characters and their text equivalents, to create buttons that consist of an icon and text:
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the `Video` control sets the `AreTransportControlsEnabled` property to `false` and defines a <xref:Microsoft.Maui.Controls.Button> that plays and pauses the video, and a <xref:Microsoft.Maui.Controls.Button> that stops video playback. Button appearance is defined using unicode characters and their text equivalents, to create buttons that consist of an icon and text. In light theme, the play button has a solid violet background, and the stop button has a light violet background with dark violet text:
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
+:::image type="content" source="media/create/play-stop.png" alt-text="Screenshot of play and stop buttons.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/create/play-stop-net11.png" alt-text="Screenshot of play and stop buttons.":::
+
+::: moniker-end
 
 When the video is playing, the play button is updated to a pause button:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/create/pause-stop.png" alt-text="Screenshot of pause and stop buttons.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/create/pause-stop-net11.png" alt-text="Screenshot of pause and stop buttons.":::
+
+::: moniker-end
 
 The UI also includes an <xref:Microsoft.Maui.Controls.ActivityIndicator> that's displayed while the video is loading. Data triggers are used to enable and disable the <xref:Microsoft.Maui.Controls.ActivityIndicator> and the buttons, and to switch the first button between play and pause. For more information about data triggers, see [Data triggers](~/fundamentals/triggers.md#data-triggers).
 
@@ -2902,12 +3087,13 @@ public partial class CustomTransportPage : ContentPage
 
 The following example shows a custom positioning bar, `PositionSlider`, being consumed in XAML:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
              x:Class="VideoDemos.Views.CustomPositionBarPage"
-             Unloaded="OnContentPageUnloaded"
              Title="Custom position bar">
     <Grid x:DataType="controls:Video"
           RowDefinitions="*,Auto,Auto">
@@ -2947,6 +3133,62 @@ The following example shows a custom positioning bar, `PositionSlider`, being co
     </Grid>
 </ContentPage>
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:VideoDemos.Controls"
+             x:Class="VideoDemos.Views.CustomPositionBarPage"
+             Title="Custom position bar">
+    <Grid x:DataType="controls:Video"
+          RowDefinitions="*,Auto,Auto">
+        <controls:Video x:Name="video"
+                        AreTransportControlsEnabled="False"
+                        Source="{StaticResource ElephantsDream}" />
+        ...
+        <Grid Grid.Row="1"
+              Margin="10,12,10,0"
+              ColumnSpacing="6"
+              ColumnDefinitions="0.25*,0.25*,0.25*,0.25*"
+              BindingContext="{x:Reference video}">
+            <Label Text="{Binding Path=Position,
+                                  StringFormat='{0:hh\\:mm\\:ss}'}"
+                   FontSize="14"
+                   TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            ...
+            <Label Grid.Column="3"
+                   Text="{Binding Path=TimeToEnd,
+                                  StringFormat='{0:hh\\:mm\\:ss}'}"
+                   FontSize="14"
+                   TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+        </Grid>
+        <controls:PositionSlider Grid.Row="2"
+                                 Margin="10,4,10,10"
+                                 BindingContext="{x:Reference video}"
+                                 Duration="{Binding Duration}"
+                                 Position="{Binding Position}">
+            <controls:PositionSlider.Triggers>
+                <DataTrigger TargetType="controls:PositionSlider"
+                             Binding="{Binding Status}"
+                             Value="{x:Static controls:VideoStatus.NotReady}">
+                    <Setter Property="IsEnabled"
+                            Value="False" />
+                </DataTrigger>
+            </controls:PositionSlider.Triggers>
+        </controls:PositionSlider>
+    </Grid>
+</ContentPage>
+```
+
+::: moniker-end
 
 The `Position` property of the `Video` object is bound to the `Position` property of the `PositionSlider`, without performance issues, because the `Video.Position` property is changed by the `MauiVideoPlayer.UpdateStatus` method on each platform, which is only called 10 times a second. In addition, two <xref:Microsoft.Maui.Controls.Label> objects display the `Position` and `TimeToEnd` properties values from the `Video` object.
 

@@ -71,8 +71,7 @@ To add the <xref:Microsoft.Maui.Controls.Foldable.TwoPaneView> layout to your pa
 
     ```xaml
     <foldable:TwoPaneView x:Name="twoPaneView">
-        <foldable:TwoPaneView.Pane1
-            BackgroundColor="#dddddd">
+        <foldable:TwoPaneView.Pane1>
             <Label
                 Text="Hello, .NET MAUI!"
                 SemanticProperties.HeadingLevel="Level1"

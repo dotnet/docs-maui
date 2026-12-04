@@ -1,7 +1,7 @@
 ---
 title: "Recognize a drag and drop gesture"
 description: "This article explains how to recognize drag and drop gestures with .NET MAUI."
-ms.date: 11/06/2024
+ms.date: 11/30/2026
 ms.custom: sfi-ropc-nochange
 ---
 
@@ -54,7 +54,7 @@ On Android, the <xref:Microsoft.Maui.Controls.PlatformDragStartingEventArgs> cla
 In addition, on Android the <xref:Microsoft.Maui.Controls.PlatformDragStartingEventArgs> class defines the following methods:
 
 - `SetDragShadowBuilder`, which sets the <xref:Android.Views.View.DragShadowBuilder> to use when dragging begins.
-- `SetClipData`, which sets the the <xref:Android.Content.ClipData> to use when dragging begins.
+- `SetClipData`, which sets the <xref:Android.Content.ClipData> to use when dragging begins.
 - `SetLocalData`, which sets the local data to use when dragging begins.
 - `SetDragFlags`, which sets the <xref:Android.Views.DragFlags> to use when dragging begins.
 
@@ -82,7 +82,7 @@ In addition, on iOS and Mac Catalyst the <xref:Microsoft.Maui.Controls.PlatformD
 - `SetItemProvider`, which sets the <xref:Foundation.NSItemProvider> to use when dragging begins.
 - `SetPreviewProvider`, which sets the <xref:UIKit.UIDragPreview> to use when dragging begins.
 - `SetDragItems`, which sets the array of <xref:UIKit.UIDragItem> to use when dragging begins.
-- `SetPrefersFullSizePreview`, which sets the func that requests that drag previews are full-sized when dragging begins.
+- `SetPrefersFullSizePreviews`, which sets the func that requests that drag previews are full-sized when dragging begins.
 
 For example, use the `SetPreviewProvider` method to set the object to use as a preview of the item being dragged:
 
@@ -106,7 +106,7 @@ void OnDragStarting(object sender, DragStartingEventArgs e)
 
 In this example, the preview of the dragged item is replaced with an image.
 
-To set the drag preview to full size, use the `SetPrefersFullSizePreview` method:
+To set the drag preview to full size, use the `SetPrefersFullSizePreviews` method:
 
 ```csharp
 void OnDragStarting(object sender, DragStartingEventArgs e)
@@ -202,9 +202,9 @@ For content other than text and images, you'll need to build a data package your
 Data packages are represented by the <xref:Microsoft.Maui.Controls.DataPackage> class, which defines the following properties:
 
 - <xref:Microsoft.Maui.Controls.DataPackage.Properties>, of type <xref:Microsoft.Maui.Controls.DataPackagePropertySet>, which is a collection of properties that comprise the data contained in the <xref:Microsoft.Maui.Controls.DataPackage>. This property is a read-only property.
-- <xref:Microsoft.Maui.Controls.Image>, of type <xref:Microsoft.Maui.Controls.ImageSource>, which is the image contained in the <xref:Microsoft.Maui.Controls.DataPackage>.
+- <xref:Microsoft.Maui.Controls.DataPackage.Image>, of type <xref:Microsoft.Maui.Controls.ImageSource>, which is the image contained in the <xref:Microsoft.Maui.Controls.DataPackage>.
 - <xref:Microsoft.Maui.Controls.DataPackage.Text>, of type `string`, which is the text contained in the <xref:Microsoft.Maui.Controls.DataPackage>.
-- <xref:Microsoft.Maui.Controls.View>, of type <xref:Microsoft.Maui.Controls.DataPackageView>, which is a read-only version of the <xref:Microsoft.Maui.Controls.DataPackage>.
+- <xref:Microsoft.Maui.Controls.DataPackage.View>, of type <xref:Microsoft.Maui.Controls.DataPackageView>, which is a read-only version of the <xref:Microsoft.Maui.Controls.DataPackage>.
 
 The <xref:Microsoft.Maui.Controls.DataPackagePropertySet> class represents a property bag stored as a `Dictionary<string,object>`. For information about the <xref:Microsoft.Maui.Controls.DataPackageView> class, see [Process the data package](#process-the-data-package).
 
@@ -376,9 +376,11 @@ On iOS and Mac Catalyst, the <xref:Microsoft.Maui.Controls.PlatformDropEventArgs
 On Windows, the <xref:Microsoft.Maui.Controls.PlatformDropEventArgs> class defines the following properties:
 
 - `Sender`, of type <xref:Microsoft.UI.Xaml.FrameworkElement>, represents the native view attached to the event.
-- `DragEventArgs`, of type <xref:Microsoft.UI.Xaml.DragEventArgs>, provides event data for the native event. -->
+- `DragEventArgs`, of type <xref:Microsoft.UI.Xaml.DragEventArgs>, provides event data for the native event.
 
 ---
+
+<!-- markdownlint-enable MD025 -->
 
 The following XAML example shows a <xref:Microsoft.Maui.Controls.DropGestureRecognizer> attached to an <xref:Microsoft.Maui.Controls.Image>:
 
