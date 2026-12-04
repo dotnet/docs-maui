@@ -1,12 +1,20 @@
 ---
 title: "AbsoluteLayout"
 description: "The .NET MAUI AbsoluteLayout is used to position and size elements using explicit values, or values proportional to the size of the layout."
-ms.date: 11/29/2025
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # AbsoluteLayout
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-absolutelayout)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the AbsoluteLayoutDemos sample, which adds its own styling, such as fonts and a card around some layouts. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
+
+::: moniker-end
 
 :::image type="content" source="media/absolutelayout/layouts.png" alt-text=".NET MAUI AbsoluteLayout." border="false":::
 
@@ -46,6 +54,8 @@ By default, an <xref:Microsoft.Maui.Controls.AbsoluteLayout> positions and sizes
 
 The following XAML shows an <xref:Microsoft.Maui.Controls.AbsoluteLayout> whose children are positioned using absolute values:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -68,13 +78,54 @@ The following XAML shows an <xref:Microsoft.Maui.Controls.AbsoluteLayout> whose 
 
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AbsoluteLayoutDemos.Views.XAML.StylishHeaderDemoPage"
+             Title="Stylish header">
+    <AbsoluteLayout Margin="20">
+        <BoxView Color="#7C5CFF"
+                 AbsoluteLayout.LayoutBounds="0, 10, 200, 5" />
+        <BoxView Color="#7C5CFF"
+                 AbsoluteLayout.LayoutBounds="0, 20, 200, 5" />
+        <BoxView Color="#7C5CFF"
+                 AbsoluteLayout.LayoutBounds="10, 0, 5, 65" />
+        <BoxView Color="#7C5CFF"
+                 AbsoluteLayout.LayoutBounds="20, 0, 5, 65" />
+        <Label Text="Stylish Header"
+               FontSize="24"
+               FontAttributes="Bold"
+               AbsoluteLayout.LayoutBounds="30, 25" />
+    </AbsoluteLayout>
+</ContentPage>
+
+```
+
+::: moniker-end
+
 In this example, the position of each <xref:Microsoft.Maui.Controls.BoxView> object is defined using the first two absolute values that are specified in the `AbsoluteLayout.LayoutBounds` attached property. The size of each <xref:Microsoft.Maui.Controls.BoxView> is defined using the third and fourth values. The position of the <xref:Microsoft.Maui.Controls.Label> object is defined using the two absolute values that are specified in the `AbsoluteLayout.LayoutBounds` attached property. Size values are not specified for the <xref:Microsoft.Maui.Controls.Label>, and so it's unconstrained and sizes itself. In all cases, the absolute values represent device-independent units.
 
 The following screenshot shows the resulting layout:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/absolutelayout/absolute-values.png" alt-text="Children placed in an AbsoluteLayout using absolute values.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/absolutelayout/absolute-values-net11.png" alt-text="Children placed in an AbsoluteLayout using absolute values.":::
+
+::: moniker-end
+
 The equivalent C# code is shown below:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 public class StylishHeaderDemoPage : ContentPage
@@ -114,6 +165,52 @@ public class StylishHeaderDemoPage : ContentPage
     }
 }
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+public class StylishHeaderDemoPage : ContentPage
+{
+    public StylishHeaderDemoPage()
+    {
+        AbsoluteLayout absoluteLayout = new AbsoluteLayout
+        {
+            Margin = new Thickness(20)
+        };
+
+        absoluteLayout.Add(new BoxView
+        {
+            Color = Color.FromArgb("#7C5CFF")
+        }, new Rect(0, 10, 200, 5));
+        absoluteLayout.Add(new BoxView
+        {
+            Color = Color.FromArgb("#7C5CFF")
+        }, new Rect(0, 20, 200, 5));
+        absoluteLayout.Add(new BoxView
+        {
+            Color = Color.FromArgb("#7C5CFF")
+        }, new Rect(10, 0, 5, 65));
+        absoluteLayout.Add(new BoxView
+        {
+            Color = Color.FromArgb("#7C5CFF")
+        }, new Rect(20, 0, 5, 65));
+
+        absoluteLayout.Add(new Label
+        {
+            Text = "Stylish Header",
+            FontSize = 24,
+            FontAttributes = FontAttributes.Bold
+        }, new Point(30,25));                     
+
+        Title = "Stylish header";
+        Content = absoluteLayout;
+    }
+}
+```
+
+::: moniker-end
 
 In this example, the position and size of each <xref:Microsoft.Maui.Controls.BoxView> is defined using a `Rect` object. The position of the <xref:Microsoft.Maui.Controls.Label> is defined using a `Point` object. The C# example uses the following `Add` extension methods to add children to the `AbsoluteLayout`:
 
@@ -179,6 +276,8 @@ For example, if you use the `SizeProportional` flag and set the width of a child
 
 The following XAML shows an <xref:Microsoft.Maui.Controls.AbsoluteLayout> whose children are positioned using proportional values:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -204,13 +303,56 @@ The following XAML shows an <xref:Microsoft.Maui.Controls.AbsoluteLayout> whose 
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AbsoluteLayoutDemos.Views.XAML.ProportionalDemoPage"
+             Title="Proportional position">
+    <AbsoluteLayout>
+        <BoxView Color="#3B82F6"
+                 AbsoluteLayout.LayoutBounds="0.5,0,100,25"
+                 AbsoluteLayout.LayoutFlags="PositionProportional" />
+        <BoxView Color="#16A34A"
+                 AbsoluteLayout.LayoutBounds="0,0.5,25,100"
+                 AbsoluteLayout.LayoutFlags="PositionProportional" />
+        <BoxView Color="#F43F5E"
+                 AbsoluteLayout.LayoutBounds="1,0.5,25,100"
+                 AbsoluteLayout.LayoutFlags="PositionProportional" />
+        <BoxView Color="#17151F"
+                 AbsoluteLayout.LayoutBounds="0.5,1,100,25"
+                 AbsoluteLayout.LayoutFlags="PositionProportional" />
+        <Label Text="Centered text"
+               AbsoluteLayout.LayoutBounds="0.5,0.5,110,25"
+               AbsoluteLayout.LayoutFlags="PositionProportional" />
+    </AbsoluteLayout>
+</ContentPage>
+```
+
+::: moniker-end
+
 In this example, each child is positioned using proportional values but sized using absolute values. This is accomplished by setting the `AbsoluteLayout.LayoutFlags` attached property of each child to `PositionProportional`. The first two values that are specified in the `AbsoluteLayout.LayoutBounds` attached property, for each child, define the position using proportional values. The size of each child is defined with the third and fourth absolute values, using device-independent units.
 
 The following screenshot shows the resulting layout:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/absolutelayout/proportional-position.png" alt-text="Children placed in an AbsoluteLayout using proportional position values.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/absolutelayout/proportional-position-net11.png" alt-text="Children placed in an AbsoluteLayout using proportional position values.":::
+
+::: moniker-end
+
 The equivalent C# code is shown below:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 public class ProportionalDemoPage : ContentPage
@@ -245,6 +387,46 @@ public class ProportionalDemoPage : ContentPage
     }
 }
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+public class ProportionalDemoPage : ContentPage
+{
+    public ProportionalDemoPage()
+    {
+        BoxView blue = new BoxView { Color = Color.FromArgb("#3B82F6") };
+        AbsoluteLayout.SetLayoutBounds(blue, new Rect(0.5, 0, 100, 25));
+        AbsoluteLayout.SetLayoutFlags(blue, AbsoluteLayoutFlags.PositionProportional);
+
+        BoxView green = new BoxView { Color = Color.FromArgb("#16A34A") };
+        AbsoluteLayout.SetLayoutBounds(green, new Rect(0, 0.5, 25, 100));
+        AbsoluteLayout.SetLayoutFlags(green, AbsoluteLayoutFlags.PositionProportional);
+
+        BoxView red = new BoxView { Color = Color.FromArgb("#F43F5E") };
+        AbsoluteLayout.SetLayoutBounds(red, new Rect(1, 0.5, 25, 100));
+        AbsoluteLayout.SetLayoutFlags(red, AbsoluteLayoutFlags.PositionProportional);
+
+        BoxView black = new BoxView { Color = Color.FromArgb("#17151F") };
+        AbsoluteLayout.SetLayoutBounds(black, new Rect(0.5, 1, 100, 25));
+        AbsoluteLayout.SetLayoutFlags(black, AbsoluteLayoutFlags.PositionProportional);
+
+        Label label = new Label { Text = "Centered text" };
+        AbsoluteLayout.SetLayoutBounds(label, new Rect(0.5, 0.5, 110, 25));
+        AbsoluteLayout.SetLayoutFlags(label, AbsoluteLayoutFlags.PositionProportional);
+
+        Title = "Proportional position";
+        Content = new AbsoluteLayout
+        {
+            Children =  { blue, green, red, black, label }
+        };
+    }
+}
+```
+
+::: moniker-end
 
 In this example, the position and size of each child is set with the `AbsoluteLayout.SetLayoutBounds` method. The first argument to the method is the child, and the second is a `Rect` object. The position of each child is set with proportional values, while the size of each child is set with absolute values, using device-independent units.
 
