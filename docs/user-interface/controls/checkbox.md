@@ -1,12 +1,20 @@
 ---
 title: "CheckBox"
 description: "The .NET MAUI CheckBox is a type of button that can either be checked or empty. When a checkbox is checked, it's considered to be on. When a checkbox is empty, it's considered to be off."
-ms.date: 03/08/2026
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # CheckBox
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-checkbox)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the CheckBoxDemos sample, which adds its own styling, such as fonts, accent colors, and a surface around each example. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.CheckBox> is a type of button that can either be checked or empty. When a checkbox is checked, it's considered to be on. When a checkbox is empty, it's considered to be off.
 
@@ -29,7 +37,17 @@ The following example shows how to instantiate a <xref:Microsoft.Maui.Controls.C
 
 This XAML results in the appearance shown in the following screenshot:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/checkbox/checkbox-empty.png" alt-text="Screenshot of an empty CheckBox.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/checkbox/checkbox-empty-net11.png" alt-text="Screenshot of an empty CheckBox.":::
+
+::: moniker-end
 
 By default, the <xref:Microsoft.Maui.Controls.CheckBox> is empty. The <xref:Microsoft.Maui.Controls.CheckBox> can be checked by user manipulation, or by setting the `IsChecked` property to `true`:
 
@@ -40,7 +58,17 @@ By default, the <xref:Microsoft.Maui.Controls.CheckBox> is empty. The <xref:Micr
 
 This XAML results in the appearance shown in the following screenshot:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/checkbox/checkbox-checked.png" alt-text="Screenshot of a checked CheckBox.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/checkbox/checkbox-checked-net11.png" alt-text="Screenshot of a checked CheckBox.":::
+
+::: moniker-end
 
 Alternatively, a <xref:Microsoft.Maui.Controls.CheckBox> can be created in code:
 
@@ -102,7 +130,17 @@ In this example, the <xref:Microsoft.Maui.Controls.Label> uses a binding express
 
 The following screenshot shows the <xref:Microsoft.Maui.Controls.Label> formatting when the <xref:Microsoft.Maui.Controls.CheckBox> is checked:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/checkbox/checkbox-databinding.png" alt-text="Screenshot of a data bound CheckBox.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/checkbox/checkbox-databinding-net11.png" alt-text="Screenshot of a data bound CheckBox.":::
+
+::: moniker-end
 
 For more information about triggers, see [Triggers](~/fundamentals/triggers.md).
 
@@ -114,13 +152,35 @@ Sometimes an application enters a state where a <xref:Microsoft.Maui.Controls.Ch
 
 In addition to the properties that <xref:Microsoft.Maui.Controls.CheckBox> inherits from the <xref:Microsoft.Maui.Controls.View> class, <xref:Microsoft.Maui.Controls.CheckBox> also defines a `Color` property that sets its color to a <xref:Microsoft.Maui.Graphics.Color>:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <CheckBox Color="Red" />
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<CheckBox Color="Crimson" />
+```
+
+::: moniker-end
+
 The following screenshot shows a series of checked <xref:Microsoft.Maui.Controls.CheckBox> objects, where each object has its `Color` property set to a different <xref:Microsoft.Maui.Graphics.Color>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/checkbox/checkbox-colors.png" alt-text="Screenshot of colored CheckBoxes.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/checkbox/checkbox-colors-net11.png" alt-text="Screenshot of colored CheckBoxes.":::
+
+::: moniker-end
 
 ## CheckBox visual states
 

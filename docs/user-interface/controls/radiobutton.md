@@ -1,20 +1,48 @@
 ---
 title: "RadioButton"
 description: "The .NET MAUI RadioButton is a type of button that allows users to select one option from a set. Each option is represented by one radio button, and you can only select one radio button in a group."
-ms.date: 03/08/2026
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # RadioButton
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-radiobutton)
 
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the RadioButtonDemos sample, which adds its own styling, such as fonts, accent colors, and a surface around each example. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
+
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.RadioButton> is a type of button that allows users to select one option from a set. Each option is represented by one radio button, and you can only select one radio button in a group. By default, each <xref:Microsoft.Maui.Controls.RadioButton> displays text:
+
+::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/radiobutton/radiobuttons-default.png" alt-text="Screenshot of RadioButtons.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radiobutton/radiobuttons-default-net11.png" alt-text="Screenshot of RadioButtons.":::
+
+::: moniker-end
+
 However, on some platforms a <xref:Microsoft.Maui.Controls.RadioButton> can display a <xref:Microsoft.Maui.Controls.View>, and on all platforms the appearance of each <xref:Microsoft.Maui.Controls.RadioButton> can be redefined with a <xref:Microsoft.Maui.Controls.ControlTemplate>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/radiobutton/radiobuttons-controltemplate.png" alt-text="Screenshot of re-defined RadioButtons.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radiobutton/radiobuttons-controltemplate-net11.png" alt-text="Screenshot of re-defined RadioButtons.":::
+
+::: moniker-end
 
 <xref:Microsoft.Maui.Controls.RadioButton> defines the following properties:
 
@@ -59,6 +87,8 @@ The appearance of a <xref:Microsoft.Maui.Controls.RadioButton> is defined by the
 
 A <xref:Microsoft.Maui.Controls.RadioButton> displays text when the `Content` property is assigned a `string`:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <StackLayout>
     <Label Text="What's your favorite animal?" />
@@ -70,13 +100,43 @@ A <xref:Microsoft.Maui.Controls.RadioButton> displays text when the `Content` pr
 </StackLayout>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<VerticalStackLayout>
+    <Label Text="What's your favorite animal?"
+           FontAttributes="Bold" />
+    <RadioButton Content="Cat" />
+    <RadioButton Content="Dog" />
+    <RadioButton Content="Elephant" />
+    <RadioButton Content="Monkey"
+                 IsChecked="true" />
+</VerticalStackLayout>
+```
+
+::: moniker-end
+
 In this example, <xref:Microsoft.Maui.Controls.RadioButton> objects are implicitly grouped inside the same parent container. This XAML results in the appearance shown in the following screenshot:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/radiobutton/radiobuttons-text.png" alt-text="Screenshot of text-based RadioButtons.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radiobutton/radiobuttons-text-net11.png" alt-text="Screenshot of text-based RadioButtons.":::
+
+::: moniker-end
 
 ### Display arbitrary content
 
 On iOS and Windows, a <xref:Microsoft.Maui.Controls.RadioButton> can display arbitrary content when the `Content` property is assigned a <xref:Microsoft.Maui.Controls.View>:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <StackLayout>
@@ -108,11 +168,72 @@ On iOS and Windows, a <xref:Microsoft.Maui.Controls.RadioButton> can display arb
 </StackLayout>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<VerticalStackLayout>
+    <Label Text="What's your favorite animal?"
+           FontAttributes="Bold" />
+    <RadioButton SemanticProperties.Description="Cat">
+        <RadioButton.Content>
+            <Image Source="cat.png"
+                   HorizontalOptions="Start"
+                   SemanticProperties.Description="Cat" />
+        </RadioButton.Content>
+    </RadioButton>
+    <RadioButton SemanticProperties.Description="Dog">
+        <RadioButton.Content>
+            <Image Source="dog.png"
+                   HorizontalOptions="Start"
+                   SemanticProperties.Description="Dog" />
+        </RadioButton.Content>
+    </RadioButton>
+    <RadioButton SemanticProperties.Description="Elephant">
+        <RadioButton.Content>
+            <Image Source="elephant.png"
+                   HorizontalOptions="Start"
+                   SemanticProperties.Description="Elephant" />
+        </RadioButton.Content>
+    </RadioButton>
+    <RadioButton SemanticProperties.Description="Monkey">
+        <RadioButton.Content>
+            <Image Source="monkey.png"
+                   HorizontalOptions="Start"
+                   SemanticProperties.Description="Monkey" />
+        </RadioButton.Content>
+    </RadioButton>
+</VerticalStackLayout>
+```
+
+::: moniker-end
+
 In this example, <xref:Microsoft.Maui.Controls.RadioButton> objects are implicitly grouped inside the same parent container. This XAML results in the appearance shown in the following screenshot:
+
+::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/radiobutton/radiobuttons-view.png" alt-text="Screenshot of view-based RadioButtons.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radiobutton/radiobuttons-view-net11.png" alt-text="Screenshot of view-based RadioButtons.":::
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 On Android, <xref:Microsoft.Maui.Controls.RadioButton> objects will display a string-based representation of the <xref:Microsoft.Maui.Controls.View> object that's been set as content.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+The previous screenshot is from iOS. On Android, <xref:Microsoft.Maui.Controls.RadioButton> objects display a string-based representation of the <xref:Microsoft.Maui.Controls.View> object that's been set as content.
+
+::: moniker-end
 
 > [!NOTE]
 > When a <xref:Microsoft.Maui.Controls.ControlTemplate> is applied to a <xref:Microsoft.Maui.Controls.RadioButton>, a <xref:Microsoft.Maui.Controls.View> can be assigned to the `RadioButton.Content` property on all platforms. For more information, see [Redefine RadioButton appearance](#redefine-radiobutton-appearance).
@@ -122,6 +243,8 @@ On Android, <xref:Microsoft.Maui.Controls.RadioButton> objects will display a st
 Each <xref:Microsoft.Maui.Controls.RadioButton> object has a `Value` property, of type `object`, which defines an optional unique value to associate with the radio button. This enables the value of a <xref:Microsoft.Maui.Controls.RadioButton> to be different to its content, and is particularly useful when <xref:Microsoft.Maui.Controls.RadioButton> objects are displaying <xref:Microsoft.Maui.Controls.View> objects.
 
 The following XAML shows setting the `Content` and `Value` properties on each <xref:Microsoft.Maui.Controls.RadioButton> object:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <StackLayout>
@@ -153,6 +276,51 @@ The following XAML shows setting the `Content` and `Value` properties on each <x
 </StackLayout>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<VerticalStackLayout>
+    <Label Text="What's your favorite animal?"
+           FontAttributes="Bold" />
+    <RadioButton Value="Cat"
+                 SemanticProperties.Description="Cat">
+        <RadioButton.Content>
+            <Image Source="cat.png"
+                   HorizontalOptions="Start"
+                   SemanticProperties.Description="Cat" />
+        </RadioButton.Content>
+    </RadioButton>
+    <RadioButton Value="Dog"
+                 SemanticProperties.Description="Dog">
+        <RadioButton.Content>
+            <Image Source="dog.png"
+                   HorizontalOptions="Start"
+                   SemanticProperties.Description="Dog" />
+        </RadioButton.Content>
+    </RadioButton>
+    <RadioButton Value="Elephant"
+                 SemanticProperties.Description="Elephant">
+        <RadioButton.Content>
+            <Image Source="elephant.png"
+                   HorizontalOptions="Start"
+                   SemanticProperties.Description="Elephant" />
+        </RadioButton.Content>
+    </RadioButton>
+    <RadioButton Value="Monkey"
+                 SemanticProperties.Description="Monkey">
+        <RadioButton.Content>
+            <Image Source="monkey.png"
+                   HorizontalOptions="Start"
+                   SemanticProperties.Description="Monkey" />
+        </RadioButton.Content>
+    </RadioButton>
+</VerticalStackLayout>
+```
+
+::: moniker-end
+
 In this example, each <xref:Microsoft.Maui.Controls.RadioButton> has an <xref:Microsoft.Maui.Controls.Image> as its content, while also defining a string-based value. This enables the value of the checked radio button to be easily identified.
 
 ## Group RadioButtons
@@ -170,6 +338,8 @@ Radio buttons work in groups, and there are three approaches to grouping radio b
 
 The following XAML example shows explicitly grouping <xref:Microsoft.Maui.Controls.RadioButton> objects by setting their `GroupName` properties:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <Label Text="What's your favorite color?" />
 <RadioButton Content="Red"
@@ -182,11 +352,32 @@ The following XAML example shows explicitly grouping <xref:Microsoft.Maui.Contro
              GroupName="colors" />
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Label Text="What's your favorite color?"
+       FontAttributes="Bold" />
+<RadioButton Content="Red"
+             GroupName="colors" />
+<RadioButton Content="Green"
+             GroupName="colors" />
+<RadioButton Content="Blue"
+             GroupName="colors" />
+<RadioButton Content="Other"
+             GroupName="colors" />
+```
+
+::: moniker-end
+
 In this example, each <xref:Microsoft.Maui.Controls.RadioButton> is mutually exclusive because it shares the same `GroupName` value.
 
 ### Explicit grouping with the RadioButtonGroup.GroupName attached property
 
 The `RadioButtonGroup` class defines a `GroupName` attached property, of type `string`, which can be set on a `Layout<View>` object. This enables any layout to be turned into a radio button group:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <StackLayout RadioButtonGroup.GroupName="colors">
@@ -198,7 +389,34 @@ The `RadioButtonGroup` class defines a `GroupName` attached property, of type `s
 </StackLayout>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<VerticalStackLayout RadioButtonGroup.GroupName="colors">
+    <Label Text="What's your favorite color?"
+           FontAttributes="Bold" />
+    <RadioButton Content="Red" />
+    <RadioButton Content="Green" />
+    <RadioButton Content="Blue" />
+    <RadioButton Content="Other" />
+</VerticalStackLayout>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, each <xref:Microsoft.Maui.Controls.RadioButton> in the <xref:Microsoft.Maui.Controls.StackLayout> will have its `GroupName` property set to `colors`, and will be mutually exclusive.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, each <xref:Microsoft.Maui.Controls.RadioButton> in the <xref:Microsoft.Maui.Controls.VerticalStackLayout> will have its `GroupName` property set to `colors`, and will be mutually exclusive.
+
+::: moniker-end
 
 > [!NOTE]
 > When an `ILayout` object that sets the `RadioButtonGroup.GroupName` attached property contains a <xref:Microsoft.Maui.Controls.RadioButton> that sets its `GroupName` property, the value of the `RadioButton.GroupName` property will take precedence.
@@ -234,6 +452,8 @@ The `RadioButtonGroup` class defines a `SelectedValue` attached property, of typ
 
 When the `IsChecked` property changes, either through user or programmatic manipulation, the `RadioButtonGroup.SelectedValue` attached property also changes. Therefore, the `RadioButtonGroup.SelectedValue` attached property can be data bound to a property that stores the user's selection:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage ...
              xmlns:local="clr-namespace:RadioButtonDemos"
@@ -253,7 +473,7 @@ When the `IsChecked` property changes, either through user or programmatic manip
         <Label x:Name="animalLabel">
             <Label.FormattedText>
                 <FormattedString>
-                    <Span Text="You have chosen:" />
+                    <Span Text="You have chosen: " />
                     <Span Text="{Binding Selection}" />
                 </FormattedString>
             </Label.FormattedText>
@@ -262,6 +482,40 @@ When the `IsChecked` property changes, either through user or programmatic manip
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage ...
+             xmlns:local="clr-namespace:RadioButtonDemos"
+             x:DataType="local:AnimalViewModel">
+    <VerticalStackLayout RadioButtonGroup.GroupName="{Binding GroupName}"
+                         RadioButtonGroup.SelectedValue="{Binding Selection}">
+        <Label Text="What's your favorite animal?"
+               FontAttributes="Bold" />
+        <RadioButton Content="Cat"
+                     Value="Cat" />
+        <RadioButton Content="Dog"
+                     Value="Dog" />
+        <RadioButton Content="Elephant"
+                     Value="Elephant" />
+        <RadioButton Content="Monkey"
+                     Value="Monkey"/>
+        <Label x:Name="animalLabel">
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="You have chosen: " />
+                    <Span Text="{Binding Selection}" />
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+    </VerticalStackLayout>
+</ContentPage>
+```
+
+::: moniker-end
+
 In this example, the value of the `RadioButtonGroup.GroupName` attached property is set by the `GroupName` property on the binding context. Similarly, the value of the `RadioButtonGroup.SelectedValue` attached property is set by the `Selection` property on the binding context. In addition, the `Selection` property is updated to the `Value` property of the checked <xref:Microsoft.Maui.Controls.RadioButton>.
 
 ## RadioButton visual states
@@ -269,6 +523,8 @@ In this example, the value of the `RadioButtonGroup.GroupName` attached property
 <xref:Microsoft.Maui.Controls.RadioButton> objects have `Checked` and `Unchecked` visual states that can be used to initiate a visual change when a <xref:Microsoft.Maui.Controls.RadioButton> is checked or unchecked.
 
 The following XAML example shows how to define a visual state for the `Checked` and `Unchecked` states:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage ...>
@@ -308,9 +564,64 @@ The following XAML example shows how to define a visual state for the `Checked` 
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage ...>
+    <ContentPage.Resources>
+        <Style TargetType="RadioButton">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CheckedStates">
+                        <VisualState x:Name="Checked">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor"
+                                        Value="Green" />
+                                <Setter Property="Opacity"
+                                        Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Unchecked">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor"
+                                        Value="Red" />
+                                <Setter Property="Opacity"
+                                        Value="0.5" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+    <VerticalStackLayout>
+        <Label Text="What's your favorite mode of transport?"
+               FontAttributes="Bold" />
+        <RadioButton Content="Car" />
+        <RadioButton Content="Bike" />
+        <RadioButton Content="Train" />
+        <RadioButton Content="Walking" />
+    </VerticalStackLayout>
+</ContentPage>
+```
+
+::: moniker-end
+
 In this example, the implicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.RadioButton> objects. The `Checked` <xref:Microsoft.Maui.Controls.VisualState> specifies that when a <xref:Microsoft.Maui.Controls.RadioButton> is checked, its `TextColor` property will be set to green with an `Opacity` value of 1. The `Unchecked` <xref:Microsoft.Maui.Controls.VisualState> specifies that when a <xref:Microsoft.Maui.Controls.RadioButton> is in a unchecked state, its `TextColor` property will be set to red with an `Opacity` value of 0.5. Therefore, the overall effect is that when a <xref:Microsoft.Maui.Controls.RadioButton> is unchecked it's red and partially transparent, and is green without transparency when it's checked:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/radiobutton/radiobuttons-visualstates.png" alt-text="Screenshot of RadioButton visual states.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radiobutton/radiobuttons-visualstates-net11.png" alt-text="Screenshot of RadioButton visual states.":::
+
+::: moniker-end
 
 For more information about visual states, see [Visual states](~/user-interface/visual-states.md).
 
@@ -319,6 +630,8 @@ For more information about visual states, see [Visual states](~/user-interface/v
 By default, <xref:Microsoft.Maui.Controls.RadioButton> objects use handlers to utilize native controls on supported platforms. However, <xref:Microsoft.Maui.Controls.RadioButton> visual structure can be redefined with a <xref:Microsoft.Maui.Controls.ControlTemplate>, so that <xref:Microsoft.Maui.Controls.RadioButton> objects have an identical appearance on all platforms. This is possible because the <xref:Microsoft.Maui.Controls.RadioButton> class inherits from the `TemplatedView` class.
 
 The following XAML shows a <xref:Microsoft.Maui.Controls.ControlTemplate> that can be used to redefine the visual structure of <xref:Microsoft.Maui.Controls.RadioButton> objects:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage ...>
@@ -392,12 +705,96 @@ The following XAML shows a <xref:Microsoft.Maui.Controls.ControlTemplate> that c
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage ...>
+    <ContentPage.Resources>
+        <ControlTemplate x:Key="RadioButtonTemplate">
+            <Border Stroke="#E3E0EC"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 16"
+                    Background="#EFEDF6"
+                    MinimumHeightRequest="96"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Start">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CheckedStates">
+                            <VisualState x:Name="Checked">
+                                <VisualState.Setters>
+                                    <Setter Property="Stroke"
+                                            Value="#512BD4" />
+                                    <Setter Property="Background"
+                                            Value="#ECE7FF" />
+                                    <Setter TargetName="check"
+                                            Property="Opacity"
+                                            Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Unchecked">
+                                <VisualState.Setters>
+                                    <Setter Property="Background"
+                                            Value="#EFEDF6" />
+                                    <Setter Property="Stroke"
+                                            Value="#E3E0EC" />
+                                    <Setter TargetName="check"
+                                            Property="Opacity"
+                                            Value="0" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Grid Margin="4"
+                      RowDefinitions="Auto,*">
+                    <Grid Margin="0,2,2,0"
+                          WidthRequest="18"
+                          HeightRequest="18"
+                          HorizontalOptions="End"
+                          VerticalOptions="Start">
+                        <Ellipse Stroke="#512BD4"
+                                 StrokeThickness="2"
+                                 Fill="#FFFFFF"
+                                 WidthRequest="18"
+                                 HeightRequest="18"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center" />
+                        <Ellipse x:Name="check"
+                                 Fill="#512BD4"
+                                 WidthRequest="8"
+                                 HeightRequest="8"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center" />
+                    </Grid>
+                    <ContentPresenter Grid.Row="1"
+                                      VerticalOptions="Center"
+                                      Margin="0,2,0,4" />
+                </Grid>
+            </Border>
+        </ControlTemplate>
+
+        <Style TargetType="RadioButton">
+            <Setter Property="ControlTemplate"
+                    Value="{StaticResource RadioButtonTemplate}" />
+        </Style>
+    </ContentPage.Resources>
+    <!-- Page content -->
+</ContentPage>
+```
+
+::: moniker-end
+
 In this example, the root element of the <xref:Microsoft.Maui.Controls.ControlTemplate> is a <xref:Microsoft.Maui.Controls.Border> object that defines `Checked` and `Unchecked` visual states. The <xref:Microsoft.Maui.Controls.Border> object uses a combination of <xref:Microsoft.Maui.Controls.Grid>, <xref:Microsoft.Maui.Controls.Shapes.Ellipse>, and <xref:Microsoft.Maui.Controls.ContentPresenter> objects to define the visual structure of a <xref:Microsoft.Maui.Controls.RadioButton>. The example also includes an *implicit* style that will assign the `RadioButtonTemplate` to the <xref:Microsoft.Maui.Controls.ControlTemplate> property of any <xref:Microsoft.Maui.Controls.RadioButton> objects on the page.
 
 > [!NOTE]
 > The <xref:Microsoft.Maui.Controls.ContentPresenter> object marks the location in the visual structure where <xref:Microsoft.Maui.Controls.RadioButton> content will be displayed.
 
 The following XAML shows <xref:Microsoft.Maui.Controls.RadioButton> objects that consume the <xref:Microsoft.Maui.Controls.ControlTemplate> via the *implicit* style:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <StackLayout>
@@ -456,9 +853,108 @@ The following XAML shows <xref:Microsoft.Maui.Controls.RadioButton> objects that
 </StackLayout>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<VerticalStackLayout Spacing="12">
+    <Label Text="What's your favorite animal?"
+           FontAttributes="Bold" />
+    <Grid RadioButtonGroup.GroupName="animals"
+          ColumnDefinitions="*,*,*,*"
+          ColumnSpacing="8">
+        <RadioButton Grid.Column="0"
+                     Value="Cat"
+                     SemanticProperties.Description="Cat">
+            <RadioButton.Content>
+                <VerticalStackLayout Spacing="4">
+                    <Image Source="cat.png"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                    <Label Text="Cat"
+                           FontSize="13"
+                           LineBreakMode="TailTruncation"
+                           HorizontalOptions="Center"
+                           VerticalOptions="End" />
+                </VerticalStackLayout>
+            </RadioButton.Content>
+        </RadioButton>
+        <RadioButton Grid.Column="1"
+                     Value="Dog"
+                     SemanticProperties.Description="Dog">
+            <RadioButton.Content>
+                <VerticalStackLayout Spacing="4">
+                    <Image Source="dog.png"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                    <Label Text="Dog"
+                           FontSize="13"
+                           LineBreakMode="TailTruncation"
+                           HorizontalOptions="Center"
+                           VerticalOptions="End" />
+                </VerticalStackLayout>
+            </RadioButton.Content>
+        </RadioButton>
+        <RadioButton Grid.Column="2"
+                     Value="Elephant"
+                     SemanticProperties.Description="Elephant">
+            <RadioButton.Content>
+                <VerticalStackLayout Spacing="4">
+                    <Image Source="elephant.png"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                    <Label Text="Elephant"
+                           FontSize="13"
+                           LineBreakMode="TailTruncation"
+                           HorizontalOptions="Center"
+                           VerticalOptions="End" />
+                </VerticalStackLayout>
+            </RadioButton.Content>
+        </RadioButton>
+        <RadioButton Grid.Column="3"
+                     Value="Monkey"
+                     SemanticProperties.Description="Monkey">
+            <RadioButton.Content>
+                <VerticalStackLayout Spacing="4">
+                    <Image Source="monkey.png"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                    <Label Text="Monkey"
+                           FontSize="13"
+                           LineBreakMode="TailTruncation"
+                           HorizontalOptions="Center"
+                           VerticalOptions="End" />
+                </VerticalStackLayout>
+            </RadioButton.Content>
+        </RadioButton>
+    </Grid>
+</VerticalStackLayout>
+```
+
+::: moniker-end
+
 In this example, the visual structure defined for each <xref:Microsoft.Maui.Controls.RadioButton> is replaced with the visual structure defined in the <xref:Microsoft.Maui.Controls.ControlTemplate>, and so at runtime the objects in the <xref:Microsoft.Maui.Controls.ControlTemplate> become part of the visual tree for each <xref:Microsoft.Maui.Controls.RadioButton>. In addition, the content for each <xref:Microsoft.Maui.Controls.RadioButton> is substituted into the <xref:Microsoft.Maui.Controls.ContentPresenter> defined in the control template. This results in the following <xref:Microsoft.Maui.Controls.RadioButton> appearance:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/radiobutton/radiobuttons-templated.png" alt-text="Screenshot of templated RadioButtons.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radiobutton/radiobuttons-templated-net11.png" alt-text="Screenshot of templated RadioButtons.":::
+
+::: moniker-end
 
 For more information about control templates, see [Control templates](~/fundamentals/controltemplate.md).
 

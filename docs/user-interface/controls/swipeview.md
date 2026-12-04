@@ -1,12 +1,20 @@
 ---
 title: "SwipeView"
 description: "The .NET MAUI SwipeView is a container control that wraps around an item of content, and provides context menu items that are revealed by a swipe gesture."
-ms.date: 09/02/2026
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # SwipeView
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-swipeview)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the SwipeViewDemos sample, which adds its own styling, such as fonts, accent colors, and a surface around each example. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.SwipeView> is a container control that wraps around an item of content, and provides context menu items that are revealed by a swipe gesture:
 
@@ -44,6 +52,8 @@ A <xref:Microsoft.Maui.Controls.SwipeView> must define the content that the <xre
 
 The following example shows how to instantiate a <xref:Microsoft.Maui.Controls.SwipeView> in XAML:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <SwipeView>
     <SwipeView.LeftItems>
@@ -69,7 +79,40 @@ The following example shows how to instantiate a <xref:Microsoft.Maui.Controls.S
 </SwipeView>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<SwipeView>
+    <SwipeView.LeftItems>
+        <SwipeItems>
+            <SwipeItem Text="Favorite"
+                       IconImageSource="favorite.png"
+                       BackgroundColor="LightGreen"
+                       Invoked="OnFavoriteSwipeItemInvoked" />
+            <SwipeItem Text="Delete"
+                       IconImageSource="delete.png"
+                       BackgroundColor="LightPink"
+                       Invoked="OnDeleteSwipeItemInvoked" />
+        </SwipeItems>
+    </SwipeView.LeftItems>
+    <!-- Content -->
+    <Grid HeightRequest="60"
+          Padding="16,0"
+          BackgroundColor="#EFEDF6">
+        <Label Text="Swipe right"
+               HorizontalOptions="Start"
+               VerticalOptions="Center" />
+    </Grid>
+</SwipeView>
+```
+
+::: moniker-end
+
 The equivalent C# code is:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 // SwipeItems
@@ -112,13 +155,80 @@ SwipeView swipeView = new SwipeView
 };
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+// SwipeItems
+SwipeItem favoriteSwipeItem = new SwipeItem
+{
+    Text = "Favorite",
+    IconImageSource = "favorite.png",
+    BackgroundColor = Colors.LightGreen
+};
+favoriteSwipeItem.Invoked += OnFavoriteSwipeItemInvoked;
+
+SwipeItem deleteSwipeItem = new SwipeItem
+{
+    Text = "Delete",
+    IconImageSource = "delete.png",
+    BackgroundColor = Colors.LightPink
+};
+deleteSwipeItem.Invoked += OnDeleteSwipeItemInvoked;
+
+List<SwipeItem> swipeItems = new List<SwipeItem>() { favoriteSwipeItem, deleteSwipeItem };
+
+// SwipeView content
+Grid grid = new Grid
+{
+    HeightRequest = 60,
+    Padding = new Thickness(16, 0),
+    BackgroundColor = Color.FromArgb("#EFEDF6")
+};
+grid.Add(new Label
+{
+    Text = "Swipe right",
+    HorizontalOptions = LayoutOptions.Start,
+    VerticalOptions = LayoutOptions.Center
+});
+
+SwipeView swipeView = new SwipeView
+{
+    LeftItems = new SwipeItems(swipeItems),
+    Content = grid
+};
+```
+
+::: moniker-end
+
 In this example, the <xref:Microsoft.Maui.Controls.SwipeView> content is a <xref:Microsoft.Maui.Controls.Grid> that contains a <xref:Microsoft.Maui.Controls.Label>:
+
+::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/swipeview/swipeview-content.png" alt-text="Screenshot of SwipeView content.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/swipeview/swipeview-content-net11.png" alt-text="Screenshot of SwipeView content.":::
+
+::: moniker-end
+
 The swipe items are used to perform actions on the <xref:Microsoft.Maui.Controls.SwipeView> content, and are revealed when the control is swiped from the left side:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/swipeview/swipeview-swipeitems.png" alt-text="Screenshot of SwipeView swipe items.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/swipeview/swipeview-swipeitems-net11.png" alt-text="Screenshot of SwipeView swipe items.":::
+
+::: moniker-end
 
 By default, a swipe item is executed when it is tapped by the user. However, this behavior can be changed. For more information, see [Swipe mode](#swipe-mode).
 
@@ -166,7 +276,17 @@ The following example shows two `SwipeItem` objects in the `LeftItems` collectio
 
 The appearance of each `SwipeItem` is defined by a combination of the `Text`, `IconImageSource`, and `BackgroundColor` properties:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/swipeview/swipeview-swipeitems.png" alt-text="Screenshot of SwipeView swipe items.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/swipeview/swipeview-swipeitems-net11.png" alt-text="Screenshot of SwipeView swipe items.":::
+
+::: moniker-end
 
 When a `SwipeItem` is tapped, its `Invoked` event fires and is handled by its registered event handler. In addition, the `MenuItem.Clicked` event fires. Alternatively, the `Command` property can be set to an <xref:System.Windows.Input.ICommand> implementation that will be executed when the `SwipeItem` is invoked.
 
@@ -339,6 +459,8 @@ The `SwipeItemView` class also defines an `Invoked` event that's raised when the
 
 The following example shows a `SwipeItemView` object in the `LeftItems` collection of a <xref:Microsoft.Maui.Controls.SwipeView>:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <SwipeView>
     <SwipeView.LeftItems>
@@ -361,7 +483,49 @@ The following example shows a `SwipeItemView` object in the `LeftItems` collecti
 </SwipeView>
 ```
 
-In this example, the `SwipeItemView` comprises a <xref:Microsoft.Maui.Controls.StackLayout> containing an <xref:Microsoft.Maui.Controls.Entry> and a <xref:Microsoft.Maui.Controls.Label>. After the user enters input into the <xref:Microsoft.Maui.Controls.Entry>, the rest of the `SwipeViewItem` can be tapped which executes the <xref:System.Windows.Input.ICommand> defined by the `SwipeItemView.Command` property.
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<SwipeView>
+    <SwipeView.LeftItems>
+        <SwipeItems SwipeBehaviorOnInvoked="RemainOpen">
+            <SwipeItemView Command="{Binding CheckAnswerCommand}"
+                           CommandParameter="{Binding x:DataType='Entry', Source={x:Reference resultEntry}, Path=Text}">
+                <VerticalStackLayout Margin="10"
+                                     WidthRequest="180"
+                                     Spacing="8">
+                    <Entry x:Name="resultEntry"
+                           Placeholder="Enter answer"
+                           Keyboard="Numeric"
+                           WidthRequest="160"
+                           HorizontalTextAlignment="Center"
+                           HorizontalOptions="Center" />
+                    <Label Text="Check"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </SwipeItemView>
+        </SwipeItems>
+    </SwipeView.LeftItems>
+    <!-- Content -->
+</SwipeView>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
+In this example, the `SwipeItemView` comprises a <xref:Microsoft.Maui.Controls.StackLayout> containing an <xref:Microsoft.Maui.Controls.Entry> and a <xref:Microsoft.Maui.Controls.Label>. After the user enters input into the <xref:Microsoft.Maui.Controls.Entry>, the rest of the `SwipeItemView` can be tapped which executes the <xref:System.Windows.Input.ICommand> defined by the `SwipeItemView.Command` property.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the `SwipeItemView` comprises a <xref:Microsoft.Maui.Controls.VerticalStackLayout> containing an <xref:Microsoft.Maui.Controls.Entry> and a <xref:Microsoft.Maui.Controls.Label>. After the user enters input into the <xref:Microsoft.Maui.Controls.Entry>, the rest of the `SwipeItemView` can be tapped which executes the <xref:System.Windows.Input.ICommand> defined by the `SwipeItemView.Command` property. The `SwipeItems` object sets `SwipeBehaviorOnInvoked` to `RemainOpen`, because tapping the <xref:Microsoft.Maui.Controls.Entry> also invokes the `SwipeItemView`, which can otherwise close the <xref:Microsoft.Maui.Controls.SwipeView> before the user enters an answer.
+
+::: moniker-end
 
 ## Open and close a SwipeView programmatically
 
