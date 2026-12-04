@@ -524,7 +524,17 @@ public class NotificationEventArgs : EventArgs
 
 On Android, when a notification is sent it appears as an icon in the status bar:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/local-notifications/android-notification-area.png" alt-text="A notification icon in the status bar on Android.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/local-notifications/android-notification-area-net11.png" alt-text="A notification icon, highlighted with a red box, in the status bar on Android.":::
+
+::: moniker-end
 
 When you swipe down on the status bar the notification drawer opens:
 
