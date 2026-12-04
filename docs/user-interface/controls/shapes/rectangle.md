@@ -1,7 +1,8 @@
 ---
 title: "Rectangle"
 description: "The .NET MAUI Rectangle class can be used to draw rectangles."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Rectangle
@@ -41,7 +42,17 @@ The following XAML example shows how to draw a filled rectangle:
 
 In this example, a red filled rectangle with dimensions 150x50 (device-independent units) is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/rectangle/filled.png" alt-text="Filled rectangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/rectangle/filled-net11.png" alt-text="Filled rectangle.":::
+
+::: moniker-end
 
 The following XAML example shows how to draw a filled rectangle, with rounded corners:
 
@@ -58,6 +69,16 @@ The following XAML example shows how to draw a filled rectangle, with rounded co
 
 In this example, a blue filled rectangle with rounded corners is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/rectangle/rounded.png" alt-text="Rectangle with rounded corners.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/rectangle/rounded-net11.png" alt-text="Rectangle with rounded corners.":::
+
+::: moniker-end
 
 For information about drawing a dashed rectangle, see [Draw dashed shapes](index.md#draw-dashed-shapes).
