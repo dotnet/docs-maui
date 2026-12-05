@@ -41,8 +41,8 @@ ms.date: 09/08/2026
 ::: moniker range=">=net-maui-11.0"
 
 - Android 7.0 (API 24) or higher is required.
-- iOS 12.2 or higher is required.
-- macOS 12 or higher, using Mac Catalyst.
+- iOS 15.0 or higher is required.
+- macOS 14 or higher, using Mac Catalyst.
 - Windows 11 and Windows 10 version 1809 or higher, using [Windows UI Library (WinUI) 3](/windows/apps/winui/winui3/).
 
 > [!NOTE]
@@ -53,7 +53,7 @@ ms.date: 09/08/2026
 
 - Android 7.0 (API 24) or higher is required.
 - iOS 16.4 or higher is required.
-- macOS 12 or higher, using Mac Catalyst.
+- macOS 14 or higher, using Mac Catalyst.
 
 ::: moniker-end
 
