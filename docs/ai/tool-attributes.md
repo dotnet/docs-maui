@@ -39,7 +39,7 @@ public class PlantCatalogService
     [Description("Searches the plant catalog by name.")]
     [ExportAIFunction("search_plants")]
     public List<PlantInfo> SearchPlants(
-        [Description("Optional text to filter plant names by.")] string? query = null)
+        [Description("Optional text to filter plant names by.")] string query = "")
     {
         // Search the catalog.
         return [];
