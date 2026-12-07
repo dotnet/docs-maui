@@ -26,14 +26,14 @@ Use the `CacheDirectory` property to get the app's directory for **cache data**.
 
 ### App data directory
 
-Use the `AppDataDirectory` property to get the app's top-level directory for data that your app owns and needs to keep, such as a local database, settings files, or other files that your app manages on behalf of the user. Files in this directory are stored in app-specific storage, and your app doesn't need to request storage permissions to read and write them. This directory isn't intended for documents that users browse and manage themselves, for example with a file manager.
+Use the `AppDataDirectory` property to get the app's top-level directory for data that your app owns and needs to keep, such as a local database, settings files, or other files that your app manages on behalf of the user. For Android, iOS, Windows, and sandboxed Mac Catalyst apps, this directory is app-specific storage, and your app doesn't need to request storage permissions to read and write files there. In a Mac Catalyst app without App Sandbox, this property returns the user's shared `Library` directory; use an app-specific subdirectory to avoid collisions with other apps. For details about sandbox-dependent paths, see [System special folders](~/macios/system-special-folders.md). This directory isn't intended for documents that users browse and manage themselves, for example with a file manager.
 
 :::code language="csharp" source="../snippets/shared_1/Storage.cs" id="filesys_appdata":::
 
 The app data directory isn't a synced folder. Depending on the platform, the app's configuration, and the user's device settings, files in this directory might be included in a device backup that's restored later, for example when the user sets up a new device. A backup isn't the same as file syncing: it doesn't keep files up to date across devices. A backup might be stored in a cloud service. For example, Android Auto Backup stores app data in a private folder in the user's Google Drive account. However, backed-up files don't appear as documents that users can browse in iCloud Drive or Google Drive. For more information, see [Backup and restore](#backup-and-restore).
 
 > [!NOTE]
-> `Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)` doesn't necessarily return the same directory as `FileSystem.AppDataDirectory`. For example, on iOS and Mac Catalyst, `LocalApplicationData` returns the app's `Documents` directory, while `AppDataDirectory` returns the app's `Library` directory. On Windows, `AppDataDirectory` returns a folder that's specific to your app. If you change the API that your app uses to build file paths, existing files stay in their original location, so you need to move them to the new location yourself.
+> `Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)` doesn't necessarily return the same directory as `FileSystem.AppDataDirectory`. For example, on iOS and Mac Catalyst, `LocalApplicationData` returns `Documents`, while `AppDataDirectory` returns `Library`. These directories are inside the app container on iOS and sandboxed Mac Catalyst apps, but inside the user's home directory on unsandboxed Mac Catalyst apps. On Windows, `AppDataDirectory` returns a folder that's specific to your app. If you change the API that your app uses to build file paths, existing files stay in their original location, so you need to move them to the new location yourself.
 
 ### Choose a storage location
 
@@ -45,7 +45,7 @@ The following table summarizes where to store common types of app data:
 | Data that your app can re-create or download again, and that it can afford to have the system delete at any time, such as thumbnails. | `FileSystem.CacheDirectory` |
 | Small key/value settings. | [Preferences](preferences.md) |
 | Small secrets, such as tokens. | [Secure storage](secure-storage.md) |
-| Files that users create and want to open in other apps, such as exports. | Let the user send the file to another app, for example with [Share](../data/share.md). Users can't browse files in the app data directory. |
+| Files that users create and want to open in other apps, such as exports. | Let the user send the file to another app, for example with [Share](../data/share.md), rather than requiring them to locate it in the app data directory. |
 
 ## Bundled files
 

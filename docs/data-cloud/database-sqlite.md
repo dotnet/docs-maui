@@ -73,7 +73,7 @@ In this example, the constants file specifies default `SQLiteOpenFlag` enum valu
 You may need to specify different flags depending on how your database will be used. For more information about `SQLiteOpenFlags`, see [Opening A New Database Connection](https://www.sqlite.org/c3ref/open.html) on sqlite.org.
 
 > [!NOTE]
-> `FileSystem.AppDataDirectory` is app-specific storage. It isn't synced across devices, but on some platforms its contents are included in device backups by default. If your database shouldn't be included in backups, for example because it's large or your app can download it again, see [Backup and restore](~/platform-integration/storage/file-system-helpers.md#backup-and-restore). To exclude the database, change `DatabasePath` to a path in a subfolder of `FileSystem.AppDataDirectory`, and call `Directory.CreateDirectory` for that subfolder before you open the connection.
+> `FileSystem.AppDataDirectory` is intended for app-managed data. It isn't synced across devices, but on some platforms its contents are included in device backups by default. If your app can re-create or download the database, follow the platform-specific configuration and storage recommendations in [Backup and restore](~/platform-integration/storage/file-system-helpers.md#backup-and-restore) to exclude it from backups. Creating a subfolder alone doesn't exclude it. Before opening a connection at a new `DatabasePath`, create the destination directory and migrate any existing database, following the connection and related-file guidance in [Copy a database](#copy-a-database).
 
 ## Create TodoItem class
 
