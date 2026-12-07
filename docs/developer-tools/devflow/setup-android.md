@@ -75,7 +75,7 @@ When exactly one Android device or emulator is online, DevFlow adds missing mapp
 1. Deploy and run your app. When the agent registers, `maui devflow wait` adds the agent forward mapping.
 1. Run `maui devflow list` to confirm that the agent appears. This command also adds any missing mappings for registered Android agents.
 
-Other DevFlow commands that connect to an Android agent also add any missing mappings before they connect.
+Most DevFlow commands that connect to a registered Android agent also add missing mappings before they connect. Commands such as `maui devflow cdp status` don't repair forwarding; run `maui devflow list` first to add any missing mappings.
 
 ### Multiple devices
 
@@ -124,7 +124,7 @@ adb forward tcp:{port} tcp:{port}
 If more than one device is online, add `-s <device-serial>` to each command, for example `adb -s emulator-5554 forward tcp:{port} tcp:{port}`.
 
 > [!NOTE]
-> ADB removes the mappings when the emulator restarts or the device disconnects. Run `maui devflow list` or `maui devflow wait` again to restore them. The same mappings apply to physical devices connected through USB.
+> ADB removes the mappings when the emulator restarts or the device disconnects. Run `maui devflow wait` to restore the broker reverse mapping and then add the agent forward mapping when the app registers. Use `maui devflow list` to restore mappings only when an Android agent is already registered. The same mappings apply to physical devices connected through USB.
 
 ## Troubleshooting
 
