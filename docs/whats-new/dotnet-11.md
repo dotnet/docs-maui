@@ -1,7 +1,7 @@
 ---
 title: What's new in .NET MAUI for .NET 11
 description: Learn about the new features introduced in .NET MAUI for .NET 11.
-ms.date: 11/30/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -584,6 +584,7 @@ A single-page Shell app also defers unused tab infrastructure. In a matched 80-l
 
 - `Java.Lang.Object.JavaFinalize()` is obsolete. Override `Dispose(bool)` or use a C# finalizer instead. For more information, see [GitHub PR #11424](https://github.com/dotnet/android/pull/11424).
 - If an Android manifest has a partial `<uses-sdk>` element without `android:targetSdkVersion`, the build now writes the value from `$(TargetSdkVersion)`. Android previously used the minimum SDK as the target SDK in this case. Test behavior that Android gates by target SDK, or set `android:targetSdkVersion` explicitly. For more information, see [GitHub PR #12290](https://github.com/dotnet/android/pull/12290).
+- When R8 is enabled with `AndroidLinkTool=r8`, `AndroidR8ObfuscationMode` now defaults to `private-members` instead of `disabled`. This mode enables R8 optimization and lets R8 rename private and package-private Java members. It helps apps meet the [Google Play DEX code optimization requirements](https://support.google.com/googleplay/android-developer/answer/17492799#dex_code_optimization): starting in February 2027, apps with more than 10 MB of DEX code and games with more than 50 MB need at least 25% optimization, obfuscation, and shrinking, with R8 or another tool. R8 optimization can break some Java libraries. For an example, see [dotnet/android-libraries #1588](https://github.com/dotnet/android-libraries/issues/1588). To use the .NET 10 non-optimizing behavior, set `AndroidR8ObfuscationMode` to `disabled`. R8 still shrinks code in this mode. For more information, see [Control R8 optimization and obfuscation](~/android/deployment/publish-cli.md#control-r8-optimization-and-obfuscation) and [GitHub PR #12668](https://github.com/dotnet/android/pull/12668).
 
 ## `dotnet run`
 
