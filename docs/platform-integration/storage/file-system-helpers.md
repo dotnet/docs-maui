@@ -29,6 +29,8 @@ To get the app's top-level directory for any files that aren't user data files. 
 
 :::code language="csharp" source="../snippets/shared_1/Storage.cs" id="filesys_appdata":::
 
+For an example that writes and reads a text file in the app data directory, see the [Working with files sample](/samples/dotnet/maui-samples/workingwithfiles).
+
 ## Bundled files
 
 To open a file that is bundled into the app package, use the `OpenAppPackageFileAsync` method and pass the file name. This method returns a read-only <xref:System.IO.Stream> representing the file contents. The following example demonstrates using a method to read the text contents of a file:

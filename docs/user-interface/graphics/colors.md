@@ -127,3 +127,5 @@ ActivityIndicator activityIndicator = new ActivityIndicator
     IsRunning = true
 };
 ```
+
+For more examples of creating colors and using them in a .NET MAUI app, see the [Working with colors sample](/samples/dotnet/maui-samples/workingwithcolors).
