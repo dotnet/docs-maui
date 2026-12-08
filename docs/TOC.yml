@@ -1007,6 +1007,8 @@
               href: macios/info-plist.md
             - name: Linking
               href: ios/linking.md
+            - name: Live Activities
+              href: ios/live-activities.md
             - name: Interpreters
               href: macios/interpreter.md
             - name: Set up device for development
