@@ -1,7 +1,7 @@
 ---
 title: "XAML compilation"
 description: ".NET MAUI XAML is compiled directly into intermediate language (IL) with the XAML compiler (XAMLC)."
-ms.date: 11/28/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -129,10 +129,12 @@ For short computed values and event actions, see [C# expressions in XAML](csharp
 
 When XAML source generation is enabled, which is the default in .NET 11, you can use the `x:Code` directive to embed a small block of C# directly inside a XAML file. The XAML source generator extracts the code and emits it into the generated partial class for the page or view, so the inline members behave exactly as if they were declared in a code-behind file.
 
+`x:Code` also requires `SourceGen` as the file's only XAML inflator. `SourceGen` is the default in .NET 11, so you only need to act if your project or file overrides the inflator.
+
 `x:Code` is intended for short, view-local glue such as a single event handler or a private helper — it lets you keep that code next to the markup it serves without adding a separate code-behind partial. For anything larger, prefer a dedicated code-behind file.
 
 > [!IMPORTANT]
-> `x:Code` is a preview feature. To use it, set the `EnablePreviewFeatures` MSBuild property to `true` in your project file:
+> `x:Code` is a preview feature that requires .NET MAUI 11.0.20 or later. To use it, also set the `EnablePreviewFeatures` MSBuild property to `true` in your project file:
 >
 > ```xml
 > <PropertyGroup>
@@ -140,7 +142,7 @@ When XAML source generation is enabled, which is the default in .NET 11, you can
 > </PropertyGroup>
 > ```
 >
-> In .NET MAUI 11.0.0 and 11.0.10, any `x:Code` block causes the XAML source generator to fail with error `MAUIG1001`. The fix ships in .NET MAUI 11 SR2. Until you can update, keep the code in your code-behind file. For more information, see [GitHub issue #40328](https://github.com/dotnet/maui/issues/40328).
+> In .NET MAUI 11.0.0 and 11.0.10, any `x:Code` block causes the XAML source generator to fail with error `MAUIG1001`. To fix the error, update to .NET MAUI 11.0.20 or later. For more information, see [GitHub issue #40328](https://github.com/dotnet/maui/issues/40328).
 
 The `x:Code` element must be a direct child of the root element, and the root element must have an `x:Class` attribute. Wrap the code in a CDATA section so XAML doesn't try to parse it as markup:
 
@@ -164,9 +166,13 @@ The `x:Code` element must be a direct child of the root element, and the root el
 </ContentPage>
 ```
 
-`using` directives in an `x:Code` block are hoisted to the top of the generated file, while everything else is emitted as members of the page's partial class. The source generator reports the following diagnostics when `x:Code` is used incorrectly:
+`using` directives in an `x:Code` block are hoisted to the top of the generated file, while everything else is emitted as members of the page's partial class. The source generator reports the following diagnostics when you use `x:Code` incorrectly:
 
+- `MAUIX2012` — the project doesn't set `EnablePreviewFeatures` to `true`.
 - `MAUIX2015` — the `x:Code` element isn't a direct child of the root.
 - `MAUIX2016` — the root element doesn't have an `x:Class` attribute.
+- `MAUIX2023` — the file doesn't use `SourceGen` as its only XAML inflator.
+
+You can declare any member in an `x:Code` block, including the constructor, so a page doesn't need a code-behind file. For an example, see the `x:Code` page in the [XAML fundamentals sample](/samples/dotnet/maui-samples/xaml-fundamentals).
 
 :::moniker-end

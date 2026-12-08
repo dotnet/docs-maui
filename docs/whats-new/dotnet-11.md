@@ -416,10 +416,10 @@ VisualStateManager.InvalidateVisualStates(myButton);
 
 ### `x:Code` directive for inline C# in XAML
 
-The XAML source generator supports an `x:Code` directive that lets you inline a small block of C# directly inside a XAML file. This makes it easier to keep view-local glue code next to the markup it serves without creating a code-behind partial just for a single helper. `x:Code` is a preview feature, so you must set the `EnablePreviewFeatures` MSBuild property to `true` to use it.
+The XAML source generator supports an `x:Code` directive that lets you inline a small block of C# directly inside a XAML file. This makes it easier to keep view-local glue code next to the markup it serves without creating a code-behind partial just for a single helper. `x:Code` is a preview feature: it requires .NET MAUI 11.0.20 or later, and you must set the `EnablePreviewFeatures` MSBuild property to `true` to use it.
 
 > [!IMPORTANT]
-> In .NET MAUI 11.0.0 and 11.0.10, any `x:Code` block causes the XAML source generator to fail with error `MAUIG1001`. The fix ships in .NET MAUI 11 SR2. Until you can update, keep the code in your code-behind file. For more information, see [GitHub issue #40328](https://github.com/dotnet/maui/issues/40328).
+> In .NET MAUI 11.0.0 and 11.0.10, any `x:Code` block causes the XAML source generator to fail with error `MAUIG1001`. To fix the error, update to .NET MAUI 11.0.20 or later. For more information, see [GitHub issue #40328](https://github.com/dotnet/maui/issues/40328).
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -435,7 +435,7 @@ The XAML source generator supports an `x:Code` directive that lets you inline a 
 </ContentPage>
 ```
 
-For more information, see [Inline C# with the `x:Code` directive](~/xaml/xamlc.md#inline-c-with-the-xcode-directive) and GitHub PRs [#34715](https://github.com/dotnet/maui/pull/34715) and [#40392](https://github.com/dotnet/maui/pull/40392).
+For more information, see [Inline C# with the `x:Code` directive](~/xaml/xamlc.md#inline-c-with-the-xcode-directive), the `x:Code` page in the [XAML fundamentals sample](/samples/dotnet/maui-samples/xaml-fundamentals), and GitHub PRs [#34715](https://github.com/dotnet/maui/pull/34715) and [#40392](https://github.com/dotnet/maui/pull/40392).
 
 ### C# expressions in XAML
 
