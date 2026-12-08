@@ -152,8 +152,6 @@ In addition, the `Navigation` property of each page also exposes a `PopToRootAsy
 
 The `Navigation` property of a <xref:Microsoft.Maui.Controls.Page> exposes a `NavigationStack` property from which the pages in the navigation stack can be obtained. While .NET MAUI maintains access to the navigation stack, the `Navigation` property provides the `InsertPageBefore` and `RemovePage` methods for manipulating the stack by inserting pages or removing them.
 
-For an example that uses `InsertPageBefore` to replace a login page with the main page, see the [LoginFlow sample](/samples/dotnet/maui-samples/navigation-loginflow).
-
 The `InsertPageBefore` method inserts a specified page in the navigation stack before an existing specified page, as shown in the following diagram:
 
 :::image type="content" source="media/navigationpage/insert-page-before.png" alt-text="Inserting a page in the navigation stack." border="false":::
@@ -164,11 +162,11 @@ The `RemovePage` method removes the specified page from the navigation stack, as
 
 Together, these methods enable a custom navigation experience, such as replacing a login page with a new page following a successful login.
 
+For an example that uses `InsertPageBefore` to replace a login page with the main page, see the [LoginFlow sample](/samples/dotnet/maui-samples/navigation-loginflow).
+
 ## Perform modal navigation
 
 .NET MAUI supports modal page navigation. A modal page encourages users to complete a self-contained task that cannot be navigated away from until the task is completed or cancelled.
-
-For a complete example, see the [ModalNavigation sample](/samples/dotnet/maui-samples/navigation-modal).
 
 A modal page can be any of the page types supported by .NET MAUI. To display a page modally, the app should push it onto the modal stack, where it will become the active page:
 
@@ -242,6 +240,8 @@ Setting an explicit label is recommended when the back button title is hidden, a
 For more accessibility guidance, see [Accessibility](~/fundamentals/accessibility.md).
 
 ::: moniker-end
+
+For a complete example, see the [ModalNavigation sample](/samples/dotnet/maui-samples/navigation-modal).
 
 ## Page navigation events
 
@@ -426,8 +426,6 @@ These methods can be overridden to perform work immediately after navigation. Fo
 
 Sometimes it's necessary for a page to pass data to another page during navigation. Two standard techniques for accomplishing this are passing data through a page constructor, and by setting the new page's `BindingContext` to the data.
 
-For a complete example, see the [PassingData sample](/samples/dotnet/maui-samples/navigation-passingdata).
-
 ### Pass data through a page constructor
 
 The simplest technique for passing data to another page during navigation is through a page constructor argument:
@@ -483,11 +481,11 @@ The advantage of passing navigation data via a page's `BindingContext` is that t
 
 For more information about data binding, see [Data binding](~/fundamentals/data-binding/index.md).
 
+For a complete example, see the [PassingData sample](/samples/dotnet/maui-samples/navigation-passingdata).
+
 ## Display views in the navigation bar
 
 Any .NET MAUI <xref:Microsoft.Maui.Controls.View> can be displayed in the navigation bar of a <xref:Microsoft.Maui.Controls.NavigationPage>. This is accomplished by setting the `NavigationPage.TitleView` attached property to a <xref:Microsoft.Maui.Controls.View>. This attached property can be set on any <xref:Microsoft.Maui.Controls.Page>, and when the <xref:Microsoft.Maui.Controls.Page> is pushed onto a <xref:Microsoft.Maui.Controls.NavigationPage>, the <xref:Microsoft.Maui.Controls.NavigationPage> will respect the value of the property.
-
-For a complete example, see the [TitleView sample](/samples/dotnet/maui-samples/navigation-TitleView).
 
 The following example shows how to set the `NavigationPage.TitleView` attached property:
 
@@ -521,6 +519,8 @@ Alternatively, an extended navigation bar can be suggested by placing some of th
 
 > [!TIP]
 > The `BackButtonTitle`, `Title`, `TitleIconImageSource`, and `TitleView` properties can all define values that occupy space on the navigation bar. While the navigation bar size varies by platform and screen size, setting all of these properties will result in conflicts due to the limited space available. Instead of attempting to use a combination of these properties, you may find that you can better achieve your desired navigation bar design by only setting the `TitleView` property.
+
+For a complete example, see the [TitleView sample](/samples/dotnet/maui-samples/navigation-TitleView).
 
 ::: moniker range=">=net-maui-11.0"
 
