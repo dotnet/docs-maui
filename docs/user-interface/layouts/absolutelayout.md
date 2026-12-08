@@ -1,7 +1,7 @@
 ---
 title: "AbsoluteLayout"
 description: "The .NET MAUI AbsoluteLayout is used to position and size elements using explicit values, or values proportional to the size of the layout."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -322,7 +322,7 @@ The following XAML shows an <xref:Microsoft.Maui.Controls.AbsoluteLayout> whose 
         <BoxView Color="#F43F5E"
                  AbsoluteLayout.LayoutBounds="1,0.5,25,100"
                  AbsoluteLayout.LayoutFlags="PositionProportional" />
-        <BoxView Color="#17151F"
+        <BoxView Color="{AppThemeBinding Light=#17151F, Dark=#F4F2FA}"
                  AbsoluteLayout.LayoutBounds="0.5,1,100,25"
                  AbsoluteLayout.LayoutFlags="PositionProportional" />
         <Label Text="Centered text"
@@ -409,9 +409,10 @@ public class ProportionalDemoPage : ContentPage
         AbsoluteLayout.SetLayoutBounds(red, new Rect(1, 0.5, 25, 100));
         AbsoluteLayout.SetLayoutFlags(red, AbsoluteLayoutFlags.PositionProportional);
 
-        BoxView black = new BoxView { Color = Color.FromArgb("#17151F") };
-        AbsoluteLayout.SetLayoutBounds(black, new Rect(0.5, 1, 100, 25));
-        AbsoluteLayout.SetLayoutFlags(black, AbsoluteLayoutFlags.PositionProportional);
+        BoxView neutral = new BoxView();
+        neutral.SetAppThemeColor(BoxView.ColorProperty, Color.FromArgb("#17151F"), Color.FromArgb("#F4F2FA"));
+        AbsoluteLayout.SetLayoutBounds(neutral, new Rect(0.5, 1, 100, 25));
+        AbsoluteLayout.SetLayoutFlags(neutral, AbsoluteLayoutFlags.PositionProportional);
 
         Label label = new Label { Text = "Centered text" };
         AbsoluteLayout.SetLayoutBounds(label, new Rect(0.5, 0.5, 110, 25));
@@ -420,7 +421,7 @@ public class ProportionalDemoPage : ContentPage
         Title = "Proportional position";
         Content = new AbsoluteLayout
         {
-            Children =  { blue, green, red, black, label }
+            Children =  { blue, green, red, neutral, label }
         };
     }
 }
