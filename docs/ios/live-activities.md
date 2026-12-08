@@ -27,7 +27,7 @@ To use Live Activities from a .NET MAUI app, you add two native pieces that you 
 
 Both pieces use the same Swift type to describe the Live Activity's data. Your .NET MAUI app never talks to the widget extension directly. It asks ActivityKit to start or update a Live Activity, and iOS runs the widget extension to draw it.
 
-This article follows the [.NET MAUI Live Activity sample](https://github.com/dotnet/maui-samples/tree/main/11.0/PlatformIntegration/LiveActivityDemo). The sample includes prebuilt copies of the Swift framework and the widget extension, so you can run it in the iOS simulator without opening Xcode. The prebuilt widget extension requires iOS 18.5 or later, and its device build is signed for the sample author's team. To run the sample on a device, or to use Live Activities in your own app, build these pieces yourself as described in the following sections.
+This article follows the [.NET MAUI Live Activity sample](https://github.com/dotnet/maui-samples/tree/main/11.0/PlatformIntegration/LiveActivityDemo). The sample includes a prebuilt copy of the Swift framework and a simulator build of the widget extension, so you can run it in the iOS simulator without building any Swift code. Xcode must still be installed, because the .NET build uses its SDK and tools. The sample doesn't include a device build of the widget extension, because that build must be signed with your own team. Without it, the sample runs on a device, but no Live Activity appears. To run the sample on a device, change the bundle identifiers of both targets in the sample's Xcode project, and the `ApplicationId` in its project file, to an app ID that your team owns. Then build the extension for devices as described in [Build the widget extension](#build-the-widget-extension). To use Live Activities in your own app, build both pieces as described in the following sections.
 
 ## Prerequisites
 
@@ -304,11 +304,12 @@ xcodebuild build -project LiveActivityAppHost.xcodeproj -scheme LiveActivityWidg
 
 The command creates `build/DerivedData/Build/Products/Release-iphonesimulator/LiveActivityWidgetExtension.appex`.
 
-To run the app on a device, also build the extension for devices. The device build must be signed, so first select your team on the **Signing & Capabilities** tab of the extension target in Xcode. Then run the following command:
+To run the app on a device, also build the extension for devices. The device build must be signed with your team. Because the build also builds the host app, select your team on the **Signing & Capabilities** tab of both the `LiveActivityAppHost` and `LiveActivityWidgetExtension` targets in Xcode. Then run the following command. The `-allowProvisioningUpdates` option lets Xcode create the provisioning profiles with the Apple account that you're signed in with:
 
 ```zsh
 xcodebuild build -project LiveActivityAppHost.xcodeproj -scheme LiveActivityWidgetExtension \
-  -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/DerivedData
+  -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/DerivedData \
+  -allowProvisioningUpdates
 ```
 
 The command creates `build/DerivedData/Build/Products/Release-iphoneos/LiveActivityWidgetExtension.appex`.
@@ -357,8 +358,7 @@ Add the xcframework and the widget extension to your .NET MAUI app, and declare 
     </ItemGroup>
     ```
 
-    > [!NOTE]
-    > The sample's project file doesn't have the iOS condition on the `ItemGroup` or the `Exclude` attribute. Without them, Mac Catalyst builds also include the iOS extension, and iOS device builds copy the simulator build of the extension into an extra `PlugIns/iphonesimulator` folder.
+    The iOS condition on the `ItemGroup` keeps the extension out of Mac Catalyst builds. The `Exclude` attribute keeps the simulator build of the extension out of device builds.
 
     `BundleResource` copies the extension exactly as Xcode signed it, and the .NET build doesn't sign it again. For App Store or ad hoc distribution, sign the device build of the extension with a distribution provisioning profile in Xcode before you copy it.
 
@@ -435,6 +435,10 @@ The sample's event handlers call the bridge, and show the result in `StatusTxt`:
 private void StartBtn_Clicked(object sender, EventArgs e)
 {
 #if IOS
+    // End the Live Activity from the last Start, so tapping Start again doesn't add a second one.
+    ActivityKitBridge.End();
+    // Start shows 10%, so the first Update moves to 20%.
+    _tick = 1;
     bool ok = ActivityKitBridge.Start("#1", "Preparing order…", 0.1);
     StatusTxt.Text = ok ? "Started" : "Start failed";
 #else
@@ -466,9 +470,9 @@ private void EndBtn_Clicked(object sender, EventArgs e)
 }
 ```
 
-`Start` passes a progress value of 0.1, and `Update` increases the progress by 10 percent each time you call it, up to 100 percent.
+`Start` passes a progress value of 0.1, and each `Update` increases the progress by 10 percent, up to 100 percent. `End` ends the Live Activity and resets the counter. If no Live Activity is running, for example after you select **End**, `Update` and `End` return `false`, and the page shows a failure message.
 
-Each time you call `Start`, ActivityKit starts a new Live Activity. The bridge only remembers the most recent one, so `Update` and `End` don't affect Live Activities that you started earlier. If your app should only show one Live Activity at a time, end the current Live Activity before you start another one.
+Each time you call `ActivityKitBridge.Start`, ActivityKit starts a new Live Activity. The bridge only remembers the most recent one, so `Update` and `End` don't affect Live Activities that you started earlier. That's why the `Start` handler calls `ActivityKitBridge.End` first, to end the Live Activity from the previous `Start`. The handler ignores the result, which is `false` if no Live Activity is running. Because `End` ends the Live Activity asynchronously, the old Live Activity might still be visible for a moment after the new one starts.
 
 ## Test the Live Activity
 
@@ -480,7 +484,7 @@ Each time you call `Start`, ActivityKit starts a new Live Activity. The bridge o
 
     Replace `net11.0-ios` with your app's iOS target framework. On a Mac with an Intel processor, use `iossimulator-x64`. To choose a specific simulator, see [Launch the app on a specific simulator](cli.md#launch-the-app-on-a-specific-simulator).
 
-1. Start a Live Activity, and update it a few times.
+1. Select **Start**, and then select **Update** a few times.
 1. Go to the Home Screen. The Live Activity appears in the Dynamic Island:
 
     :::image type="content" source="media/live-activities/dynamic-island-compact.png" alt-text="The compact Dynamic Island showing 40 percent on the left and a bolt icon on the right.":::
@@ -499,7 +503,7 @@ Each time you call `Start`, ActivityKit starts a new Live Activity. The bridge o
 
 To confirm that the app contains the native pieces, open the app bundle in the build output folder, for example `bin/Debug/net11.0-ios/iossimulator-arm64/YourApp.app`. Check that it contains `Frameworks/LiveActivityBridge.framework` and `PlugIns/LiveActivityWidgetExtension.appex`.
 
-To run the app on a device, use the device build of the extension, and sign the app and the extension with your own team. For more information, see [Launch the app on a device](cli.md#launch-the-app-on-a-device).
+To run the app on a device, copy the device build of the extension, which Xcode signed with your team, to `Platforms/iOS/PlugIns`. The .NET build signs the app, but not the extension. For more information, see [Launch the app on a device](cli.md#launch-the-app-on-a-device).
 
 ## Update a Live Activity with push notifications
 
@@ -522,7 +526,7 @@ For more information, see [Starting and updating Live Activities with ActivityKi
 | The Live Activity appears on the simulator, but not on a device, or the reverse. | Simulator and device builds of the extension aren't interchangeable. Copy the right build of the extension to each `PlugIns` folder. |
 | The Live Activity appears, but it's empty or doesn't update. | The attributes type in the widget extension doesn't match the type in the bridge, for example because it has a different name or different `ContentState` properties. To avoid this problem, define the attributes type once, in the Swift package, and import the package in the widget extension. |
 | The build reports an undefined symbol, or the app throws `EntryPointNotFoundException`. | The xcframework isn't linked, or a C function name doesn't match. Check the `NativeReference` item and its condition, and make sure that each `EntryPoint` value matches the name in the `@_cdecl` attribute. |
-| Several Live Activities appear. | The app called `Start` more than once without calling `End`. End the current Live Activity before you start another one. |
+| Several Live Activities appear. | Your app called `Start` more than once without calling `End`. The bridge only tracks the most recent Live Activity. End the current Live Activity before you start another one, as the sample's `Start` handler does. |
 
 ## See also
 
