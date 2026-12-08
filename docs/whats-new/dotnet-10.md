@@ -369,10 +369,11 @@ The `SafeAreaEdges` property is available on these controls:
 The `SafeAreaEdges` property is of type `SafeAreaEdges`, a struct that holds a `SafeAreaRegions` value for each edge. The `SafeAreaRegions` enum provides granular control over safe area behavior:
 
 ```csharp
+[Flags]
 public enum SafeAreaRegions
 {
     None = 0,             // Edge-to-edge content (no safe area padding)
-    SoftInput = 1 << 0,   // Always pad for keyboard/soft input
+    SoftInput = 1 << 0,   // Avoid the keyboard/soft input
     Container = 1 << 1,   // Flow under keyboard, stay out of bars/notch
     Default = -1,         // Platform default behavior
     All = 1 << 15         // Obey all safe area insets

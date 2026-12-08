@@ -18,7 +18,7 @@ The safe area is the region of the screen that is guaranteed to be visible and n
 The <xref:Microsoft.Maui.Controls.ContentPage.SafeAreaEdges> property, available in .NET 10 and later, provides fine-grained control over safe area behavior. This property is available on the following controls:
 
 - <xref:Microsoft.Maui.Controls.ContentPage>
-- <xref:Microsoft.Maui.Controls.Layout> (and all derived layouts: <xref:Microsoft.Maui.Controls.Grid>, <xref:Microsoft.Maui.Controls.StackLayout>, <xref:Microsoft.Maui.Controls.AbsoluteLayout>, <xref:Microsoft.Maui.Controls.FlexLayout>, etc.)
+- <xref:Microsoft.Maui.Controls.Layout> (and all derived layouts: <xref:Microsoft.Maui.Controls.Grid>, <xref:Microsoft.Maui.Controls.StackLayout>, <xref:Microsoft.Maui.Controls.AbsoluteLayout>, <xref:Microsoft.Maui.Controls.FlexLayout>)
 - <xref:Microsoft.Maui.Controls.ScrollView>
 - <xref:Microsoft.Maui.Controls.ContentView>
 - <xref:Microsoft.Maui.Controls.Border>
@@ -40,10 +40,10 @@ The <xref:Microsoft.Maui.SafeAreaRegions> enum defines the following values:
 > [!NOTE]
 > **Default values and behavior by control type:**
 >
-> - <xref:Microsoft.Maui.Controls.ContentPage> defaults to `None` (edge-to-edge)
+> - <xref:Microsoft.Maui.Controls.ContentPage> defaults to `None` (edge-to-edge). On iOS and Mac Catalyst, a page that doesn't set `SafeAreaEdges` uses the legacy `Page.UseSafeArea` platform-specific instead: it's edge-to-edge unless `UseSafeArea` is `true`, in which case it behaves like `Container`.
 > - <xref:Microsoft.Maui.Controls.Layout> and derived layouts (<xref:Microsoft.Maui.Controls.Grid>, <xref:Microsoft.Maui.Controls.StackLayout>, etc.) default to `Container`
 > - <xref:Microsoft.Maui.Controls.ContentView>, <xref:Microsoft.Maui.Controls.Border>, and controls deriving from `ContentView` default to `None`
-> - <xref:Microsoft.Maui.Controls.ScrollView> defaults to `Default`. On iOS, `Default` uses `UIScrollViewContentInsetAdjustmentBehavior.Automatic`. On Android, `Default` pads the content for system bars and display cutouts, like `Container`. `Container` and `All` keep the ScrollView content out of system bars and notches, and `None` lets it extend behind them. Setting `SoftInput` or `All` on a ScrollView doesn't move its content above the keyboard. For keyboard avoidance with ScrollView, place it inside a container and set `SafeAreaEdges` on that container instead.
+> - <xref:Microsoft.Maui.Controls.ScrollView> defaults to `Default`. On iOS, `Default` uses `UIScrollViewContentInsetAdjustmentBehavior.Automatic`. On Android, `Default` pads the content for system bars and display cutouts, like `Container`. `Container` and `All` keep the ScrollView content out of system bars and notches, and `None` lets it extend behind them. On iOS, `Container` and `Default` don't always position ScrollView content correctly ([dotnet/maui#36863](https://github.com/dotnet/maui/issues/36863)). Setting `SoftInput` or `All` on a ScrollView doesn't move its content above the keyboard. For keyboard avoidance with ScrollView, place it inside a container and set `SafeAreaEdges` on that container instead.
 
 ## Usage examples
 
@@ -51,7 +51,7 @@ The <xref:Microsoft.Maui.SafeAreaRegions> enum defines the following values:
 
 ::: moniker range=">=net-maui-11.0"
 
-The screenshots in this section come from the [SafeArea sample](/samples/dotnet/maui-samples/userinterface-safearea). In them, amber shows the safe area insets, and blue bands mark the first and last rows of the content. The colors come from the sample, not from `SafeAreaEdges`.
+The screenshots in this section come from the [SafeArea sample](/samples/dotnet/maui-samples/userinterface-safearea). In them, amber shows the safe area insets, and blue bands mark the first and last rows of the content. The colors come from the sample, not from `SafeAreaEdges`. The snippets are abridged: they omit the sample's styling and page content, and the `Shell.NavBarIsVisible="False"` setting that hides the Shell navigation bar on the edge-to-edge and respect-all pages.
 
 ::: moniker-end
 
@@ -135,6 +135,8 @@ The following screenshots show edge-to-edge content on Android and iOS:
 
 ::: moniker range=">=net-maui-11.0"
 
+The "Top of content" and "Bottom of content" labels sit behind the system bars, so only the blue bands are visible.
+
 :::row:::
    :::column span="":::
       :::image type="content" source="media/safe-area/android-edge-to-edge-net11.png" alt-text="Screenshot of edge-to-edge content on Android, with the top and bottom bands behind the status bar and navigation bar." lightbox="media/safe-area/android-edge-to-edge-net11.png":::
@@ -151,10 +153,10 @@ The following screenshots show edge-to-edge content on Android and iOS:
 ::: moniker range=">=net-maui-10.0"
 
 > [!TIP]
-> **iOS Navigation Bar Transparency**: On iOS, for content to extend behind the navigation bar (Shell or NavigationPage), you must configure two things:
+> **iOS navigation bar transparency**: On iOS, for content to extend behind the navigation bar (Shell or NavigationPage), you must configure two things:
 >
 > 1. **Set a transparent or semi-transparent background color** on the navigation bar
-> 2. **Hide the navigation bar separator line** - Without this, a visible line will appear below the navigation bar
+> 2. **Hide the navigation bar separator line**: Without this, a visible line appears below the navigation bar
 >
 > **Shell:**
 >
@@ -244,7 +246,7 @@ To keep content within all safe areas:
 
 ::: moniker range=">=net-maui-10.0"
 
-This ensures your content is never obscured by system bars, notches, or the keyboard.
+This keeps your content out of system bars and notches, and above the keyboard.
 
 The following screenshots show content respecting all safe areas on Android and iOS:
 
@@ -282,7 +284,7 @@ The following screenshots show content respecting all safe areas on Android and 
 
 ::: moniker range=">=net-maui-10.0"
 
-When the keyboard appears, the content adjusts to remain visible. On Android, this requires the `Resize` soft input mode. For more information, see [Android](#android).
+When the keyboard appears, the content adjusts to remain visible. On Android, this requires `WindowSoftInputModeAdjust.Resize`. For more information, see [Android](#android).
 
 The following screenshots show the content with the keyboard open:
 
@@ -304,6 +306,8 @@ The following screenshots show the content with the keyboard open:
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
+
+On iOS, the top of the keyboard's frame is transparent, so the amber inset color shows through above the keys.
 
 :::row:::
    :::column span="":::
@@ -387,7 +391,7 @@ To keep input controls at the bottom of a page above the keyboard, set `SafeArea
 
 In this example, the page avoids the keyboard, so the message bar and the bottom band move up above the keyboard when it opens. The `Grid` inside the page doesn't set `SafeAreaEdges`, so it uses the layout default, `Container`, and its content stays out of the system bars and notches.
 
-You can also set a different value for each edge. The following example keeps the content of a `Grid` out of system bars and notches on the left, top, and right edges, and avoids only the keyboard at the bottom:
+You can also set a different value for each edge. Unlike the page-level example, the following example sets the behavior on a `Grid`. It keeps the `Grid` content out of system bars and notches on the left, top, and right edges, and avoids only the keyboard at the bottom:
 
 ```xaml
 <Grid SafeAreaEdges="Container, Container, Container, SoftInput">
@@ -399,7 +403,7 @@ You can also set a different value for each edge. The following example keeps th
 
 ::: moniker range=">=net-maui-10.0"
 
-The following screenshots show keyboard-aware layouts on Android and iOS. On Android, the layout avoids the keyboard only when the app uses the `Resize` soft input mode. For more information, see [Android](#android).
+The following screenshots show keyboard-aware layouts on Android and iOS. On Android, the layout avoids the keyboard only when the app uses `WindowSoftInputModeAdjust.Resize`. For more information, see [Android](#android).
 
 ::: moniker-end
 
@@ -419,6 +423,8 @@ The following screenshots show keyboard-aware layouts on Android and iOS. On And
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
+
+The sample keeps the Shell navigation bar on this page, so the top of the screen shows the navigation bar rather than an inset. On iOS, the top of the keyboard's frame is transparent, so the amber inset color shows through above the keys.
 
 :::row:::
    :::column span="":::
@@ -444,9 +450,10 @@ You can set `SafeAreaEdges` on individual layouts within a page:
 
 ```xaml
 <ContentPage SafeAreaEdges="None">
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Grid RowDefinitions="Auto,*,Auto"
+          SafeAreaEdges="None">
         <!-- Header extends edge-to-edge -->
-        <Grid BackgroundColor="Primary">
+        <Grid BackgroundColor="#512BD4">
             <Label Text="App Header" 
                    TextColor="White"
                    Margin="20,40,20,20" />
@@ -490,12 +497,19 @@ On Android:
 - Behavior can vary based on edge-to-edge display settings and Android version
 
 > [!IMPORTANT]
-> On Android, keyboard insets only apply when the app resizes its window for the keyboard. By default, .NET MAUI uses the `Pan` soft input mode, which moves the whole window up when the keyboard opens, so `SoftInput`, `All`, `Container`, and `None` all look the same while the keyboard is open. To make `SafeAreaEdges` handle the keyboard, set the `Application.WindowSoftInputModeAdjust` platform-specific to `Resize`:
+> On Android, keyboard insets only apply when the app resizes its window for the keyboard. By default, .NET MAUI uses the `Pan` soft input mode, which moves the whole window up when the keyboard opens, so `SoftInput`, `All`, `Container`, and `None` all look the same while the keyboard is open. To make `SafeAreaEdges` handle the keyboard on Android:
 >
-> ```xaml
-> <Application xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
->              android:Application.WindowSoftInputModeAdjust="Resize">
-> ```
+> 1. Set the `Application.WindowSoftInputModeAdjust` platform-specific to `Resize`, for example in *App.xaml*:
+>
+>    ```xaml
+>    <Application xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
+>                 android:Application.WindowSoftInputModeAdjust="Resize"
+>                 ...>
+>    ```
+>
+>    Alternatively, call `Application.Current.On<Microsoft.Maui.Controls.PlatformConfiguration.Android>().UseWindowSoftInputModeAdjust(WindowSoftInputModeAdjust.Resize);` in C#.
+>
+> 1. Set `SafeAreaEdges` to `SoftInput`, or to `All` if the content should also stay out of the system bars, on the page or on a layout that wraps the content.
 >
 > For more information, see [Soft keyboard input mode on Android](~/android/platform-specifics/soft-keyboard-input-mode.md).
 
@@ -515,10 +529,10 @@ On Android:
 ## Best practices
 
 1. **Choose the right value for your scenario**:
-   - Use `All` for critical content like forms that must always be visible
+   - Use `All` on a page or layout for critical content like forms that must always be visible
    - Use `None` for immersive experiences like photo viewers or games
    - Use `Container` for scrollable content with fixed headers/footers
-   - Use `SoftInput` for input-focused UIs like messaging apps
+   - Use `SoftInput` on a page or layout for input-focused UIs like messaging apps. On Android, keyboard handling also requires `WindowSoftInputModeAdjust.Resize`
 
 2. **Test on multiple devices**: Test on:
    - Devices with notches (iPhone X and later)

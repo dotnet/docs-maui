@@ -49,11 +49,11 @@ By default, .NET Multi-platform App UI (.NET MAUI) apps automatically position p
 
     ```xaml
     <Grid SafeAreaEdges="Container">
-            <!-- content avoids bars/notch; may extend under keyboard -->
+            <!-- content avoids bars/notch; can extend under keyboard -->
     </Grid>
     ```
 
-The default behavior depends on the control: a `ContentPage` defaults to edge-to-edge (`None`), layouts default to `Container`, and `ContentView` and `Border` default to `None`. For more information, see [Safe area layout](~/user-interface/safe-area.md).
+The default behavior depends on the control: a `ContentPage` defaults to edge-to-edge (`None`), layouts default to `Container`, and `ContentView` and `Border` default to `None`. On iOS and Mac Catalyst, a page that doesn't set `SafeAreaEdges` uses the legacy `Page.UseSafeArea` platform-specific instead. For more information, see [Safe area layout](~/user-interface/safe-area.md).
 
 You can set `SafeAreaEdges` in C# as well:
 
@@ -65,7 +65,7 @@ using Microsoft.Maui.Controls;
 this.SafeAreaEdges = SafeAreaEdges.All;
 
 // On a layout
-myGrid.SafeAreaEdges = SafeAreaEdges.Container;
+myGrid.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container);
 
 // Keyboard-aware
 myGrid.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.SoftInput);
