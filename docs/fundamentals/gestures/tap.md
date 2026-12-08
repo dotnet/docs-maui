@@ -6,6 +6,8 @@ ms.date: 11/30/2026
 
 # Recognize a tap gesture
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/gestures-tapgesture)
+
 A .NET Multi-platform App UI (.NET MAUI) tap gesture recognizer is used for tap detection and is implemented with the <xref:Microsoft.Maui.Controls.TapGestureRecognizer> class.
 
 ::: moniker range=">=net-maui-10.0"

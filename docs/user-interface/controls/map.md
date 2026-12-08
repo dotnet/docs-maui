@@ -7,7 +7,17 @@ ai-usage: ai-assisted
 
 # Map
 
+::: moniker range="<=net-maui-10.0"
+
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-map)
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-map-features)
+
+::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 

@@ -6,6 +6,8 @@ ms.date: 02/22/2022
 
 # Recognize a swipe gesture
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/gestures-swipegesture)
+
 A .NET Multi-platform App UI (.NET MAUI) swipe gesture recognizer detects when a finger is moved across the screen in a horizontal or vertical direction, and is often used to initiate navigation through content.
 
 In .NET MAUI, swipe gesture recognition is provided by the <xref:Microsoft.Maui.Controls.SwipeGestureRecognizer> class. This class defines the following properties:
