@@ -104,6 +104,8 @@ The following screenshots show edge-to-edge content on Android and iOS:
 >     <!-- ios:NavigationPage.HideNavigationBarSeparator="True" removes the separator line -->
 > ```
 >
+> In C#, create the `NavigationPage` in the `CreateWindow` override in your `App` class:
+>
 > ```csharp
 > protected override Window CreateWindow(IActivationState? activationState)
 > {

@@ -415,6 +415,6 @@ Call `ConfigureWindowButtons` during app startup (for example, after creating th
 > [!NOTE]
 > These properties only apply on Windows desktop. Other platforms ignore this code path. To re-enable buttons, set `IsMinimizable` and `IsMaximizable` back to `true`.
 
-For an example that enables and disables these buttons with a custom window handler on Windows and Mac Catalyst, see the [Custom window buttons handler sample](/samples/dotnet/maui-samples/windowbuttonshandler).
+For an alternative that wraps this code in a custom window handler, and that hides the buttons on Mac Catalyst, see the [Custom window buttons handler sample](/samples/dotnet/maui-samples/windowbuttonshandler).
 
 ::: moniker-end

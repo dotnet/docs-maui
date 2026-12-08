@@ -339,6 +339,6 @@ VisualStateManager.InvalidateVisualStates(myButton);
 > [!NOTE]
 > `InvalidateVisualStates` is a caller-driven API — .NET MAUI does not automatically detect when visual state setter values change. You must call this method on each element that should reflect the updated visual state.
 
-For a complete example, see the [InvalidateStyle sample](/samples/dotnet/maui-samples/userinterface-styles-invalidatestyle).
+For an example that uses `InvalidateVisualStates`, see the [InvalidateStyle sample](/samples/dotnet/maui-samples/userinterface-styles-invalidatestyle).
 
 ::: moniker-end

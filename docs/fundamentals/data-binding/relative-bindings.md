@@ -269,9 +269,9 @@ The following XAML shows an example of the `TemplatedParent` relative binding mo
 
 ::: moniker-end
 
-The example uses an image named `user.png`. Replace it with an image in your app.
-
 In this example, the <xref:Microsoft.Maui.Controls.Border>, which is the root element of the <xref:Microsoft.Maui.Controls.ControlTemplate>, has its `BindingContext` set to the runtime object instance to which the template is applied. Therefore, the <xref:Microsoft.Maui.Controls.Border> and its children resolve their binding expressions against the properties of each `CardView` object:
+
+The example uses an image named `user.png`. Replace it with an image in your app.
 
 ::: moniker range="<=net-maui-10.0"
 
