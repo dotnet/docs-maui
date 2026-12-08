@@ -1,7 +1,7 @@
 ---
 title: "IndicatorView"
 description: "The .NET MAUI IndicatorView is a control that displays indicators that represent the number of items, and current position, in a CarouselView."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -85,7 +85,7 @@ The following example shows how to create an <xref:Microsoft.Maui.Controls.Indic
     </CarouselView>
     <IndicatorView x:Name="indicatorView"
                    Grid.Row="1"
-                   IndicatorColor="Gray"
+                   IndicatorColor="{AppThemeBinding Light=Gray, Dark=DimGray}"
                    SelectedIndicatorColor="{AppThemeBinding Light=DarkSlateBlue, Dark=Lavender}"
                    HorizontalOptions="Center" />
 </Grid>
@@ -292,7 +292,7 @@ The following screenshot shows indicators rendered using a font icon:
                         <VisualState x:Name="Normal">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="Gray" />
+                                        Value="{AppThemeBinding Light=Gray, Dark=DimGray}" />
                             </VisualState.Setters>
                         </VisualState>
                         <VisualState x:Name="Selected">

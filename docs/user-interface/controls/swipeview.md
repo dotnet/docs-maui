@@ -1,7 +1,7 @@
 ---
 title: "SwipeView"
 description: "The .NET MAUI SwipeView is a container control that wraps around an item of content, and provides context menu items that are revealed by a swipe gesture."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -100,7 +100,7 @@ The following example shows how to instantiate a <xref:Microsoft.Maui.Controls.S
     <!-- Content -->
     <Grid HeightRequest="60"
           Padding="16,0"
-          BackgroundColor="#EFEDF6">
+          BackgroundColor="{AppThemeBinding Light=#EFEDF6, Dark=#2A2737}">
         <Label Text="Swipe right"
                HorizontalOptions="Start"
                VerticalOptions="Center" />
@@ -183,9 +183,9 @@ List<SwipeItem> swipeItems = new List<SwipeItem>() { favoriteSwipeItem, deleteSw
 Grid grid = new Grid
 {
     HeightRequest = 60,
-    Padding = new Thickness(16, 0),
-    BackgroundColor = Color.FromArgb("#EFEDF6")
+    Padding = new Thickness(16, 0)
 };
+grid.SetAppThemeColor(VisualElement.BackgroundColorProperty, Color.FromArgb("#EFEDF6"), Color.FromArgb("#2A2737"));
 grid.Add(new Label
 {
     Text = "Swipe right",

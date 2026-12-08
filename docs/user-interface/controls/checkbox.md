@@ -1,7 +1,7 @@
 ---
 title: "CheckBox"
 description: "The .NET MAUI CheckBox is a type of button that can either be checked or empty. When a checkbox is checked, it's considered to be on. When a checkbox is empty, it's considered to be off."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -163,7 +163,7 @@ In addition to the properties that <xref:Microsoft.Maui.Controls.CheckBox> inher
 ::: moniker range=">=net-maui-11.0"
 
 ```xaml
-<CheckBox Color="Crimson" />
+<CheckBox Color="{AppThemeBinding Light=Crimson, Dark=LightCoral}" />
 ```
 
 ::: moniker-end
@@ -188,6 +188,8 @@ The following screenshot shows a series of checked <xref:Microsoft.Maui.Controls
 
 The following XAML example shows how to define a visual state for the `IsChecked` state:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <CheckBox ...>
     <VisualStateManager.VisualStateGroups>
@@ -211,6 +213,36 @@ The following XAML example shows how to define a visual state for the `IsChecked
     </VisualStateManager.VisualStateGroups>
 </CheckBox>
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<CheckBox ...>
+    <VisualStateManager.VisualStateGroups>
+        <VisualStateGroupList>
+            <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                    <VisualState.Setters>
+                        <Setter Property="Color"
+                                Value="{AppThemeBinding Light=Red, Dark=Tomato}" />
+                    </VisualState.Setters>
+                </VisualState>
+
+                <VisualState x:Name="IsChecked">
+                    <VisualState.Setters>
+                        <Setter Property="Color"
+                                Value="{AppThemeBinding Light=Green, Dark=LightGreen}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateGroupList>
+    </VisualStateManager.VisualStateGroups>
+</CheckBox>
+```
+
+::: moniker-end
 
 In this example, the `IsChecked` <xref:Microsoft.Maui.Controls.VisualState> specifies that when the <xref:Microsoft.Maui.Controls.CheckBox> is checked, its `Color` property will be set to green. The `Normal` <xref:Microsoft.Maui.Controls.VisualState> specifies that when the <xref:Microsoft.Maui.Controls.CheckBox> is in a normal state, its `Color` property will be set to red. Therefore, the overall effect is that the <xref:Microsoft.Maui.Controls.CheckBox> is red when it's empty, and green when it's checked.
 

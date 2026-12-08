@@ -1,7 +1,7 @@
 ---
 title: "ContentView"
 description: "The .NET MAUI ContentView class can be used to create a custom control."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -166,6 +166,7 @@ A reference to the custom control namespace must be added to the page that insta
    <ScrollView>
        <StackLayout>
            <controls:CardView BorderColor="DarkGray"
+                              CardColor="{AppThemeBinding Light=White, Dark=#1D1B27}"
                               CardTitle="Slavko Vlasic"
                               CardDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla elit dolor, convallis non interdum."
                               IconBackgroundColor="SlateGray"
@@ -188,7 +189,8 @@ A reference to the custom control namespace must be added to the page that insta
              Title="CardView in XAML">
    <ScrollView>
        <VerticalStackLayout Spacing="12">
-           <controls:CardView BorderColor="DarkGray"
+           <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                              CardColor="{AppThemeBinding Light=White, Dark=#1D1B27}"
                               CardTitle="Slavko Vlasic"
                               CardDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla elit dolor, convallis non interdum."
                               IconBackgroundColor="SlateGray"

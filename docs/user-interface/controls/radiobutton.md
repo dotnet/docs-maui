@@ -1,7 +1,7 @@
 ---
 title: "RadioButton"
 description: "The .NET MAUI RadioButton is a type of button that allows users to select one option from a set. Each option is represented by one radio button, and you can only select one radio button in a group."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -578,7 +578,7 @@ The following XAML example shows how to define a visual state for the `Checked` 
                         <VisualState x:Name="Checked">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="Green" />
+                                        Value="{AppThemeBinding Light=Green, Dark=LightGreen}" />
                                 <Setter Property="Opacity"
                                         Value="1" />
                             </VisualState.Setters>
@@ -586,7 +586,7 @@ The following XAML example shows how to define a visual state for the `Checked` 
                         <VisualState x:Name="Unchecked">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="Red" />
+                                        Value="{AppThemeBinding Light=Red, Dark=#FFB4AB}" />
                                 <Setter Property="Opacity"
                                         Value="0.5" />
                             </VisualState.Setters>
@@ -713,10 +713,10 @@ The following XAML shows a <xref:Microsoft.Maui.Controls.ControlTemplate> that c
 <ContentPage ...>
     <ContentPage.Resources>
         <ControlTemplate x:Key="RadioButtonTemplate">
-            <Border Stroke="#E3E0EC"
+            <Border Stroke="{AppThemeBinding Light=#E3E0EC, Dark=#353146}"
                     StrokeThickness="2"
                     StrokeShape="RoundRectangle 16"
-                    Background="#EFEDF6"
+                    Background="{AppThemeBinding Light=#EFEDF6, Dark=#2A2737}"
                     MinimumHeightRequest="96"
                     HorizontalOptions="Fill"
                     VerticalOptions="Start">
@@ -726,9 +726,9 @@ The following XAML shows a <xref:Microsoft.Maui.Controls.ControlTemplate> that c
                             <VisualState x:Name="Checked">
                                 <VisualState.Setters>
                                     <Setter Property="Stroke"
-                                            Value="#512BD4" />
+                                            Value="{AppThemeBinding Light=#512BD4, Dark=#A893FF}" />
                                     <Setter Property="Background"
-                                            Value="#ECE7FF" />
+                                            Value="{AppThemeBinding Light=#ECE7FF, Dark=#2D2363}" />
                                     <Setter TargetName="check"
                                             Property="Opacity"
                                             Value="1" />
@@ -737,9 +737,9 @@ The following XAML shows a <xref:Microsoft.Maui.Controls.ControlTemplate> that c
                             <VisualState x:Name="Unchecked">
                                 <VisualState.Setters>
                                     <Setter Property="Background"
-                                            Value="#EFEDF6" />
+                                            Value="{AppThemeBinding Light=#EFEDF6, Dark=#2A2737}" />
                                     <Setter Property="Stroke"
-                                            Value="#E3E0EC" />
+                                            Value="{AppThemeBinding Light=#E3E0EC, Dark=#353146}" />
                                     <Setter TargetName="check"
                                             Property="Opacity"
                                             Value="0" />
@@ -755,15 +755,15 @@ The following XAML shows a <xref:Microsoft.Maui.Controls.ControlTemplate> that c
                           HeightRequest="18"
                           HorizontalOptions="End"
                           VerticalOptions="Start">
-                        <Ellipse Stroke="#512BD4"
+                        <Ellipse Stroke="{AppThemeBinding Light=#512BD4, Dark=#A893FF}"
                                  StrokeThickness="2"
-                                 Fill="#FFFFFF"
+                                 Fill="{AppThemeBinding Light=#FFFFFF, Dark=#1D1B27}"
                                  WidthRequest="18"
                                  HeightRequest="18"
                                  HorizontalOptions="Center"
                                  VerticalOptions="Center" />
                         <Ellipse x:Name="check"
-                                 Fill="#512BD4"
+                                 Fill="{AppThemeBinding Light=#512BD4, Dark=#A893FF}"
                                  WidthRequest="8"
                                  HeightRequest="8"
                                  HorizontalOptions="Center"

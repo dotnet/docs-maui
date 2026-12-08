@@ -1,7 +1,7 @@
 ---
 title: "RefreshView"
 description: "The .NET MAUI RefreshView is a container control that provides pull to refresh functionality for scrollable content."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 no-loc: [RefreshView]
 ---
@@ -147,10 +147,23 @@ When the user initiates a refresh, the <xref:System.Windows.Input.ICommand> defi
 
 In addition to the properties that <xref:Microsoft.Maui.Controls.RefreshView> inherits from the <xref:Microsoft.Maui.Controls.VisualElement> class, <xref:Microsoft.Maui.Controls.RefreshView> also defines the `RefreshColor` property. This property can be set to define the color of the progress circle that appears during the refresh:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <RefreshView RefreshColor="Teal"
              ... />
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<RefreshView RefreshColor="{AppThemeBinding Light=Teal, Dark=#2DD4BF}"
+             ... />
+```
+
+::: moniker-end
 
 The following Android screenshot shows a <xref:Microsoft.Maui.Controls.RefreshView> with the `RefreshColor` property:
 
