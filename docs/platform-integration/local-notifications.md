@@ -474,6 +474,8 @@ Each `NotificationManagerService` implementation should be registered against th
 #endif
 ```
 
+Register the service as a singleton, so that the platform code that receives a notification and your app's pages use the same instance.
+
 For more information about dependency injection in .NET MAUI, see [Dependency injection](~/fundamentals/dependency-injection.md).
 
 ## Send and receive local notifications

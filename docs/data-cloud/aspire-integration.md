@@ -434,14 +434,14 @@ When building .NET MAUI apps with Aspire integration:
 
 For a complete working example of .NET MAUI integration with Aspire, see the [AspireWithMaui sample](https://github.com/dotnet/aspire/tree/main/playground/AspireWithMaui) in the Aspire repository.
 
-The [.NET MAUI with Aspire sample](/samples/dotnet/maui-samples/maui-aspire-integration) in the .NET MAUI samples repository shows three .NET MAUI clients, built with XAML, Blazor Hybrid, and HybridWebView, that find the same web API through service discovery.
-
-The sample demonstrates:
+The AspireWithMaui sample demonstrates:
 
 - Complete project structure
 - Service registration and discovery
 - Platform-specific considerations
 - Error handling and resilience patterns
+
+The [.NET MAUI with Aspire sample](/samples/dotnet/maui-samples/maui-aspire-integration) in the .NET MAUI samples repository shows three .NET MAUI clients, built with XAML, Blazor Hybrid, and HybridWebView, that discover the same web API through service discovery.
 
 ## Additional resources
 
