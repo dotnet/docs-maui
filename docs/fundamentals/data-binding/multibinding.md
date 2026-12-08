@@ -1,7 +1,7 @@
 ---
 title: "Multi-bindings"
 description: "In .NET MAUI, a collection of Binding objects can be attached to a single binding target property using the MultiBinding class."
-ms.date: 02/27/2025
+ms.date: 12/08/2026
 ---
 
 # Multi-bindings
@@ -306,6 +306,8 @@ In this example, the `MultiBinding` object uses its `AnyTrueMultiConverter` inst
     </StackLayout>
 </ContentPage>
 ```
+
+The example uses an image named `user.png`. Replace it with an image in your app.
 
 In this example, the `TemplatedParent` relative binding mode is used to bind from within a control template to the runtime object instance to which the template is applied. The `Expander`, which is the root element of the <xref:Microsoft.Maui.Controls.ControlTemplate>, has its `BindingContext` set to the runtime object instance to which the template is applied. Therefore, the `Expander` and its children resolve their binding expressions, and `Binding` objects, against the properties of the `CardViewExpander` object. The `MultiBinding` uses the `AllTrueMultiConverter` instance to set the `Expander.IsVisible` property to `true` provided that the two `Binding` objects evaluate to `true`. Otherwise, the `Expander.IsVisible` property is set to `false`.
 

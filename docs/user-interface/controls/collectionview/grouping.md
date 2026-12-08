@@ -1,7 +1,7 @@
 ---
 title: "Display grouped data in a CollectionView"
 description: "CollectionView can display correctly grouped data by setting its IsGrouped property to true."
-ms.date: 11/27/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -278,8 +278,8 @@ The appearance of each group header can be customized by setting the `Collection
     <CollectionView.GroupHeaderTemplate>
         <DataTemplate x:DataType="models:AnimalGroup">
             <Label Text="{Binding Name}"
-                   BackgroundColor="#ECE7FF"
-                   TextColor="#2A1077"
+                   BackgroundColor="{AppThemeBinding Light=#ECE7FF, Dark=#2D2363}"
+                   TextColor="{AppThemeBinding Light=#2A1077, Dark=#E5DEFF}"
                    FontSize="15"
                    FontAttributes="Bold"
                    Padding="16,10" />

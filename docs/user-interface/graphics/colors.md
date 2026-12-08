@@ -1,7 +1,7 @@
 ---
 title: "Colors"
 description: "The .NET MAUI Color class, in the Microsoft.Maui.Graphics namespace, lets you specify colors as RGB values, HSL values, HSV values, or with a color name."
-ms.date: 09/30/2024
+ms.date: 12/08/2026
 ---
 
 # Colors
@@ -103,7 +103,7 @@ In C#, colors are typically referenced using their named values, or with their s
 
 ```csharp
 Label red    = new Label { Text = "Red",    TextColor = Colors.Red };
-Label orange = new Label { Text = "Orange", TextColor = Color.FromHex("FF6A00") };
+Label orange = new Label { Text = "Orange", TextColor = Color.FromArgb("#FF6A00") };
 Label yellow = new Label { Text = "Yellow", TextColor = Color.FromHsla(0.167, 1.0, 0.5, 1.0) };
 Label green  = new Label { Text = "Green",  TextColor = Color.FromRgb (38, 127, 0) };
 Label blue   = new Label { Text = "Blue",   TextColor = Color.FromRgba(0, 38, 255, 255) };

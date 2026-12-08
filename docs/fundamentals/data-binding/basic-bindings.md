@@ -1,7 +1,7 @@
 ---
 title: "Basic bindings"
 description: ".NET MAUI data binding links a pair of properties between two objects, at least one of which is usually a user-interface object. These two objects are called the target and the source."
-ms.date: 11/28/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -160,6 +160,7 @@ The `BindingContext` property is an important component of data bindings, but it
         <Slider x:Name="slider"
                 Minimum="-2"
                 Maximum="2"
+                Value="1"
                 VerticalOptions="Center" />
     </StackLayout>
 </ContentPage>
@@ -203,6 +204,7 @@ Alternatively, the data binding can be specified in XAML:
         <Slider x:Name="slider"
                 Minimum="-2"
                 Maximum="2"
+                Value="1"
                 VerticalOptions="Center" />
     </StackLayout>
 </ContentPage>
