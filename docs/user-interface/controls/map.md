@@ -1,7 +1,7 @@
 ---
 title: "Map"
 description: "Learn how to use the Map control, which is a cross-platform view for displaying and annotating maps. The Map control is available in the Microsoft.Maui.Controls.Maps NuGet package."
-ms.date: 11/30/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -28,14 +28,14 @@ ai-usage: ai-assisted
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Maps.Map> control is a cross-platform view for displaying and annotating maps. The <xref:Microsoft.Maui.Controls.Maps.Map> control uses the native map control on each platform, and is provided by the [Microsoft.Maui.Controls.Maps NuGet package](https://www.nuget.org/packages/Microsoft.Maui.Controls.Maps/).
 
-::: moniker range="<=net-maui-9.0"
+::: moniker range="<=net-maui-10.0"
 
 > [!IMPORTANT]
 > The <xref:Microsoft.Maui.Controls.Maps.Map> control isn't supported on Windows due to lack of a map control in WinUI. However, the [CommunityToolkit.Maui.Maps](https://www.nuget.org/packages/CommunityToolkit.Maui.Maps) NuGet package provides access to Bing Maps through a `WebView` on Windows. For more information, see [Get started](/dotnet/communitytoolkit/maui/get-started?tabs=CommunityToolkitMauiMaps).
 
 ::: moniker-end
 
-::: moniker range=">=net-maui-10.0"
+::: moniker range=">=net-maui-11.0"
 
 > [!IMPORTANT]
 > On Windows, the <xref:Microsoft.Maui.Controls.Maps.Map> control uses the WinUI 3 `MapControl`, which is backed by Azure Maps. To display maps on Windows, configure an Azure Maps subscription key.
@@ -85,7 +85,19 @@ Once the NuGet package has been added and initialized, <xref:Microsoft.Maui.Cont
 
 ### Platform configuration
 
-Additional configuration is required on Android and Windows before the map will display. In addition, on iOS, Android, and Mac Catalyst, accessing the user's location requires location permissions to have been granted to your app.
+::: moniker range="<=net-maui-10.0"
+
+Additional configuration is required on Android before the map will display.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+Additional configuration is required on Android and Windows before the map will display. Both platforms need a key from their map provider: Android uses a Google Maps API key, and Windows uses an Azure Maps subscription key.
+
+::: moniker-end
+
+In addition, on iOS, Android, and Mac Catalyst, accessing the user's location requires location permissions to have been granted to your app.
 
 #### iOS and Mac Catalyst
 
@@ -135,7 +147,15 @@ This embeds the API key into the manifest. Without a valid API key the <xref:Mic
 > [!NOTE]
 > `com.google.android.geo.API_KEY` is the recommended metadata name for the API key. A key with this name can be used to authenticate to multiple Google Maps-based APIs on Android. For backwards compatibility, the `com.google.android.maps.v2.API_KEY` metadata name can be used, but only allows authentication to the Android Maps API v2. An app can only specify one of the API key metadata names.
 
-<!-- For your app package to access Google Maps, you must include SHA-1 fingerprints and package names for every keystore (debug and release) that you use to sign your package. For example, if you use one computer for debug and another computer for generating the release APK, you should include the SHA-1 certificate fingerprint from the debug keystore of the first computer and the SHA-1 certificate fingerprint from the release keystore of the second computer. Also remember to edit the key credentials if the app's **Package Name** changes. -->
+If the map still displays a blank grid after you add the API key, check the following in the Google Cloud Console:
+
+- The **Maps SDK for Android** API is enabled for the project that the key belongs to.
+- If the key is restricted to Android apps, the restriction lists your app's package name and the SHA-1 certificate fingerprint of every keystore that you sign the app with, for both debug and release builds. If you sign debug builds on one computer and release builds on another, add the fingerprint from each keystore. Update the restriction if your app's package name changes.
+
+The Google Maps SDK also logs an "Authorization failure" message, which includes the package name and fingerprint it expects, to the Android device log when the key isn't accepted.
+
+> [!TIP]
+> Avoid committing API keys to a public source code repository. Restrict each key to the apps and APIs that use it, so that a leaked key can't be used elsewhere.
 
 ##### Specify the Google Play services version number
 
@@ -168,7 +188,7 @@ A prompt is then displayed when your app attempts to access the user's location,
 
 Alternatively, these permissions can be enabled in Visual Studio's Android manifest editor.
 
-#### Specify the WRITE_EXTERNAL_STORAGE permission
+##### Specify the WRITE_EXTERNAL_STORAGE permission
 
 If your app targets API 22 or lower, it will be necessary to add the `WRITE_EXTERNAL_STORAGE` permission to the manifest, as a child of the `<manifest>` element:
 
@@ -178,9 +198,9 @@ If your app targets API 22 or lower, it will be necessary to add the `WRITE_EXTE
 
 This is not required if your app targets API 23 or greater.
 
-#### Windows
+::: moniker range=">=net-maui-11.0"
 
-::: moniker range=">=net-maui-10.0"
+#### Windows
 
 On Windows, the <xref:Microsoft.Maui.Controls.Maps.Map> control uses the WinUI 3 `MapControl`, which is backed by Azure Maps. To display map data, create an Azure Maps account and configure your app with an Azure Maps subscription key:
 
