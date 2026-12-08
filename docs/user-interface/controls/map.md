@@ -28,10 +28,13 @@ ai-usage: ai-assisted
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Maps.Map> control is a cross-platform view for displaying and annotating maps. The <xref:Microsoft.Maui.Controls.Maps.Map> control uses the native map control on each platform, and is provided by the [Microsoft.Maui.Controls.Maps NuGet package](https://www.nuget.org/packages/Microsoft.Maui.Controls.Maps/).
 
+> [!IMPORTANT]
+> On Android, the <xref:Microsoft.Maui.Controls.Maps.Map> control needs a Google Maps API key. Without a valid key, the map displays a blank grid. For more information, see [Get a Google Maps API key](#get-a-google-maps-api-key).
+
 ::: moniker range="<=net-maui-10.0"
 
 > [!IMPORTANT]
-> The <xref:Microsoft.Maui.Controls.Maps.Map> control isn't supported on Windows due to lack of a map control in WinUI. However, the [CommunityToolkit.Maui.Maps](https://www.nuget.org/packages/CommunityToolkit.Maui.Maps) NuGet package provides access to Bing Maps through a `WebView` on Windows. For more information, see [Get started](/dotnet/communitytoolkit/maui/get-started?tabs=CommunityToolkitMauiMaps).
+> The <xref:Microsoft.Maui.Controls.Maps.Map> control isn't supported on Windows in .NET 10 and earlier, due to lack of a map control in WinUI. Windows support, backed by Azure Maps, is available starting with .NET 11. However, the [CommunityToolkit.Maui.Maps](https://www.nuget.org/packages/CommunityToolkit.Maui.Maps) NuGet package provides access to Bing Maps through a `WebView` on Windows. For more information, see [Get started](/dotnet/communitytoolkit/maui/get-started?tabs=CommunityToolkitMauiMaps).
 
 ::: moniker-end
 
@@ -87,13 +90,13 @@ Once the NuGet package has been added and initialized, <xref:Microsoft.Maui.Cont
 
 ::: moniker range="<=net-maui-10.0"
 
-Additional configuration is required on Android before the map will display.
+Additional configuration is required on Android before the map displays. The map isn't available on Windows in .NET 10 and earlier.
 
 ::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
-Additional configuration is required on Android and Windows before the map will display. Both platforms need a key from their map provider: Android uses a Google Maps API key, and Windows uses an Azure Maps subscription key.
+Additional configuration is required on Android and Windows before the map displays. Both platforms need a key from their map provider: Android uses a Google Maps API key, and Windows uses an Azure Maps subscription key.
 
 ::: moniker-end
 
@@ -142,7 +145,7 @@ Once you've obtained an API key it must be added within the `<application>` elem
 </application>
 ```
 
-This embeds the API key into the manifest. Without a valid API key the <xref:Microsoft.Maui.Controls.Maps.Map> control will display a blank grid.
+This embeds the API key into the manifest. Without a valid API key, the <xref:Microsoft.Maui.Controls.Maps.Map> control displays a blank grid.
 
 > [!NOTE]
 > `com.google.android.geo.API_KEY` is the recommended metadata name for the API key. A key with this name can be used to authenticate to multiple Google Maps-based APIs on Android. For backwards compatibility, the `com.google.android.maps.v2.API_KEY` metadata name can be used, but only allows authentication to the Android Maps API v2. An app can only specify one of the API key metadata names.
@@ -150,9 +153,11 @@ This embeds the API key into the manifest. Without a valid API key the <xref:Mic
 If the map still displays a blank grid after you add the API key, check the following in the Google Cloud Console:
 
 - The **Maps SDK for Android** API is enabled for the project that the key belongs to.
-- If the key is restricted to Android apps, the restriction lists your app's package name and the SHA-1 certificate fingerprint of every keystore that you sign the app with, for both debug and release builds. If you sign debug builds on one computer and release builds on another, add the fingerprint from each keystore. Update the restriction if your app's package name changes.
+- If the key is restricted to Android apps, the restriction lists your app's package name.
+- The restriction also lists the SHA-1 certificate fingerprint of every keystore that signs your app, for both debug and release builds. If you sign debug builds on one computer and release builds on another, add the fingerprint from each keystore. For apps that you distribute through Google Play with Play App Signing, add the fingerprint of the app signing certificate, not only your upload certificate.
+- If your app's package name changes, update the restriction.
 
-The Google Maps SDK also logs an "Authorization failure" message, which includes the package name and fingerprint it expects, to the Android device log when the key isn't accepted.
+When the Google Maps SDK doesn't accept the key, it logs an `Authorization failure` message with diagnostic details. To see it, check the device log with Logcat in your IDE, or run `adb logcat`.
 
 > [!TIP]
 > Avoid committing API keys to a public source code repository. Restrict each key to the apps and APIs that use it, so that a leaked key can't be used elsewhere.
@@ -215,7 +220,10 @@ builder.ConfigureEssentials(essentials =>
 });
 ```
 
-Without a valid Azure Maps subscription key, the Windows map control can't authenticate with Azure Maps and won't display map data.
+Add this code to the `CreateMauiApp` method in your `MauiProgram` class, before you call `builder.Build()`. Without a valid Azure Maps subscription key, the Windows map control can't authenticate with Azure Maps and doesn't display map data. Don't commit the key to a public source code repository.
+
+> [!NOTE]
+> `UseMapServiceToken` sets a single token for the app. [Geocoding](~/platform-integration/device/geocoding.md) on Windows passes the same token to the Windows map services, which expect a Bing Maps key. If your app uses both the `Map` control and geocoding on Windows, make sure the key works for both.
 
 You can retrieve the subscription key from your Azure Maps account in the Azure portal. For more information, see [Manage authentication in Azure Maps](/azure/azure-maps/how-to-manage-authentication).
 
