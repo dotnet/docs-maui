@@ -2,6 +2,7 @@
 title: "Enable the safe area layout guide on iOS"
 description: "How to control the iOS safe area layout guide in .NET MAUI, and .NET 10 guidance for modern safe area behavior."
 ms.date: 12/08/2026
+ai-usage: ai-assisted
 ---
 
 # Enable the safe area layout guide on iOS
