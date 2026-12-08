@@ -1,7 +1,7 @@
 ---
 title: "TitleBar"
 description: "Learn how to use the .NET MAUI TitleBar, which provides the ability to add a custom title bar to your app on Windows."
-ms.date: 10/15/2024
+ms.date: 12/08/2026
 monikerRange: ">=net-maui-9.0"
 ---
 
@@ -57,6 +57,8 @@ The following XAML example shows how to add a <xref:Microsoft.Maui.Controls.Titl
                   HeightRequest="48">
             <TitleBar.Content>
                 <SearchBar Placeholder="Search"
+                           BackgroundColor="#2A1077"
+                           TextColor="White"
                            PlaceholderColor="White"
                            MaximumWidthRequest="300"
                            HorizontalOptions="Fill"

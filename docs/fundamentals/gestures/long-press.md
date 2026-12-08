@@ -1,13 +1,15 @@
 ---
 title: "Recognize a long press gesture"
 description: "This article explains how to recognize a long press gesture in a .NET MAUI app, using LongPressGestureRecognizer."
-ms.date: 11/30/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
 # Recognize a long press gesture
 
 ::: moniker range=">=net-maui-11.0"
+
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/gestures-longpressgesture)
 
 > [!NOTE]
 > The screenshots in this article come from the LongPressGesture sample, which adds its own UI around each example, such as page headers, cards, status chips, and an event log. The examples in this article show only the gesture recognizer code.
@@ -184,7 +186,10 @@ void OnLongPressed(object? sender, LongPressedEventArgs e)
 }
 ```
 
-On iOS and Mac Catalyst, supplying `null` as the argument means that the `GetPosition` method returns a `Point?` object that defines the position of the long press gesture inside the window. On Android and Windows, supplying `null` returns the position relative to the view that the gesture recognizer is attached to.
+Supplying `null` as the argument means that the `GetPosition` method returns a `Point?` object that defines the position of the long press gesture inside the window.
+
+> [!NOTE]
+> In .NET MAUI 11.0.20 and earlier, `GetPosition(null)` on Android and Windows returns a position relative to the view that the gesture recognizer is attached to, rather than the window. On Android, `GetPosition` also returns pixels rather than device-independent units. For more information, see [dotnet/maui#41032](https://github.com/dotnet/maui/issues/41032).
 
 The following screenshot shows the three positions on iOS for a long press on the `Grid`, near the image. The marker shows where the user pressed:
 

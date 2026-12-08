@@ -1,7 +1,7 @@
 ---
 title: "Create custom controls with .NET MAUI handlers"
 description: "Learn how to create a .NET MAUI handler, to provide the platform implementations for a cross-platform video control."
-ms.date: 11/30/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -3099,7 +3099,7 @@ The following example shows a custom positioning bar, `PositionSlider`, being co
           RowDefinitions="*,Auto,Auto">
         <controls:Video x:Name="video"
                         AreTransportControlsEnabled="False"
-                        Source="{StaticResource ElephantsDream}" />
+                        Source="https://archive.org/download/ElephantsDream/ed_hd_512kb.mp4" />
         ...
         <Grid Grid.Row="1"
               Margin="10,0"
@@ -3148,7 +3148,7 @@ The following example shows a custom positioning bar, `PositionSlider`, being co
           RowDefinitions="*,Auto,Auto">
         <controls:Video x:Name="video"
                         AreTransportControlsEnabled="False"
-                        Source="{StaticResource ElephantsDream}" />
+                        Source="https://archive.org/download/ElephantsDream/ed_hd_512kb.mp4" />
         ...
         <Grid Grid.Row="1"
               Margin="10,12,10,0"
