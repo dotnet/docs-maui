@@ -1,7 +1,7 @@
 ---
 title: What's new in .NET MAUI for .NET 10
 description: Learn about the new features introduced in .NET MAUI for .NET 10.
-ms.date: 08/14/2026
+ms.date: 12/08/2026
 ---
 
 # What's new in .NET MAUI for .NET 10
@@ -354,7 +354,7 @@ For more information, see [Display pop-ups](~/user-interface/pop-ups.md?view=net
 
 This release introduces significant improvements to SafeArea management:
 
-- **Enhanced SafeAreaEdges control**: Improved `SafeAreaEdges` property with refined `SafeAreaEdges` enum for precise safe area behavior control
+- **Enhanced SafeAreaEdges control**: Improved `SafeAreaEdges` property, of type `SafeAreaEdges`, with a `SafeAreaRegions` value for each edge for precise safe area behavior control
 - **iOS SafeArea fixes**: Resolved issues with SafeArea management on iOS, including extra bottom space in ScrollView when using SafeAreaEdges
 - **Improved defaults**: Fixed safe area defaults to provide more consistent behavior across platforms
 
@@ -366,19 +366,20 @@ The `SafeAreaEdges` property is available on these controls:
 - **Border**: Border control
 - **ScrollView**: Scrollable content container
 
-The `SafeAreaEdges` enum provides granular control over safe area behavior:
+The `SafeAreaEdges` property is of type `SafeAreaEdges`, a struct that holds a `SafeAreaRegions` value for each edge. The `SafeAreaRegions` enum provides granular control over safe area behavior:
 
 ```csharp
-public enum SafeAreaEdges
+public enum SafeAreaRegions
 {
-    None = 0,          // Edge-to-edge content (no safe area padding)
-    SoftInput = 1,     // Always pad for keyboard/soft input
-    Container = 2,     // Flow under keyboard, stay out of bars/notch  
-    Default = 4,       // Platform default behavior
-    All = int.MaxValue // Obey all safe area insets
+    None = 0,             // Edge-to-edge content (no safe area padding)
+    SoftInput = 1 << 0,   // Always pad for keyboard/soft input
+    Container = 1 << 1,   // Flow under keyboard, stay out of bars/notch
+    Default = -1,         // Platform default behavior
+    All = 1 << 15         // Obey all safe area insets
 }
+```
 
-// Usage examples
+```xaml
 <ContentPage SafeAreaEdges="Container">
     <!-- Content flows under keyboard but respects bars/notch -->
 </ContentPage>
