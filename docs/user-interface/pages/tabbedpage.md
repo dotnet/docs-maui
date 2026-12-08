@@ -7,6 +7,8 @@ ai-usage: ai-assisted
 
 # TabbedPage
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/navigation-TabbedPageWithNavigationPage)
+
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]
@@ -28,7 +30,7 @@ The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.TabbedP
 
 These properties are backed by <xref:Microsoft.Maui.Controls.BindableProperty> objects, which means that they can be targets of data bindings, and styled.
 
-The title of a tab is defined by the <xref:Microsoft.Maui.Controls.Page.Title?displayProperty=nameWithType> property of the child page, and the tab icon is defined by the <xref:Microsoft.Maui.Controls.Page.IconImageSource?displayProperty=nameWithType> property of the child page.
+The title of a tab is defined by the <xref:Microsoft.Maui.Controls.Page.Title?displayProperty=nameWithType> property of the child page, and the tab icon is defined by the <xref:Microsoft.Maui.Controls.Page.IconImageSource?displayProperty=nameWithType> property of the child page. For an example that uses SVG images as tab icons, see the [TabbedPageSVGIcons sample](/samples/dotnet/maui-samples/navigation-TabbedPageSVGIcons).
 
 In a <xref:Microsoft.Maui.Controls.TabbedPage>, each <xref:Microsoft.Maui.Controls.Page> object is created when the <xref:Microsoft.Maui.Controls.TabbedPage> is constructed. This can lead to a poor user experience, particularly if the <xref:Microsoft.Maui.Controls.TabbedPage> is the root page of your app. However, .NET MAUI Shell enables pages accessed through a tab bar to be created on demand, in response to navigation. For more information about Shell apps, see [Shell](~/fundamentals/shell/index.md).
 
@@ -88,6 +90,8 @@ The page content for a tab appears when the tab is selected.
 
 <xref:Microsoft.Maui.Controls.TabbedPage> inherits `ItemsSource`, `ItemTemplate`, and `SelectedItem` bindable properties from the `MultiPage<T>` class. These properties enable you to generate <xref:Microsoft.Maui.Controls.TabbedPage> children dynamically, by setting the `ItemsSource` property to an `IEnumerable` collection of objects with public properties suitable for data bindings, and by setting the `ItemTemplate` property to a <xref:Microsoft.Maui.Controls.DataTemplate> with a page type as the root element.
 
+For a complete example, see the [TabbedPageDemo sample](/samples/dotnet/maui-samples/navigation-tabbedpagedemo).
+
 The following example shows generating <xref:Microsoft.Maui.Controls.TabbedPage> children dynamically:
 
 ::: moniker range="<=net-maui-10.0"
@@ -96,7 +100,7 @@ The following example shows generating <xref:Microsoft.Maui.Controls.TabbedPage>
 <TabbedPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
             xmlns:local="clr-namespace:TabbedPageDemo"
-            x:Class="TabbedPageDemo.MainPage"
+            x:Class="TabbedPageDemo.TabbedPageDemoPage"
             ItemsSource="{x:Static local:MonkeyDataModel.All}">
     <TabbedPage.ItemTemplate>
         <DataTemplate x:DataType="local:MonkeyDataModel">
@@ -134,7 +138,7 @@ The following example shows generating <xref:Microsoft.Maui.Controls.TabbedPage>
 <TabbedPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
             xmlns:local="clr-namespace:TabbedPageDemo"
-            x:Class="TabbedPageDemo.MainPage"
+            x:Class="TabbedPageDemo.TabbedPageDemoPage"
             ItemsSource="{x:Static local:MonkeyDataModel.All}">
     <TabbedPage.ItemTemplate>
         <DataTemplate x:DataType="local:MonkeyDataModel">
