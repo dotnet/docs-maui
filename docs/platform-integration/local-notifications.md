@@ -1,7 +1,7 @@
 ---
 title: "Local notifications"
 description: "Learn how to send, schedule, and receive local notifications in .NET MAUI"
-ms.date: 06/18/2024
+ms.date: 12/08/2026
 zone_pivot_groups: devices-platforms
 ---
 
@@ -245,8 +245,8 @@ public class MainActivity : MauiAppCompatActivity
             string title = intent.GetStringExtra(LocalNotificationsDemo.Platforms.Android.NotificationManagerService.TitleKey);
             string message = intent.GetStringExtra(LocalNotificationsDemo.Platforms.Android.NotificationManagerService.MessageKey);
 
-            var service = IPlatformApplication.Current.Services.GetService<INotificationManagerService>();
-            service.ReceiveNotification(title, message);
+            var service = IPlatformApplication.Current?.Services.GetService<INotificationManagerService>();
+            service?.ReceiveNotification(title, message);
         }
     }
 }
@@ -464,13 +464,13 @@ Each `NotificationManagerService` implementation should be registered against th
 
 ```csharp
 #if ANDROID
-            builder.Services.AddTransient<INotificationManagerService, LocalNotificationsDemo.Platforms.Android.NotificationManagerService>();
+            builder.Services.AddSingleton<INotificationManagerService, LocalNotificationsDemo.Platforms.Android.NotificationManagerService>();
 #elif IOS
-            builder.Services.AddTransient<INotificationManagerService, LocalNotificationsDemo.Platforms.iOS.NotificationManagerService>();
+            builder.Services.AddSingleton<INotificationManagerService, LocalNotificationsDemo.Platforms.iOS.NotificationManagerService>();
 #elif MACCATALYST
-            builder.Services.AddTransient<INotificationManagerService, LocalNotificationsDemo.Platforms.MacCatalyst.NotificationManagerService>();
+            builder.Services.AddSingleton<INotificationManagerService, LocalNotificationsDemo.Platforms.MacCatalyst.NotificationManagerService>();
 #elif WINDOWS
-            builder.Services.AddTransient<INotificationManagerService, LocalNotificationsDemo.Platforms.Windows.NotificationManagerService>();          
+            builder.Services.AddSingleton<INotificationManagerService, LocalNotificationsDemo.Platforms.Windows.NotificationManagerService>();          
 #endif
 ```
 
