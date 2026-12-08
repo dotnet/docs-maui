@@ -1,7 +1,7 @@
 ---
 title: "Behaviors"
 description: ".NET MAUI behaviors let you add functionality to user interface controls without having to subclass them. Instead, the functionality is implemented in a behavior class and attached to the control as if it was part of the control itself."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -48,56 +48,6 @@ An attached behavior can be implemented by creating a static class that contains
 
 The following example shows the `AttachedNumericValidationBehavior` class, which highlights the value entered by the user into an <xref:Microsoft.Maui.Controls.Entry> control in red if it's not a `double`:
 
-::: moniker range="<=net-maui-10.0"
-
-```csharp
-public static class AttachedNumericValidationBehavior
-{
-    public static readonly BindableProperty AttachBehaviorProperty =
-        BindableProperty.CreateAttached("AttachBehavior", typeof(bool), typeof(AttachedNumericValidationBehavior), false, propertyChanged: OnAttachBehaviorChanged);
-
-    public static bool GetAttachBehavior(BindableObject view)
-    {
-        return (bool)view.GetValue(AttachBehaviorProperty);
-    }
-
-    public static void SetAttachBehavior(BindableObject view, bool value)
-    {
-        view.SetValue(AttachBehaviorProperty, value);
-    }
-
-    static void OnAttachBehaviorChanged(BindableObject view, object oldValue, object newValue)
-    {
-        Entry entry = view as Entry;
-        if (entry == null)
-        {
-            return;
-        }
-
-        bool attachBehavior = (bool)newValue;
-        if (attachBehavior)
-        {
-            entry.TextChanged += OnEntryTextChanged;
-        }
-        else
-        {
-            entry.TextChanged -= OnEntryTextChanged;
-        }
-    }
-
-    static void OnEntryTextChanged(object sender, TextChangedEventArgs args)
-    {
-        double result;
-        bool isValid = double.TryParse(args.NewTextValue, out result);
-        ((Entry)sender).TextColor = isValid ? Colors.Black : Colors.Red;
-    }
-}
-```
-
-::: moniker-end
-
-::: moniker range=">=net-maui-11.0"
-
 ```csharp
 public static class AttachedNumericValidationBehavior
 {
@@ -142,8 +92,6 @@ public static class AttachedNumericValidationBehavior
     }
 }
 ```
-
-::: moniker-end
 
 In this example, the `AttachedNumericValidationBehavior` class contains an attached property named `AttachBehavior` with a `static` getter and setter, which controls the addition or removal of the behavior to the control to which it will be attached. This attached property registers the `OnAttachBehaviorChanged` method that will be executed when the value of the property changes. This method registers or de-registers an event handler for the `TextChanged` event, based on the value of the `AttachBehavior` attached property. The core functionality of the behavior is provided by the `OnEntryTextChanged` method, which parses the value entered in the <xref:Microsoft.Maui.Controls.Entry> and sets the `TextColor` property to red if the value isn't a `double`.
 
@@ -239,36 +187,6 @@ A .NET MAUI behavior can be implemented by creating a class that derives from th
 
 The following example shows the `NumericValidationBehavior` class, which highlights the value entered by the user into an <xref:Microsoft.Maui.Controls.Entry> control in red if it's not a `double`:
 
-::: moniker range="<=net-maui-10.0"
-
-```csharp
-public class NumericValidationBehavior : Behavior<Entry>
-{
-    protected override void OnAttachedTo(Entry entry)
-    {
-        entry.TextChanged += OnEntryTextChanged;
-        base.OnAttachedTo(entry);
-    }
-
-    protected override void OnDetachingFrom(Entry entry)
-    {
-        entry.TextChanged -= OnEntryTextChanged;
-        base.OnDetachingFrom(entry);
-    }
-
-    void OnEntryTextChanged(object sender, TextChangedEventArgs args)
-    {
-        double result;
-        bool isValid = double.TryParse(args.NewTextValue, out result);
-        ((Entry)sender).TextColor = isValid ? Colors.Black : Colors.Red;
-    }
-}
-```
-
-::: moniker-end
-
-::: moniker range=">=net-maui-11.0"
-
 ```csharp
 public class NumericValidationBehavior : Behavior<Entry>
 {
@@ -293,8 +211,6 @@ public class NumericValidationBehavior : Behavior<Entry>
     }
 }
 ```
-
-::: moniker-end
 
 In this example, the `NumericValidationBehavior` class derives from the <xref:Microsoft.Maui.Controls.Behavior`1> class, where `T` is an <xref:Microsoft.Maui.Controls.Entry>. The <xref:Microsoft.Maui.Controls.Behavior`1.OnAttachedTo%2A> method registers an event handler for the `TextChanged` event, with the <xref:Microsoft.Maui.Controls.Behavior`1.OnDetachingFrom%2A> method de-registering the `TextChanged` event to prevent memory leaks. The core functionality of the behavior is provided by the `OnEntryTextChanged` method, which parses the value entered in the <xref:Microsoft.Maui.Controls.Entry> and sets the `TextColor` property to red if the value isn't a `double`.
 
@@ -347,72 +263,6 @@ The following screenshot shows the .NET MAUI behavior responding to invalid inpu
 
 The following example shows the `NumericValidationStyleBehavior` class, which has an attached property that controls adding and removing the behavior:
 
-::: moniker range="<=net-maui-10.0"
-
-```csharp
-public class NumericValidationStyleBehavior : Behavior<Entry>
-{
-    public static readonly BindableProperty AttachBehaviorProperty =
-        BindableProperty.CreateAttached("AttachBehavior", typeof(bool), typeof(NumericValidationStyleBehavior), false, propertyChanged: OnAttachBehaviorChanged);
-
-    public static bool GetAttachBehavior(BindableObject view)
-    {
-        return (bool)view.GetValue(AttachBehaviorProperty);
-    }
-
-    public static void SetAttachBehavior(BindableObject view, bool value)
-    {
-        view.SetValue(AttachBehaviorProperty, value);
-    }
-
-    static void OnAttachBehaviorChanged(BindableObject view, object oldValue, object newValue)
-    {
-        Entry entry = view as Entry;
-        if (entry == null)
-        {
-            return;
-        }
-
-        bool attachBehavior = (bool)newValue;
-        if (attachBehavior)
-        {
-            entry.Behaviors.Add(new NumericValidationStyleBehavior());
-        }
-        else
-        {
-            Behavior toRemove = entry.Behaviors.FirstOrDefault(b => b is NumericValidationStyleBehavior);
-            if (toRemove != null)
-            {
-                entry.Behaviors.Remove(toRemove);
-            }
-        }
-    }
-
-    protected override void OnAttachedTo(Entry entry)
-    {
-        entry.TextChanged += OnEntryTextChanged;
-        base.OnAttachedTo(entry);
-    }
-
-    protected override void OnDetachingFrom(Entry entry)
-    {
-        entry.TextChanged -= OnEntryTextChanged;
-        base.OnDetachingFrom(entry);
-    }
-
-    void OnEntryTextChanged(object sender, TextChangedEventArgs args)
-    {
-        double result;
-        bool isValid = double.TryParse(args.NewTextValue, out result);
-        ((Entry)sender).TextColor = isValid ? Colors.Black : Colors.Red;
-    }
-}
-```
-
-::: moniker-end
-
-::: moniker range=">=net-maui-11.0"
-
 ```csharp
 public class NumericValidationStyleBehavior : Behavior<Entry>
 {
@@ -473,8 +323,6 @@ public class NumericValidationStyleBehavior : Behavior<Entry>
     }
 }
 ```
-
-::: moniker-end
 
 In this example, the `NumericValidationStyleBehavior` class contains an attached property named `AttachBehavior` with a `static` getter and setter, which controls the addition or removal of the behavior to the control to which it will be attached. This attached property registers the `OnAttachBehaviorChanged` method that will be executed when the value of the property changes. This method adds or removes the behavior to the control, based on the value of the `AttachBehavior` attached property.
 

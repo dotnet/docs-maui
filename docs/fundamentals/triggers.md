@@ -1,7 +1,7 @@
 ---
 title: "Triggers"
 description: "Triggers allow you to express actions declaratively in XAML that change the appearance of controls based on events or property changes."
-ms.date: 11/29/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -192,24 +192,6 @@ A trigger action implementation must:
 
 The following example shows the `NumericValidationTriggerAction` class:
 
-::: moniker range="<=net-maui-10.0"
-
-```csharp
-public class NumericValidationTriggerAction : TriggerAction<Entry>
-{
-    protected override void Invoke(Entry entry)
-    {
-        double result;
-        bool isValid = Double.TryParse(entry.Text, out result);
-        entry.TextColor = isValid ? Colors.Black : Colors.Red;
-    }
-}
-```
-
-::: moniker-end
-
-::: moniker range=">=net-maui-11.0"
-
 ```csharp
 public class NumericValidationTriggerAction : TriggerAction<Entry>
 {
@@ -222,8 +204,6 @@ public class NumericValidationTriggerAction : TriggerAction<Entry>
     }
 }
 ```
-
-::: moniker-end
 
 > [!WARNING]
 > Be careful when sharing triggers in a <xref:Microsoft.Maui.Controls.ResourceDictionary>. One instance will be shared among controls so any state that is configured once will apply to them all.
