@@ -6,6 +6,8 @@ ms.date: 09/30/2024
 
 # Display tooltips
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/fundamentals-tooltips)
+
 A .NET Multi-platform App UI (.NET MAUI) tooltip is a small rectangular popup that displays a brief description of a view's purpose, when the user rests the pointer on the [view](~/user-interface/controls/index.md#views). Tooltips display automatically, typically when the user hovers the pointer over the associated view:
 
 - On Android, tooltips are displayed when users long press the view. Tooltips remain visible for a few seconds after the long press is released.

@@ -1,7 +1,7 @@
 ---
 title: "Specify CollectionView layout"
 description: "By default, a CollectionView will display its items in a vertical list. However, vertical and horizontal lists and grids can be specified."
-ms.date: 11/27/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -513,7 +513,7 @@ The `Header` and `Footer` properties can each be set to a view. This can be a si
         <Grid Padding="16,12"
               ColumnDefinitions="Auto,*"
               ColumnSpacing="12"
-              BackgroundColor="#EFEDF6">
+              BackgroundColor="{AppThemeBinding Light=#EFEDF6, Dark=#2A2737}">
             <Image Source="dotnet_bot.png"
                    HeightRequest="32"
                    WidthRequest="52" />
@@ -644,7 +644,7 @@ The `HeaderTemplate` and `FooterTemplate` properties can be set to <xref:Microso
             <Grid Padding="16,12"
                   ColumnDefinitions="Auto,*"
                   ColumnSpacing="12"
-                  BackgroundColor="#EFEDF6">
+                  BackgroundColor="{AppThemeBinding Light=#EFEDF6, Dark=#2A2737}">
                 <Image Source="dotnet_bot.png"
                        HeightRequest="32"
                        WidthRequest="52" />
@@ -869,7 +869,7 @@ The `OnImageTapped` event handler is executed in response to an <xref:Microsoft.
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:CollectionViewDemos.ViewModels"
-             x:Class="CollectionViewDemos.Views.VerticalListFlowDirectionPage"
+             x:Class="CollectionViewDemos.Views.VerticalListRTLPage"
              Title="Vertical list (RTL FlowDirection)"
              FlowDirection="RightToLeft"
              x:DataType="viewmodels:MonkeysViewModel">

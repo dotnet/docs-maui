@@ -6,6 +6,8 @@ ms.date: 09/30/2024
 
 # Custom animation
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/animations)
+
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Animation> class is the building block of all .NET MAUI animations, with the extension methods in the <xref:Microsoft.Maui.Controls.ViewExtensions> class creating one or more <xref:Microsoft.Maui.Controls.Animation> objects.
 
 A number of parameters must be specified when creating an <xref:Microsoft.Maui.Controls.Animation> object, including start and end values of the property being animated, and a callback that changes the value of the property. An <xref:Microsoft.Maui.Controls.Animation> object can also maintain a collection of child animations that can be run and synchronized. For more information, see [Child animations](#child-animations).

@@ -1,7 +1,7 @@
 ---
 title: "Control scrolling in a CarouselView"
 description: "When a user swipes to initiate a scroll, the end position of the scroll can be controlled so that items are fully displayed. In addition, the .NET MAUI CarouselView defines two ScrollTo methods, that programmatically scroll items into view."
-ms.date: 11/28/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -45,7 +45,7 @@ In addition, <xref:Microsoft.Maui.Controls.CarouselView> defines a `Scrolled` ev
 The following XAML example shows a <xref:Microsoft.Maui.Controls.CarouselView> that sets an event handler for the `Scrolled` event:
 
 ```xaml
-<CarouselView Scrolled="OnCollectionViewScrolled">
+<CarouselView Scrolled="OnCarouselViewScrolled">
     ...
 </CarouselView>
 ```
