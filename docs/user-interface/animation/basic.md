@@ -45,8 +45,11 @@ CancellationTokenSource? cts;
 async void OnFadeClicked(object sender, EventArgs e)
 {
     // A canceled CancellationTokenSource stays canceled, so create a new one for each fade.
-    cts?.Cancel();
+    // Replace it before you cancel the previous fade, because canceling can resume the
+    // previous fade's handler immediately.
+    var previousCts = cts;
     var fadeCts = cts = new CancellationTokenSource();
+    previousCts?.Cancel();
 
     // Start fully visible, because a canceled fade leaves the label partly faded.
     label.Opacity = 1;

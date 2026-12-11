@@ -304,6 +304,8 @@ For the types that are direct platform views of a `Handler2` variant, you can sw
 The following example gives an <xref:Microsoft.Maui.Controls.Editor> subclass a Material 3 platform view that capitalizes text as the user types. First, in your shared code, define the control that you want to customize. For example, add the following class in `Controls/AllergiesEditor.cs`:
 
 ```csharp
+namespace MyApp.Controls;
+
 public class AllergiesEditor : Editor
 {
 }
@@ -349,6 +351,7 @@ using Android.Views;
 using Android.Views.InputMethods;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
+using MyApp.Controls;
 
 static class MaterialEditorSetup
 {
@@ -394,7 +397,9 @@ Then use the control in your pages:
 <controls:AllergiesEditor Placeholder="Allergies" />
 ```
 
-In this example, the `controls` XML namespace maps to the namespace of `AllergiesEditor`, for example `xmlns:controls="clr-namespace:MyApp.Controls"`.
+In this example, the `controls` XML namespace maps to the namespace of `AllergiesEditor`: `xmlns:controls="clr-namespace:MyApp.Controls"`.
+
+Implicit styles don't apply to derived types by default. If your app has an implicit <xref:Microsoft.Maui.Controls.Editor> style, set `ApplyToDerivedTypes="True"` on it so that `AllergiesEditor` keeps your colors and visual states. For more information, see [Apply a style to derived types](~/user-interface/styles/xaml.md#apply-a-style-to-derived-types).
 
 When `UseMaterial3` is `true`, `EditorHandler2` creates an `UppercaseMaterialEditText` for each `AllergiesEditor`, and the default `MauiMaterialEditText` for every other <xref:Microsoft.Maui.Controls.Editor>. The Material 3 theme overlay and multi-line behavior continue to apply.
 
