@@ -1,7 +1,8 @@
 ---
 title: "Material 3"
 description: "Learn how to enable Material 3 design on Android in .NET MAUI apps by setting the UseMaterial3 build property to apply modern Material Design theming and components."
-ms.date: 06/05/2026
+ms.date: 12/11/2026
+ai-usage: ai-assisted
 ---
 
 # Material 3
@@ -298,47 +299,106 @@ The following helper types are public. When `UseMaterial3` is `true`, MAUI swaps
 | `Microsoft.Maui.Platform.MaterialActivityIndicator` | Internal Material 3 <xref:Microsoft.Maui.Controls.ActivityIndicator> rendering. |
 | `Microsoft.Maui.Platform.MauiMaterialContextThemeWrapper` | A Material 3 `ContextThemeWrapper` you can build with `MauiMaterialContextThemeWrapper.Create(context)` for your own custom platform views. |
 
-For the types that are direct platform views of a `Handler2` variant, you can swap them by setting the handler's `PlatformViewFactory`. The factory **replaces** the handler's default `CreatePlatformView` method, so it must apply any default Material 3 theming and control-specific setup that the handler would otherwise perform. The following example shows how to do this for <xref:Microsoft.Maui.Controls.Editor>:
+For the types that are direct platform views of a `Handler2` variant, you can swap them by setting the handler's `PlatformViewFactory`. The factory **replaces** the handler's default `CreatePlatformView` method, so it must apply any default Material 3 theming and control-specific setup that the handler would otherwise perform. If the factory returns `null`, the handler creates its default platform view, so you can limit the customization to specific controls.
+
+The following example gives an <xref:Microsoft.Maui.Controls.Editor> subclass a Material 3 platform view that capitalizes text as the user types. First, in your shared code, define the control that you want to customize. For example, add the following class in `Controls/AllergiesEditor.cs`:
 
 ```csharp
-#if ANDROID
+public class AllergiesEditor : Editor
+{
+}
+```
+
+Then, in the `Platforms/Android` folder of your project, subclass `MauiMaterialEditText`:
+
+```csharp
+using Android.Content;
+using Android.Text;
+using Android.Util;
+using Microsoft.Maui.Platform;
+
+public class UppercaseMaterialEditText : MauiMaterialEditText
+{
+    public UppercaseMaterialEditText(Context context) : base(context)
+    {
+        AddAllCapsFilter();
+    }
+
+    public UppercaseMaterialEditText(Context context, IAttributeSet? attrs) : base(context, attrs)
+    {
+        AddAllCapsFilter();
+    }
+
+    // An input filter changes text before the EditText stores it, so it works with the
+    // keyboard's suggestions and keeps Editor.Text in sync. The handler's MaxLength
+    // mapping keeps existing filters when it adds its own.
+    void AddAllCapsFilter()
+    {
+        SetFilters([.. GetFilters() ?? [], new InputFilterAllCaps()]);
+    }
+}
+```
+
+> [!TIP]
+> To change the text that users type, use an Android input filter, as in this example. Don't call `SetText` from a text-changed listener: this approach can drop keystrokes and leave the `Editor.Text` property out of sync with the native text.
+
+Also in the `Platforms/Android` folder, add a method that sets `EditorHandler2.PlatformViewFactory`:
+
+```csharp
 using Android.Views;
 using Android.Views.InputMethods;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
 
-internal sealed class MyMaterialEditText : MauiMaterialEditText
+static class MaterialEditorSetup
 {
-    public MyMaterialEditText(Android.Content.Context context) : base(context)
+    public static void RegisterCustomEditor()
     {
-    }
+        EditorHandler2.PlatformViewFactory = handler =>
+        {
+            // Returning null makes the handler create its default platform view, so every
+            // other Editor is unchanged. The return type isn't nullable, so null! suppresses
+            // the compiler warning.
+            if (handler.VirtualView is not AllergiesEditor)
+                return null!;
 
-    protected override bool OnTouchEvent(MotionEvent? e)
-    {
-        // Custom touch handling. Delegate to the base when finished.
-        return base.OnTouchEvent(e);
+            // Match the setup in EditorHandler2.CreatePlatformView, so the Editor keeps its Material 3 look.
+            var context = MauiMaterialContextThemeWrapper.Create(handler.Context!);
+            var editText = new UppercaseMaterialEditText(context)
+            {
+                ImeOptions = ImeAction.Done,
+                Gravity = GravityFlags.Top,
+                TextAlignment = global::Android.Views.TextAlignment.ViewStart,
+            };
+            editText.SetSingleLine(false);
+            editText.SetHorizontallyScrolling(false);
+            return editText;
+        };
     }
 }
-
-EditorHandler2.PlatformViewFactory = handler =>
-{
-    // Wrap the context in the Material 3 theme overlay, then apply the
-    // same Editor-specific setup that EditorHandler2.CreatePlatformView
-    // performs by default.
-    var view = new MyMaterialEditText(MauiMaterialContextThemeWrapper.Create(handler.Context!))
-    {
-        ImeOptions = ImeAction.Done,
-        Gravity = GravityFlags.Top,
-        TextAlignment = global::Android.Views.TextAlignment.ViewStart,
-    };
-    view.SetSingleLine(false);
-    view.SetHorizontallyScrolling(false);
-    return view;
-};
-#endif
 ```
 
-When `UseMaterial3` is `true`, `EditorHandler2` creates your `MyMaterialEditText` subclass instead of the default `MauiMaterialEditText`, and the Material 3 theme overlay and multi-line behavior continue to apply.
+Call the method in your `MauiProgram.CreateMauiApp` method, before `builder.Build()`:
+
+```csharp
+#if ANDROID
+MaterialEditorSetup.RegisterCustomEditor();
+#endif
+
+return builder.Build();
+```
+
+Then use the control in your pages:
+
+```xaml
+<controls:AllergiesEditor Placeholder="Allergies" />
+```
+
+In this example, the `controls` XML namespace maps to the namespace of `AllergiesEditor`, for example `xmlns:controls="clr-namespace:MyApp.Controls"`.
+
+When `UseMaterial3` is `true`, `EditorHandler2` creates an `UppercaseMaterialEditText` for each `AllergiesEditor`, and the default `MauiMaterialEditText` for every other <xref:Microsoft.Maui.Controls.Editor>. The Material 3 theme overlay and multi-line behavior continue to apply.
+
+For a complete example, see [MaterialEditorSetup.cs](https://github.com/dotnet/maui-samples/blob/main/11.0/UserInterface/Material3Demo/HealthProfile/HealthProfile/Platforms/Android/MaterialEditorSetup.cs) and [UppercaseMaterialEditText.cs](https://github.com/dotnet/maui-samples/blob/main/11.0/UserInterface/Material3Demo/HealthProfile/HealthProfile/Platforms/Android/UppercaseMaterialEditText.cs), both in the `Platforms/Android` folder of the [Material 3 sample](/samples/dotnet/maui-samples/userinterface-material3).
 
 For more information about handler customization, see [Customize controls with handlers](handlers/customize.md).
 

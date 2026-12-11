@@ -120,4 +120,6 @@ box.Fill = new LinearGradientBrush(/* ... */); // Gradient is rendered.
 box.Fill = null;                                // Red is rendered.
 ```
 
+For an example that fills a <xref:Microsoft.Maui.Controls.BoxView> with a solid color brush, a linear gradient brush, and a radial gradient brush, see [BoxViewDemoPage.xaml](https://github.com/dotnet/maui-samples/blob/main/11.0/UserInterface/ControlGallery/ControlGallery/Views/XAML/BoxViewDemoPage.xaml) in the [Control Gallery sample](/samples/dotnet/maui-samples/userinterface-controlgallery).
+
 ::: moniker-end
