@@ -1308,6 +1308,8 @@
                   href: android/deployment/index.md
                 - name: Publish for Google Play distribution
                   href: android/deployment/publish-google-play.md
+                - name: Google Play code optimization requirements
+                  href: android/deployment/google-play-requirements.md
                 - name: Publish for ad-hoc distribution
                   href: android/deployment/publish-ad-hoc.md
                 - name: Publish using the command line

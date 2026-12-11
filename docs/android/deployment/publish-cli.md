@@ -224,7 +224,7 @@ property doesn't enable or disable R8 itself.
 
 ## Distribute the app
 
-Before you publish to Google Play, review the [Google Play code optimization requirements](publish-google-play.md#google-play-code-optimization-requirements), including the required .NET for Android version and R8 settings for Release builds.
+Before you publish to Google Play, review the [Google Play code optimization requirements](google-play-requirements.md), including the required .NET for Android version and R8 settings for Release builds.
 
 The signed APK or AAB file can be distributed with one of the following approaches:
 
