@@ -1,12 +1,20 @@
 ---
 title: "Triggers"
 description: "Triggers allow you to express actions declaratively in XAML that change the appearance of controls based on events or property changes."
-ms.date: 01/13/2026
+ms.date: 12/08/2026
+ai-usage: ai-assisted
 ---
 
 # Triggers
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/fundamentals-triggers)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The examples in this article follow the TriggersDemos sample, which adds its own styling, such as page headers, hint cards, and theme-aware surfaces. The examples omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 .NET Multi-platform App UI (.NET MAUI) triggers allow you to express actions declaratively in XAML that change the appearance of controls based on events or data changes. In addition, state triggers, which are a specialized group of triggers, define when a <xref:Microsoft.Maui.Controls.VisualState> should be applied.
 
@@ -30,6 +38,8 @@ A <xref:Microsoft.Maui.Controls.Trigger> represents a trigger that applies prope
 
 The following example shows a <xref:Microsoft.Maui.Controls.Trigger> that changes an <xref:Microsoft.Maui.Controls.Entry> background color when it receives focus:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <Entry Placeholder="Enter name">
     <Entry.Triggers>
@@ -44,6 +54,30 @@ The following example shows a <xref:Microsoft.Maui.Controls.Trigger> that change
 </Entry>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Entry Placeholder="Enter name">
+    <Entry.Triggers>
+        <Trigger TargetType="Entry"
+                 Property="IsFocused"
+                 Value="True">
+            <Setter Property="BackgroundColor"
+                    Value="#F59E0B" />
+            <!-- Dark text and placeholder stay readable on amber in light and dark theme -->
+            <Setter Property="TextColor"
+                    Value="#17151F" />
+            <Setter Property="PlaceholderColor"
+                    Value="#3F3B4D" />
+        </Trigger>
+    </Entry.Triggers>
+</Entry>
+```
+
+::: moniker-end
+
 The trigger's declaration specifies the following:
 
 - <xref:Microsoft.Maui.Controls.TriggerBase.TargetType> - the control type that the trigger applies to.
@@ -56,6 +90,8 @@ In addition, optional <xref:Microsoft.Maui.Controls.TriggerBase.EnterActions> an
 ### Apply a trigger using a style
 
 Triggers can also be added to a <xref:Microsoft.Maui.Controls.Style> declaration on a control, in a page, or an application <xref:Microsoft.Maui.Controls.ResourceDictionary>. The following example declares an *implicit* style for all <xref:Microsoft.Maui.Controls.Entry> controls on the page:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage.Resources>
@@ -72,6 +108,32 @@ Triggers can also be added to a <xref:Microsoft.Maui.Controls.Style> declaration
     </Style>
 </ContentPage.Resources>
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage.Resources>
+    <Style TargetType="Entry">
+        <Style.Triggers>
+            <Trigger TargetType="Entry"
+                     Property="IsFocused"
+                     Value="True">
+                <Setter Property="BackgroundColor"
+                        Value="#F59E0B" />
+                <!-- Dark text and placeholder stay readable on amber in light and dark theme -->
+                <Setter Property="TextColor"
+                        Value="#17151F" />
+                <Setter Property="PlaceholderColor"
+                        Value="#3F3B4D" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ContentPage.Resources>
+```
+
+::: moniker-end
 
 ## Data triggers
 
@@ -117,7 +179,7 @@ An <xref:Microsoft.Maui.Controls.EventTrigger> only requires an `Event` property
 </EventTrigger>
 ```
 
-In this example, there are no <xref:Microsoft.Maui.Controls.Setter> elements. Instead, there's a `NumericalValidationTriggerAction` object.
+In this example, there are no <xref:Microsoft.Maui.Controls.Setter> elements. Instead, there's a `NumericValidationTriggerAction` object.
 
 > [!NOTE]
 > Event triggers don't support <xref:Microsoft.Maui.Controls.TriggerBase.EnterActions> and <xref:Microsoft.Maui.Controls.TriggerBase.ExitActions>.
@@ -137,7 +199,8 @@ public class NumericValidationTriggerAction : TriggerAction<Entry>
     {
         double result;
         bool isValid = Double.TryParse(entry.Text, out result);
-        entry.TextColor = isValid ? Colors.Black : Colors.Red;
+        // null uses the platform default text color, which follows the light or dark theme.
+        entry.TextColor = isValid ? null : Colors.Red;
     }
 }
 ```
@@ -271,6 +334,8 @@ The <xref:Microsoft.Maui.Controls.StateTriggerBase> class, which is the base cla
 
 The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that includes <xref:Microsoft.Maui.Controls.StateTrigger> objects:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <Style TargetType="Grid">
     <Setter Property="VisualStateManager.VisualStateGroups">
@@ -302,7 +367,59 @@ The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that inc
 </Style>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Style x:Key="DemoGridStyle"
+       TargetType="Grid">
+    <Setter Property="VisualStateManager.VisualStateGroups">
+        <VisualStateGroupList>
+            <VisualStateGroup>
+                <VisualState x:Name="Checked">
+                    <VisualState.StateTriggers>
+                        <StateTrigger IsActive="{Binding IsToggled}"
+                                      IsActiveChanged="OnCheckedStateIsActiveChanged" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor"
+                                Value="#5B21B6" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Unchecked">
+                    <VisualState.StateTriggers>
+                        <StateTrigger IsActive="{Binding IsToggled, Converter={StaticResource inverseBooleanConverter}}"
+                                      IsActiveChanged="OnUncheckedStateIsActiveChanged" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor"
+                                Value="{AppThemeBinding Light=#948EA8, Dark=#6E6982}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateGroupList>
+    </Setter>
+</Style>
+...
+<Grid Style="{StaticResource DemoGridStyle}">
+    ...
+</Grid>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, the implicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.Grid> objects. When the `IsToggled` property of the bound object is `true`, the background color of the <xref:Microsoft.Maui.Controls.Grid> is set to black. When the `IsToggled` property of the bound object becomes `false`, a <xref:Microsoft.Maui.Controls.VisualState> change is triggered, and the background color of the <xref:Microsoft.Maui.Controls.Grid> becomes white.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the explicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.Grid> objects, and a <xref:Microsoft.Maui.Controls.Grid> consumes it by setting its `Style` property. When the `IsToggled` property of the bound object is `true`, the background color of a <xref:Microsoft.Maui.Controls.Grid> that consumes the style is set to deep violet. When the `IsToggled` property of the bound object becomes `false`, a <xref:Microsoft.Maui.Controls.VisualState> change is triggered, and the background color of the <xref:Microsoft.Maui.Controls.Grid> becomes gray.
+
+::: moniker-end
 
 In addition, every time a <xref:Microsoft.Maui.Controls.VisualState> change occurs, the <xref:Microsoft.Maui.Controls.StateTriggerBase.IsActiveChanged> event for the <xref:Microsoft.Maui.Controls.VisualState> is raised. Each <xref:Microsoft.Maui.Controls.VisualState> registers an event handler for this event:
 
@@ -397,6 +514,8 @@ The <xref:Microsoft.Maui.Controls.CompareStateTrigger> triggers a <xref:Microsof
 
 The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that includes <xref:Microsoft.Maui.Controls.CompareStateTrigger> objects:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <Style TargetType="Grid">
     <Setter Property="VisualStateManager.VisualStateGroups">
@@ -444,7 +563,74 @@ The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that inc
 </Grid>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Style x:Key="DemoGridStyle"
+       TargetType="Grid">
+    <Setter Property="VisualStateManager.VisualStateGroups">
+        <VisualStateGroupList>
+            <VisualStateGroup>
+                <VisualState x:Name="Checked">
+                    <VisualState.StateTriggers>
+                        <CompareStateTrigger Property="{Binding x:DataType='CheckBox', Source={x:Reference checkBox}, Path=IsChecked}"
+                                             Value="True" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor"
+                                Value="#5B21B6" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Unchecked">
+                    <VisualState.StateTriggers>
+                        <CompareStateTrigger Property="{Binding x:DataType='CheckBox', Source={x:Reference checkBox}, Path=IsChecked}"
+                                             Value="False" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor"
+                                Value="{AppThemeBinding Light=#948EA8, Dark=#6E6982}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateGroupList>
+    </Setter>
+</Style>
+...
+<Grid Style="{StaticResource DemoGridStyle}">
+    <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1D1B27}"
+            Stroke="{AppThemeBinding Light=#E3E0EC, Dark=#353146}"
+            StrokeShape="RoundRectangle 12"
+            Margin="24"
+            Padding="24"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+        <StackLayout Orientation="Horizontal">
+            <CheckBox x:Name="checkBox"
+                      VerticalOptions="Center" />
+            <!-- A horizontal StackLayout doesn't limit its children's width, so cap it to let the text wrap -->
+            <Label Text="Check the CheckBox to modify the Grid background color."
+                   MaximumWidthRequest="220"
+                   VerticalOptions="Center" />
+        </StackLayout>
+    </Border>
+</Grid>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, the implicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.Grid> objects. When the `IsChecked` property of the <xref:Microsoft.Maui.Controls.CheckBox> is `false`, the background color of the <xref:Microsoft.Maui.Controls.Grid> is set to white. When the `CheckBox.IsChecked` property becomes `true`, a <xref:Microsoft.Maui.Controls.VisualState> change is triggered, and the background color of the <xref:Microsoft.Maui.Controls.Grid> becomes black.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the explicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.Grid> objects, and the <xref:Microsoft.Maui.Controls.Grid> that contains the <xref:Microsoft.Maui.Controls.CheckBox> consumes it. When the `IsChecked` property of the <xref:Microsoft.Maui.Controls.CheckBox> is `false`, the background color of the <xref:Microsoft.Maui.Controls.Grid> is set to gray. When the `CheckBox.IsChecked` property becomes `true`, a <xref:Microsoft.Maui.Controls.VisualState> change is triggered, and the background color of the <xref:Microsoft.Maui.Controls.Grid> becomes deep violet.
+
+::: moniker-end
 
 ### Device state trigger
 
@@ -456,6 +642,8 @@ The <xref:Microsoft.Maui.Controls.DeviceStateTrigger> triggers a <xref:Microsoft
 > The <xref:Microsoft.Maui.Controls.DeviceStateTrigger> derives from the <xref:Microsoft.Maui.Controls.StateTriggerBase> class and can therefore attach an event handler to the `IsActiveChanged` event.
 
 The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that includes <xref:Microsoft.Maui.Controls.DeviceStateTrigger> objects:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <Style x:Key="DeviceStateTriggerPageStyle"
@@ -487,7 +675,53 @@ The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that inc
 </Style>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Style x:Key="DeviceStateTriggerPageStyle"
+       TargetType="ContentPage">
+    <Setter Property="VisualStateManager.VisualStateGroups">
+        <VisualStateGroupList>
+            <VisualStateGroup>
+                <VisualState x:Name="iOS">
+                    <VisualState.StateTriggers>
+                        <DeviceStateTrigger Device="iOS" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor"
+                                Value="{AppThemeBinding Light=#D5D1E0, Dark=#3A3649}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Android">
+                    <VisualState.StateTriggers>
+                        <DeviceStateTrigger Device="Android" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor"
+                                Value="{AppThemeBinding Light=#CFE0FC, Dark=#1E3A6E}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateGroupList>
+    </Setter>
+</Style>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, the explicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.ContentPage> objects. <xref:Microsoft.Maui.Controls.ContentPage> objects that consume the style set their background color to silver on iOS, and to pale blue on Android.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the explicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.ContentPage> objects. <xref:Microsoft.Maui.Controls.ContentPage> objects that consume the style set their background color to gray on iOS, and to blue on Android. Each color has a lighter shade for the light theme and a darker shade for the dark theme.
+
+::: moniker-end
 
 ### Orientation state trigger
 
@@ -499,6 +733,8 @@ The <xref:Microsoft.Maui.Controls.OrientationStateTrigger> triggers a <xref:Micr
 > The `OrientationStateTrigger` derives from the <xref:Microsoft.Maui.Controls.StateTriggerBase> class and can therefore attach an event handler to the `IsActiveChanged` event.
 
 The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that includes <xref:Microsoft.Maui.Controls.OrientationStateTrigger> objects:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <Style x:Key="OrientationStateTriggerPageStyle"
@@ -530,4 +766,50 @@ The following XAML example shows a <xref:Microsoft.Maui.Controls.Style> that inc
 </Style>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Style x:Key="OrientationStateTriggerPageStyle"
+       TargetType="ContentPage">
+    <Setter Property="VisualStateManager.VisualStateGroups">
+        <VisualStateGroupList>
+            <VisualStateGroup>
+                <VisualState x:Name="Portrait">
+                    <VisualState.StateTriggers>
+                        <OrientationStateTrigger Orientation="Portrait" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor"
+                                Value="{AppThemeBinding Light=#D5D1E0, Dark=#3A3649}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Landscape">
+                    <VisualState.StateTriggers>
+                        <OrientationStateTrigger Orientation="Landscape" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor"
+                                Value="{AppThemeBinding Light=#D6ECF8, Dark=#123B52}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateGroupList>
+    </Setter>
+</Style>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, the explicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.ContentPage> objects. <xref:Microsoft.Maui.Controls.ContentPage> objects that consume the style set their background color to silver when the orientation is portrait, and set their background color to white when the orientation is landscape.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the explicit <xref:Microsoft.Maui.Controls.Style> targets <xref:Microsoft.Maui.Controls.ContentPage> objects. <xref:Microsoft.Maui.Controls.ContentPage> objects that consume the style set their background color to gray when the orientation is portrait, and set their background color to sky blue when the orientation is landscape. Each color has a lighter shade for the light theme and a darker shade for the dark theme.
+
+::: moniker-end

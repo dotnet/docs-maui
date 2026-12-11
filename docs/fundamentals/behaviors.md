@@ -1,18 +1,26 @@
 ---
 title: "Behaviors"
 description: ".NET MAUI behaviors let you add functionality to user interface controls without having to subclass them. Instead, the functionality is implemented in a behavior class and attached to the control as if it was part of the control itself."
-ms.date: 11/29/2024
+ms.date: 12/08/2026
+ai-usage: ai-assisted
 ---
 
 # Behaviors
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/fundamentals-behaviors)
 
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the BehaviorsDemos sample, which adds its own styling, such as page headers, caption labels, and card surfaces. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
+
 .NET Multi-platform App UI (.NET MAUI) behaviors let you add extra functionality to user interface controls, such as <xref:Microsoft.Maui.Controls.Button> or <xref:Microsoft.Maui.Controls.Entry>, without having to subclass the controls. Instead, the extra functionality is implemented in a <xref:Microsoft.Maui.Controls.Behavior> class and attached to the control.
 
 Behaviors can be used to add different functionality to UI controls, such as:
 
-- Input validations. Behaviors can be used with input controls to ensure the data is valid. For example, you might write a behavior for an <xref:Microsoft.Maui.Controls.Entry> to ensure that a phone number of email address is in the correct format.
+- Input validations. Behaviors can be used with input controls to ensure the data is valid. For example, you might write a behavior for an <xref:Microsoft.Maui.Controls.Entry> to ensure that a phone number or email address is in the correct format.
 - Enhancing the UI. Behaviors can be used to enhance UI controls in your app. For example, you might write a behavior for a <xref:Microsoft.Maui.Controls.Button> to make it shake when it's clicked, or change color.
 - Runtime responses. Behaviors can be used to make controls react to different situations. For example, you might automatically save user input in an <xref:Microsoft.Maui.Controls.Entry> when a user finishes typing.
 
@@ -79,12 +87,13 @@ public static class AttachedNumericValidationBehavior
     {
         double result;
         bool isValid = double.TryParse(args.NewTextValue, out result);
-        ((Entry)sender).TextColor = isValid ? Colors.Black : Colors.Red;
+        // null uses the platform default text color, which follows the light or dark theme.
+        ((Entry)sender).TextColor = isValid ? null : Colors.Red;
     }
 }
 ```
 
-In this example, the `AttachedNumericValidationBehavior` class contains an attached property named `AttachBehavior` with a `static` getter and setter, which controls the addition or removal of the behavior to the control to which it will be attached. This attached property registers the `OnAttachBehaviorChanged` method that will be executed when the value of the property changes. This method registers or de-registers an event handler for the `TextChanged` event, based on the value of the `AttachBehavior` attached property. The core functionality of the behavior is provided by the `OnEntryTextChanged` method, which parses the value entered in the <xref:Microsoft.Maui.Controls.Entry> and sets the `TextColor` property to red if the value isn't a `double`.
+In this example, the `AttachedNumericValidationBehavior` class contains an attached property named `AttachBehavior` with a `static` getter and setter, which controls the addition or removal of the behavior to the control to which it will be attached. This attached property registers the `OnAttachBehaviorChanged` method that will be executed when the value of the property changes. This method registers or de-registers an event handler for the `TextChanged` event, based on the value of the `AttachBehavior` attached property. The core functionality of the behavior is provided by the `OnEntryTextChanged` method, which parses the value entered in the <xref:Microsoft.Maui.Controls.Entry> and sets the `TextColor` property to red if the value isn't a `double`, and back to the default text color if it is.
 
 ### Consume an attached behavior
 
@@ -109,7 +118,17 @@ AttachedNumericValidationBehavior.SetAttachBehavior(entry, true);
 
 The following screenshot shows the attached behavior responding to invalid input:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/behaviors/behavior.png" alt-text="Screenshot of attached behavior responding to invalid input":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/behaviors/behavior-net11.png" alt-text="Screenshot of attached behavior responding to invalid input":::
+
+::: moniker-end
 
 > [!NOTE]
 > Attached behaviors are written for a specific control type (or a superclass that can apply to many controls), and they should only be added to a compatible control.
@@ -187,12 +206,13 @@ public class NumericValidationBehavior : Behavior<Entry>
     {
         double result;
         bool isValid = double.TryParse(args.NewTextValue, out result);
-        ((Entry)sender).TextColor = isValid ? Colors.Black : Colors.Red;
+        // null uses the platform default text color, which follows the light or dark theme.
+        ((Entry)sender).TextColor = isValid ? null : Colors.Red;
     }
 }
 ```
 
-In this example, the `NumericValidationBehavior` class derives from the <xref:Microsoft.Maui.Controls.Behavior`1> class, where `T` is an <xref:Microsoft.Maui.Controls.Entry>. The <xref:Microsoft.Maui.Controls.Behavior`1.OnAttachedTo%2A> method registers an event handler for the `TextChanged` event, with the <xref:Microsoft.Maui.Controls.Behavior`1.OnDetachingFrom%2A> method de-registering the `TextChanged` event to prevent memory leaks. The core functionality of the behavior is provided by the `OnEntryTextChanged` method, which parses the value entered in the <xref:Microsoft.Maui.Controls.Entry> and sets the `TextColor` property to red if the value isn't a `double`.
+In this example, the `NumericValidationBehavior` class derives from the <xref:Microsoft.Maui.Controls.Behavior`1> class, where `T` is an <xref:Microsoft.Maui.Controls.Entry>. The <xref:Microsoft.Maui.Controls.Behavior`1.OnAttachedTo%2A> method registers an event handler for the `TextChanged` event, with the <xref:Microsoft.Maui.Controls.Behavior`1.OnDetachingFrom%2A> method de-registering the `TextChanged` event to prevent memory leaks. The core functionality of the behavior is provided by the `OnEntryTextChanged` method, which parses the value entered in the <xref:Microsoft.Maui.Controls.Entry> and sets the `TextColor` property to red if the value isn't a `double`, and back to the default text color if it is.
 
 > [!IMPORTANT]
 > .NET MAUI does not set the `BindingContext` of a behavior, because behaviors can be shared and applied to multiple controls through styles.
@@ -218,7 +238,17 @@ entry.Behaviors.Add(new NumericValidationBehavior());
 
 The following screenshot shows the .NET MAUI behavior responding to invalid input:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/behaviors/behavior.png" alt-text="Screenshot of .NET MAUI behavior responding to invalid input":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/behaviors/behavior-net11.png" alt-text="Screenshot of .NET MAUI behavior responding to invalid input":::
+
+::: moniker-end
 
 > [!WARNING]
 > .NET MAUI behaviors are written for a specific control type (or a superclass that can apply to many controls), and they should only be added to a compatible control. Attempting to attach a .NET MAUI behavior to an incompatible control will result in an exception being thrown.
@@ -288,7 +318,8 @@ public class NumericValidationStyleBehavior : Behavior<Entry>
     {
         double result;
         bool isValid = double.TryParse(args.NewTextValue, out result);
-        ((Entry)sender).TextColor = isValid ? Colors.Black : Colors.Red;
+        // null uses the platform default text color, which follows the light or dark theme.
+        ((Entry)sender).TextColor = isValid ? null : Colors.Red;
     }
 }
 ```
@@ -308,7 +339,7 @@ The following code example shows an *explicit* style for the `NumericValidationS
 The <xref:Microsoft.Maui.Controls.Style> can be applied to an <xref:Microsoft.Maui.Controls.Entry> by setting its <xref:Microsoft.Maui.Controls.NavigableElement.Style> property to the style using the [`StaticResource`](xref:Microsoft.Maui.Controls.Xaml.StaticResourceExtension) markup extension:
 
 ```xaml
-<Entry Placeholder="Enter a System.Double" Style="{StaticResource NumericValidationStyle}">
+<Entry Placeholder="Enter a System.Double" Style="{StaticResource NumericValidationStyle}" />
 ```
 
 For more information about styles, see [Styles](~/user-interface/styles/xaml.md).
@@ -465,6 +496,8 @@ namespace BehaviorsDemos
 
 Every .NET MAUI control has a <xref:Microsoft.Maui.Controls.VisualElement.Behaviors> collection, to which one or more platform behaviors can be added:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <Image Source="dotnet_bot.png"
        HeightRequest="200"
@@ -475,16 +508,55 @@ Every .NET MAUI control has a <xref:Microsoft.Maui.Controls.VisualElement.Behavi
 </Image>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Image Source="dotnet_bot.png"
+       HeightRequest="200"
+       HorizontalOptions="Center">
+    <Image.Behaviors>
+        <local:TintColorBehavior TintColor="#F43F5E" />
+    </Image.Behaviors>
+</Image>
+```
+
+::: moniker-end
+
 The equivalent <xref:Microsoft.Maui.Controls.Image> in C# is shown in the following example:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 Image image = new Image { Source = "dotnet_bot.png", HeightRequest = 200, HorizontalOptions = LayoutOptions.Center };
-image.Behaviors.Add(new TintColorBehavior());
+image.Behaviors.Add(new TintColorBehavior { TintColor = Colors.Red });
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+Image image = new Image { Source = "dotnet_bot.png", HeightRequest = 200, HorizontalOptions = LayoutOptions.Center };
+image.Behaviors.Add(new TintColorBehavior { TintColor = Color.FromArgb("#F43F5E") });
+```
+
+::: moniker-end
 
 The following screenshot shows the platform behavior tinting an image:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/behaviors/platform-behavior.png" alt-text="Screenshot of .NET MAUI platform behavior tinting an image.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/behaviors/platform-behavior-net11.png" alt-text="Screenshot of .NET MAUI platform behavior tinting an image.":::
+
+::: moniker-end
 
 > [!WARNING]
 > Platform behaviors are written for a specific control type (or a superclass that can apply to many controls), and they should only be added to a compatible control. Attempting to attach a platform behavior to an incompatible control will result in an exception being thrown.
