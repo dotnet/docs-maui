@@ -1,7 +1,8 @@
 ---
 title: "Enable the safe area layout guide on iOS"
 description: "How to control the iOS safe area layout guide in .NET MAUI, and .NET 10 guidance for modern safe area behavior."
-ms.date: 08/18/2025
+ms.date: 12/08/2026
+ai-usage: ai-assisted
 ---
 
 # Enable the safe area layout guide on iOS
@@ -17,7 +18,7 @@ By default, .NET Multi-platform App UI (.NET MAUI) apps automatically position p
 
 ### Choose the safe area behavior with SafeAreaEdges
 
-`SafeAreaEdges` accepts the following values from <xref:Microsoft.Maui.SafeAreaEdges>: `Default`, `None`, `Container`, `SoftInput`, and `All`.
+`SafeAreaEdges` accepts the following <xref:Microsoft.Maui.SafeAreaRegions> values: `Default`, `None`, `Container`, `SoftInput`, and `All`.
 
 - Keep content within all safe areas (avoid bars, notch, and keyboard):
 
@@ -38,20 +39,22 @@ By default, .NET Multi-platform App UI (.NET MAUI) apps automatically position p
 - Keep out of the keyboard (soft input), but allow under top/bottom bars/notch:
 
     ```xaml
-    <ScrollView SafeAreaEdges="SoftInput">
+    <Grid SafeAreaEdges="SoftInput">
             <!-- content can go under bars/notch but avoids keyboard overlap -->
-    </ScrollView>
+    </Grid>
     ```
+
+    `SoftInput` doesn't work directly on a `ScrollView`. To make a `ScrollView` keyboard-aware, wrap it in a layout and set `SafeAreaEdges` on the layout.
 
 - Keep out of top/bottom bars and notch, but allow under the keyboard:
 
     ```xaml
     <Grid SafeAreaEdges="Container">
-            <!-- content avoids bars/notch; may extend under keyboard -->
+            <!-- content avoids bars/notch; can extend under keyboard -->
     </Grid>
     ```
 
-The default value is `Default`, which maps to edge-to-edge behavior (equivalent to `None`) unless overridden by platform conventions.
+The default behavior depends on the control: a `ContentPage` defaults to edge-to-edge (`None`), layouts default to `Container`, and `ContentView` and `Border` default to `None`. On iOS and Mac Catalyst, a page that doesn't set `SafeAreaEdges` uses the legacy `Page.UseSafeArea` platform-specific instead. For more information, see [Safe area layout](~/user-interface/safe-area.md).
 
 You can set `SafeAreaEdges` in C# as well:
 
@@ -63,10 +66,10 @@ using Microsoft.Maui.Controls;
 this.SafeAreaEdges = SafeAreaEdges.All;
 
 // On a layout
-myGrid.SafeAreaEdges = SafeAreaEdges.Container;
+myGrid.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container);
 
 // Keyboard-aware
-myScrollView.SafeAreaEdges = SafeAreaEdges.SoftInput;
+myGrid.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.SoftInput);
 ```
 
 ### Reading the current safe area insets
