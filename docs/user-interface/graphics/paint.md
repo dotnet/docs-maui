@@ -1,7 +1,8 @@
 ---
 title: "Paint graphical objects"
 description: ".NET MAUI graphics includes several paint classes, that enable graphical objects to be painted with solid colors, gradients, images, and patterns."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Paint graphical objects
@@ -42,7 +43,17 @@ canvas.FillRoundedRectangle(solidRectangle, 12);
 
 The <xref:Microsoft.Maui.Graphics.SolidPaint> object is specified as the first argument to the <xref:Microsoft.Maui.Graphics.ICanvas.SetFillPaint%2A> method. Therefore, a filled rounded rectangle is painted with a silver <xref:Microsoft.Maui.Graphics.SolidPaint> object:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/solidpaint.png" alt-text="Screenshot of a rounded rectangle, filled with a silver SolidPaint object.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/solidpaint-net11.png" alt-text="Screenshot of a rounded rectangle, filled with a silver SolidPaint object.":::
+
+::: moniker-end
 
 Alternatively, the color can be specified with the <xref:Microsoft.Maui.Graphics.SolidPaint.Color> property:
 
@@ -100,7 +111,17 @@ In this example, the image is retrieved from the assembly and loaded as a stream
 
 The <xref:Microsoft.Maui.Graphics.ImagePaint.Image> property of the <xref:Microsoft.Maui.Graphics.ImagePaint> object is set to the downsized version of the image, and the <xref:Microsoft.Maui.Graphics.ImagePaint> object is set as the paint to fill an object with. A rectangle is then drawn that's filled with the paint:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/imagepaint.png" alt-text="Screenshot of a rectangle, filled with an image.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/imagepaint-net11.png" alt-text="Screenshot of a rectangle, filled with an image.":::
+
+::: moniker-end
 
 > [!NOTE]
 > An <xref:Microsoft.Maui.Graphics.ImagePaint> object can also be created from an <xref:Microsoft.Maui.Graphics.IImage> object by the `AsPaint` extension method.
@@ -150,7 +171,17 @@ canvas.FillRectangle(10, 10, 250, 250);
 
 In this example, the pattern is a 10x10 area that contains a diagonal line from (0,0) to (10,10), and a diagonal line from (0,10) to (10,0). The <xref:Microsoft.Maui.Graphics.PatternPaint.Pattern> property of the <xref:Microsoft.Maui.Graphics.PatternPaint> object is set to the pattern, and the <xref:Microsoft.Maui.Graphics.PatternPaint> object is set as the paint to fill an object with. A rectangle is then drawn that's filled with the paint:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/patternpaint.png" alt-text="Screenshot of a rectangle, filled with a silver pattern.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/patternpaint-net11.png" alt-text="Screenshot of a rectangle, filled with a silver pattern.":::
+
+::: moniker-end
 
 > [!NOTE]
 > A <xref:Microsoft.Maui.Graphics.PatternPaint> object can also be created from a `PicturePattern` object by the `AsPaint` extension method.
@@ -202,7 +233,7 @@ The color of each point between gradient stops is interpolated as a combination 
 
 :::image type="content" source="media/paint/gradient-stops.png" alt-text="Screenshot of a rounded rectangle, filled with a diagonal LinearGradientPaint." border="false":::
 
-In this diagram, the circles mark the position of gradient stops, and the dashed line shows the gradient axis. The first gradient stop specifies the color yellow at an offset of 0.0. The second gradient stop specifies the color red at an offset of 0.25. The points between these two gradient stops gradually change from yellow to red as you move from left to right along the gradient axis. The third gradient stop specifies the color blue at an offset of 0.75. The points between the second and third gradient stops gradually change from red to blue. The fourth gradient stop specifies the color lime green at offset of 1.0. The points between the third and fourth gradient stops gradually change from blue to lime green.
+In this diagram, the circles mark the position of gradient stops, and the dashed line shows the gradient axis. The first gradient stop specifies the color yellow at an offset of 0.0. The second gradient stop specifies the color red at an offset of 0.25. The points between these two gradient stops gradually change from yellow to red as you move from left to right along the gradient axis. The third gradient stop specifies the color blue at an offset of 0.75. The points between the second and third gradient stops gradually change from red to blue. The fourth gradient stop specifies the color green at an offset of 1.0. The points between the third and fourth gradient stops gradually change from blue to green.
 
 ## Paint a linear gradient
 
@@ -246,7 +277,17 @@ canvas.FillRoundedRectangle(linearRectangle, 12);
 
 In this example, the rounded rectangle is painted with a linear gradient that interpolates horizontally from yellow to green:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/lineargradient-horizontal.png" alt-text="Screenshot of a rounded rectangle, filled with a horizontal linear gradient.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/lineargradient-horizontal-net11.png" alt-text="Screenshot of a rounded rectangle, filled with a horizontal linear gradient.":::
+
+::: moniker-end
 
 #### Create a vertical linear gradient
 
@@ -271,7 +312,17 @@ canvas.FillRoundedRectangle(linearRectangle, 12);
 
 In this example, the rounded rectangle is painted with a linear gradient that interpolates vertically from yellow to green:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/lineargradient-vertical.png" alt-text="Screenshot of a rounded rectangle, filled with a vertical linear gradient.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/lineargradient-vertical-net11.png" alt-text="Screenshot of a rounded rectangle, filled with a vertical linear gradient.":::
+
+::: moniker-end
 
 #### Create a diagonal linear gradient
 
@@ -296,7 +347,17 @@ canvas.FillRoundedRectangle(linearRectangle, 12);
 
 In this example, the rounded rectangle is painted with a linear gradient that interpolates diagonally from yellow to green:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/lineargradient-diagonal.png" alt-text="Screenshot of a rounded rectangle, filled with a diagonal linear gradient.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/lineargradient-diagonal-net11.png" alt-text="Screenshot of a rounded rectangle, filled with a diagonal linear gradient.":::
+
+::: moniker-end
 
 ## Paint a radial gradient
 
@@ -332,7 +393,17 @@ canvas.FillRoundedRectangle(radialRectangle, 12);
 
 In this example, the rounded rectangle is painted with a radial gradient that interpolates from red to dark blue. The center of the radial gradient is positioned in the center of the rectangle:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/radialgradient-center.png" alt-text="Screenshot of a rounded rectangle, filled with a centered radial gradient.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/radialgradient-center-net11.png" alt-text="Screenshot of a rounded rectangle, filled with a centered radial gradient.":::
+
+::: moniker-end
 
 The following example moves the center of the radial gradient to the top-left corner of the rectangle:
 
@@ -353,7 +424,17 @@ canvas.FillRoundedRectangle(radialRectangle, 12);
 
 In this example, the rounded rectangle is painted with a radial gradient that interpolates from red to dark blue. The center of the radial gradient is positioned in the top-left of the rectangle:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/radialgradient-top-left.png" alt-text="Screenshot of a rounded rectangle, filled with a top-left radial gradient.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/radialgradient-top-left-net11.png" alt-text="Screenshot of a rounded rectangle, filled with a top-left radial gradient.":::
+
+::: moniker-end
 
 The following example moves the center of the radial gradient to the bottom-right corner of the rectangle:
 
@@ -374,4 +455,14 @@ canvas.FillRoundedRectangle(radialRectangle, 12);
 
 In this example, the rounded rectangle is painted with a radial gradient that interpolates from red to dark blue. The center of the radial gradient is positioned in the bottom-right of the rectangle:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/paint/radialgradient-bottom-right.png" alt-text="Screenshot of a rounded rectangle, filled with a bottom-right radial gradient.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/paint/radialgradient-bottom-right-net11.png" alt-text="Screenshot of a rounded rectangle, filled with a bottom-right radial gradient.":::
+
+::: moniker-end
