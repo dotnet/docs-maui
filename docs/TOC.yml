@@ -1021,6 +1021,8 @@
               href: macios/universal-links.md
             - name: Syncing with Xcode
               href: macios/xcsync.md
+            - name: Use .NET code from Swift and Objective-C apps
+              href: macios/native-host.md
             - name: Advanced concepts
               items:
                 - name: Exception marshaling
@@ -1049,6 +1051,8 @@
               href: macios/universal-links.md
             - name: Syncing with Xcode
               href: macios/xcsync.md
+            - name: Use .NET code from Swift and Objective-C apps
+              href: macios/native-host.md
         - name: Configure multi-targeting
           href: platform-integration/configure-multi-targeting.md
         - name: Customize UI appearance
