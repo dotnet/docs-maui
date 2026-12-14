@@ -238,7 +238,7 @@ The `EntryPoint` value is a global C symbol, so use a prefix that's unlikely to 
 
 `nint` and `IntPtr` are the same type in compiled code, so both map to `void *`. Use `long` if you want an integer type in C.
 
-Pointers are always nullable. Swift imports `CF_ENUM` types as Swift enums (for example `.red`), and `CF_OPTIONS` types as option sets.
+Pointers are always nullable. Swift imports `CF_ENUM` types as Swift enums, and `CF_OPTIONS` types as option sets. Swift removes the type name prefix from the members and makes the first letter lowercase, so the C# member `Color.Red` becomes `.red` in Swift.
 
 Struct and enum names are prefixed with the module name and an underscore. Nested type names are joined with underscores.
 
