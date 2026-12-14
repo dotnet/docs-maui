@@ -54,14 +54,22 @@ Start from a class library project for the platform you want to target, and set 
     <AppleNativeHost>true</AppleNativeHost>
     <ApplicationId>com.example.mylibrary</ApplicationId>
     <SupportedOSPlatformVersion>16.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 </Project>
 ```
 
-Use `net12.0-tvos`, `net12.0-maccatalyst`, or `net12.0-macos` for the other platforms. Each project builds a framework for one platform.
+Use `net12.0-tvos`, `net12.0-maccatalyst`, or `net12.0-macos` for the other platforms. To build one XCFramework for several platforms, see [Build for several platforms](#build-for-several-platforms).
 
-`ApplicationId` is required. It becomes the framework's bundle identifier (`CFBundleIdentifier`). You need `AllowUnsafeBlocks` only if your exported methods use pointers or function pointers.
+The properties do the following:
+
+- `ApplicationId` is required. It becomes the framework's bundle identifier (`CFBundleIdentifier`).
+- `SupportedOSPlatformVersion` sets the oldest OS version the framework supports. Set it: if you don't, it defaults to the newest OS version the SDK supports, and apps that support older OS versions can't use the framework.
+- `Nullable` makes the generated Objective-C header use the nullability of your C# code. Without it, Swift sees every object as optional.
+- `GenerateDocumentationFile` copies the `<summary>` of your XML documentation comments into the generated header.
+- `AllowUnsafeBlocks` is only needed if your exported methods use pointers or function pointers.
 
 You can create the project with `dotnet new ioslib` (or `tvoslib`, `maccatalystlib`, or `macoslib`), and then add the properties above.
 
@@ -86,6 +94,27 @@ By default, the target builds for the following runtime identifiers and combines
 
 The result is in the output directory, for example `bin/Release/net12.0-ios/MyLibrary.xcframework`. It includes the debug symbols (`.dSYM`) for each slice.
 
+The build also writes a `host-manifest.json` file next to the framework. It describes the framework for tools: the module name, the bundle identifier, the runtime (`NativeAOT`), and for each platform the version of the .NET SDK for that platform, the minimum OS version, and the runtime identifiers. It also lists the files the app must embed:
+
+```json
+{
+  "formatVersion": 1,
+  "moduleName": "MyLibrary",
+  "bundleIdentifier": "com.example.mylibrary",
+  "runtime": "NativeAOT",
+  "abiVersion": 1,
+  "platforms": [
+    {
+      "platform": "iOS",
+      "sdkVersion": "26.2.12345",
+      "minimumOSVersion": "16.0",
+      "runtimeIdentifiers": [ "ios-arm64", "iossimulator-arm64" ]
+    }
+  ],
+  "filesToEmbed": [ "MyLibrary.xcframework" ]
+}
+```
+
 To build for other runtime identifiers, set `RuntimeIdentifiers`. For example, to add x64 simulators:
 
 ```dotnetcli
@@ -100,6 +129,30 @@ dotnet build -t:BuildAppleNativeHost -c Release -p:RuntimeIdentifier=iossimulato
 
 The framework and its `.dSYM` are then in a subdirectory named after the runtime identifier, for example `bin/Release/net12.0-ios/iossimulator-arm64/MyLibrary.framework`.
 
+### Build for several platforms
+
+To build one XCFramework that supports several platforms, set `TargetFrameworks` instead of `TargetFramework`:
+
+```xml
+<PropertyGroup>
+  <TargetFrameworks>net12.0-ios;net12.0-maccatalyst;net12.0-macos</TargetFrameworks>
+  <OutputType>Library</OutputType>
+  <AppleNativeHost>true</AppleNativeHost>
+  <ApplicationId>com.example.mylibrary</ApplicationId>
+  <SupportedOSPlatformVersion Condition="'$(TargetPlatformIdentifier)' == 'ios'">16.0</SupportedOSPlatformVersion>
+  <SupportedOSPlatformVersion Condition="'$(TargetPlatformIdentifier)' == 'maccatalyst'">16.0</SupportedOSPlatformVersion>
+  <SupportedOSPlatformVersion Condition="'$(TargetPlatformIdentifier)' == 'macos'">13.0</SupportedOSPlatformVersion>
+</PropertyGroup>
+```
+
+When you build without `-f`, the target builds every Apple platform target framework, and puts all the slices in a single XCFramework in `bin/Release/MyLibrary.xcframework` (without a target framework subdirectory). Other target frameworks, such as `net12.0-android`, are ignored. To build for one platform only, pass the target framework:
+
+```dotnetcli
+dotnet build -t:BuildAppleNativeHost -c Release -f net12.0-ios
+```
+
+### Build properties
+
 The following MSBuild properties customize the output:
 
 | Property                           | Default                                                                               | Description                                                                                                                                          |
@@ -111,7 +164,7 @@ The following MSBuild properties customize the output:
 
 The build signs the framework with the signing identity in the `CodesignKey` property. If `CodesignKey` isn't set, the framework is signed ad hoc. Xcode signs the framework again when the app embeds it.
 
-The target also adds the framework or XCFramework to the `ApplicationArtifact` item group, so tools can find it with the `GetApplicationArtifacts` target.
+The target also adds the framework or XCFramework to the `ApplicationArtifact` item group, so tools can find it with the `GetApplicationArtifacts` target. The `PlatformName` metadata lists the platforms in it, separated by semicolons.
 
 For more information, see [Build targets](/dotnet/ios/building-apps/build-targets#buildapplenativehost) and [Build properties](/dotnet/ios/building-apps/build-properties#applenativehost).
 
@@ -149,6 +202,7 @@ using System.Runtime.InteropServices;
 namespace MyLibrary;
 
 public static class Exports {
+    /// <summary>Adds two numbers.</summary>
     [UnmanagedCallersOnly (EntryPoint = "mylib_add")]
     public static int Add (int a, int b)
     {
@@ -160,6 +214,7 @@ public static class Exports {
 The generated header, `MyLibrary.h`, declares the function:
 
 ```c
+/// Adds two numbers.
 int32_t mylib_add (int32_t a, int32_t b);
 ```
 
@@ -167,26 +222,29 @@ The `EntryPoint` value is a global C symbol, so use a prefix that's unlikely to 
 
 `[UnmanagedCallersOnly]` methods can only use blittable types. The header maps them like this:
 
-| C#                                | C                                                                                                                         |
-|-----------------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| `sbyte`, `short`, `int`, `long`   | `int8_t`, `int16_t`, `int32_t`, `int64_t`                                                                                 |
-| `byte`, `ushort`, `uint`, `ulong` | `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`                                                                             |
-| `float`, `double`                 | `float`, `double`                                                                                                         |
-| `IntPtr`, `nint`                  | `void *`                                                                                                                  |
-| `UIntPtr`, `nuint`                | `uintptr_t`                                                                                                               |
-| `T*`                              | `T *` (with `T` mapped)                                                                                                   |
-| `delegate* unmanaged<...>`        | A function pointer `typedef`, for example `MyLibrary_FunctionPointer1`                                                    |
-| An enum                           | A `typedef` of the underlying type and an `enum` with the values, for example `MyLibrary_Color` and `MyLibrary_Color_Red` |
-| A struct with sequential layout   | A C `struct` with the same fields, for example `MyLibrary_Point`                                                          |
-| `void` (return type)              | `void`                                                                                                                    |
+| C#                                   | C                                                                                                                      |
+|--------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| `sbyte`, `short`, `int`, `long`      | `int8_t`, `int16_t`, `int32_t`, `int64_t`                                                                              |
+| `byte`, `ushort`, `uint`, `ulong`    | `uint8_t`, `uint16_t`, `uint32_t`, `uint64_t`                                                                          |
+| `float`, `double`                    | `float`, `double`                                                                                                      |
+| `IntPtr`, `nint`                     | `void * _Nullable`                                                                                                     |
+| `UIntPtr`, `nuint`                   | `uintptr_t`                                                                                                            |
+| `T*`                                 | `T * _Nullable` (with `T` mapped), or `const T * _Nullable` for parameters with the `[In]` attribute                   |
+| `delegate* unmanaged<...>`           | A function pointer `typedef` named after the method and the parameter, for example `MyLibrary_InvokeCallback_callback` |
+| An enum                              | A `CF_ENUM` with the values, for example `MyLibrary_Color` and `MyLibrary_Color_Red`                                   |
+| An enum with the `[Flags]` attribute | A `CF_OPTIONS` with the values                                                                                         |
+| A struct with sequential layout      | A C `struct` with the same fields, for example `MyLibrary_Point`                                                       |
+| `void` (return type)                 | `void`                                                                                                                 |
 
 `nint` and `IntPtr` are the same type in compiled code, so both map to `void *`. Use `long` if you want an integer type in C.
 
+Pointers are always nullable. Swift imports `CF_ENUM` types as Swift enums (for example `.red`), and `CF_OPTIONS` types as option sets.
+
 Struct and enum names are prefixed with the module name and an underscore. Nested type names are joined with underscores.
 
-If a method uses a type that can't be represented in C (for example a struct with explicit layout), the method is still exported, but it's left out of the header, and the build shows a warning:
+If the project has `GenerateDocumentationFile` set to `true`, the `<summary>` of the XML documentation comments for functions, structs, enums, and their members is copied into the header.
 
-> The method '...' is exported from the native host framework, but it's not declared in the framework's header, because the type '...' can't be used from C.
+If a method uses a type that can't be represented in C (for example a struct with explicit layout), the method is still exported, but it's left out of the header, and the build shows warning MT2581.
 
 ### Strings and memory
 
@@ -229,30 +287,58 @@ using Foundation;
 
 namespace MyLibrary;
 
+/// <summary>Greets people.</summary>
 [Register ("MLGreeter")]
 public class Greeter : NSObject {
+    /// <summary>Returns a greeting.</summary>
     [Export ("greet:")]
     public string Greet (string name)
     {
         return $"Hello, {name}!";
     }
+
+    [Export ("greetOrNull:")]
+    public string? GreetOrNull (string? name)
+    {
+        return name is null ? null : Greet (name);
+    }
+
+    [Export ("count")]
+    public nint Count { get; set; }
+
+    [Export ("names")]
+    public string [] Names { get; set; } = [];
 }
 ```
 
 The generated header declares the class:
 
 ```objc
+NS_ASSUME_NONNULL_BEGIN
+
+/// Greets people.
 __attribute__((objc_subclassing_restricted))
 @interface MLGreeter : NSObject
--(NSString *) greet:(NSString *)p0;
+@property (nonatomic, assign) NSInteger count;
+@property (nonatomic, strong) NSArray<NSString *> * names;
+/// Returns a greeting.
+-(NSString *)greet:(NSString *)name;
+-(NSString * _Nullable)greetOrNull:(NSString * _Nullable)name;
+-(instancetype) init;
 @end
+
+NS_ASSUME_NONNULL_END
 ```
+
+The header only declares the members you declare in C#, with the same parameter names. The types follow the existing rules for Objective-C classes in .NET: for example `nint` and `nuint` become `NSInteger` and `NSUInteger`, `string` becomes `NSString`, and arrays become typed `NSArray`s.
+
+Nullability comes from the nullable annotations in your C# code. In code without nullable annotations (without `#nullable enable` or `<Nullable>enable</Nullable>`), every object is nullable, so Swift sees optionals.
 
 Objective-C class names are global in a process, so use a prefix (like `MLGreeter` above) that doesn't clash with classes in the app.
 
 Exposed classes can't be subclassed from Swift or Objective-C. Code that subclasses them fails to compile.
 
-The header doesn't have nullability annotations yet, so Swift sees the class's initializers, parameters, and return values as implicitly unwrapped optionals.
+Public `NSObject` subclasses in referenced projects are exposed too. The header imports the system frameworks that the declarations need.
 
 ### Exceptions
 
@@ -276,7 +362,7 @@ After .NET has started, you can call exported functions and use exported classes
 
 #### Swift
 
-Import the framework's module, and call `DotNetHost.initialize ()`, which throws a `DotNetHostError` if .NET can't be started:
+Import the framework's module, and call `DotNetHost.initialize ()`. It's isolated to the main actor (`@MainActor`), and throws a `DotNetHostError` if .NET can't be started:
 
 ```swift
 import SwiftUI
@@ -301,7 +387,21 @@ struct MyApp: App {
 }
 ```
 
-`DotNetHostError` has a `status` property with the status code, and a `message` property with a description of the failure. `DotNetHost.isInitialized` returns whether .NET has started, and `DotNetHost.lastError` returns a description of the last failure.
+`DotNetHostError` has a `status` property with the status code, and a `message` property with a description of the failure. `DotNetHost.isInitialized` returns whether .NET has started, and `DotNetHost.lastError` returns a description of the last failure. Swift code can't call the C functions to start .NET (`dotnet_host_initialize` and the related functions); use `DotNetHost` instead.
+
+`App.init` and the methods of an app delegate already run on the main actor. Top-level code in a `main.swift` file doesn't, so wrap the call in `MainActor.assumeIsolated`:
+
+```swift
+import MyLibrary
+
+MainActor.assumeIsolated {
+    do {
+        try DotNetHost.initialize ()
+    } catch {
+        fatalError ("Failed to start .NET: \(error)")
+    }
+}
+```
 
 #### Objective-C
 
@@ -337,15 +437,15 @@ Import the framework's umbrella header, and call `dotnet_host_initialize_default
 
 `dotnet_host_initialize` returns one of these status codes:
 
-| Status                                 | Meaning                                                |
-|----------------------------------------|--------------------------------------------------------|
-| `DotNetHostStatusSuccess`              | .NET started, or had already started.                  |
-| `DotNetHostStatusAlreadyInitializing`  | .NET is already being started.                         |
-| `DotNetHostStatusNotMainThread`        | The function wasn't called on the main thread.         |
-| `DotNetHostStatusRuntimeConflict`      | Another .NET runtime is already loaded in the process. |
-| `DotNetHostStatusAbiMismatch`          | The ABI version isn't supported by this framework.     |
-| `DotNetHostStatusPayloadNotFound`      | The payload path wasn't `NULL`.                        |
-| `DotNetHostStatusInitializationFailed` | .NET failed to start.                                  |
+| Status                                 | Meaning                                                                                                    |
+|----------------------------------------|------------------------------------------------------------------------------------------------------------|
+| `DotNetHostStatusSuccess`              | .NET started, or had already started.                                                                      |
+| `DotNetHostStatusAlreadyInitializing`  | .NET is already being started.                                                                             |
+| `DotNetHostStatusNotMainThread`        | The function wasn't called on the main thread.                                                             |
+| `DotNetHostStatusRuntimeConflict`      | Another .NET runtime is already loaded in the process.                                                     |
+| `DotNetHostStatusAbiMismatch`          | The ABI version isn't supported by this framework.                                                         |
+| `DotNetHostStatusPayloadNotFound`      | The payload path wasn't `NULL`.                                                                            |
+| `DotNetHostStatusInitializationFailed` | Managed code threw an exception while .NET was starting. `dotnet_host_get_last_error` returns the details. |
 
 ### Use the framework from an app extension
 
@@ -374,44 +474,44 @@ var path = bundle.PathForResource ("MyResource", "txt");
 
 ### Info.plist
 
-The framework gets its own `Info.plist`, with the bundle identifier from `ApplicationId`, the version from `ApplicationDisplayVersion` and `ApplicationVersion`, and the minimum OS version from `SupportedOSPlatformVersion`.
+The framework gets its own `Info.plist`, with the bundle identifier from `ApplicationId`, the version from `ApplicationDisplayVersion` and `ApplicationVersion`, and the minimum OS version from `SupportedOSPlatformVersion` (which defaults to the newest OS version, so set it).
 
 Keys that only apply to apps, such as usage descriptions (`NSCameraUsageDescription` and similar), background modes, and App Transport Security settings, have no effect in a framework. If your code needs them, the app's `Info.plist` must contain them. The same applies to entitlements: a framework can't have any, so the app must have the entitlements your code needs. Document these requirements for the developers who use your framework.
 
 ### Privacy manifest
 
-The framework includes a default privacy manifest (`PrivacyInfo.xcprivacy`), which declares why .NET uses Apple's required reason APIs. To use your own privacy manifest instead, add a `PrivacyInfo.xcprivacy` file to the project. Your privacy manifest replaces the default one, so make sure it also includes the entries .NET needs. For more information, see [Apple privacy manifest](../ios/privacy-manifest.md).
+The framework includes a privacy manifest (`PrivacyInfo.xcprivacy`), which declares why .NET uses Apple's required reason APIs. If your code collects data or uses other required reason APIs, add a `PrivacyInfo.xcprivacy` file to the project. The build merges it with the default one: the reasons for the accessed APIs are combined, and your values win for all other keys. For more information, see [Apple privacy manifest](../ios/privacy-manifest.md).
 
 ## Native dependencies
 
 If your project references native libraries or frameworks (directly, or through a binding project or NuGet package):
 
 - Static libraries and static frameworks are linked into the native host framework. You don't need to do anything else.
-- Dynamic libraries and dynamic frameworks aren't included in the native host framework. The app must embed them in addition to the native host framework. The build lists them:
+- Dynamic libraries and dynamic frameworks aren't included in the native host framework. The app must embed them in addition to the native host framework. The build lists them in a message:
 
   > The native host depends on the following frameworks or dynamic libraries, which aren't included in the native host. The app using the native host must embed them: ...
 
 ## Troubleshooting
 
-### Build errors
+### Build errors and warnings
 
-| Error                                                                                                                   | Solution                                                                                            |
-|-------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
-| The 'BuildAppleNativeHost' target requires the 'AppleNativeHost' property to be set to 'true' in the project file.      | Add `<AppleNativeHost>true</AppleNativeHost>` to the project file.                                  |
-| A native host can only be built from a library project, but the project's OutputType is '...'.                          | Set `OutputType` to `Library`.                                                                      |
-| A native host can't be built from an app extension project.                                                             | Remove the `IsAppExtension` property, and use the framework from an app extension created in Xcode. |
-| A native host can only be built on a Mac.                                                                               | Build on a Mac, not remotely from Windows.                                                          |
-| A native host can only be built with NativeAOT.                                                                         | Don't set `PublishAot` to `false`, and don't set `UseMonoRuntime` to `true`.                        |
-| A native host can only be built with the 'trimmable-static' registrar.                                                  | Remove the `Registrar` property, or set it to `trimmable-static`.                                   |
-| A native host for more than one platform variant (for instance device and simulator) must be created as an xcframework. | Don't set `AppleNativeHostCreateXcFramework` to `false`, or build for a single runtime identifier.  |
-| A bundle identifier is required.                                                                                        | Set the `ApplicationId` property.                                                                   |
+| Code   | Message                                                                                                                                                               | Solution                                                                                                       |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
+| MT7280 | The 'BuildAppleNativeHost' target requires the 'AppleNativeHost' property to be set to 'true' in the project file.                                                    | Add `<AppleNativeHost>true</AppleNativeHost>` to the project file.                                             |
+| MT7281 | A native host can only be built from a library project, but the project's OutputType is '...'.                                                                        | Set `OutputType` to `Library`.                                                                                 |
+| MT7282 | A native host can't be built from an app extension project.                                                                                                           | Remove the `IsAppExtension` property, and use the framework from an app extension created in Xcode.            |
+| MT7283 | A native host can only be built on a Mac.                                                                                                                             | Build on a Mac, not remotely from Windows.                                                                     |
+| MT7284 | A native host can only be built with NativeAOT.                                                                                                                       | Don't set `PublishAot` to `false`, and don't set `UseMonoRuntime` to `true`.                                   |
+| MT7285 | A native host can only be built with the 'trimmable-static' registrar.                                                                                                | Remove the `Registrar` property, or set it to `trimmable-static`.                                              |
+| MT7286 | A native host for more than one platform variant (for instance device and simulator) must be created as an xcframework.                                               | Don't set `AppleNativeHostCreateXcFramework` to `false`, or build for a single runtime identifier.             |
+| MT7288 | Could not load the privacy manifest '...'.                                                                                                                            | Make sure the project's `PrivacyInfo.xcprivacy` is a valid property list.                                      |
+| MT7289 | None of the target frameworks ('...') is an Apple platform target framework, so a native host can't be built.                                                         | Add an Apple platform target framework, such as `net12.0-ios`, to `TargetFrameworks`.                          |
+| MT2581 | The method '...' is exported from the native host framework, but it's not declared in the framework's header, because the type '...' can't be used from C. (Warning.) | Change the method to only use types that can be represented in C, or declare the function yourself in the app. |
+| MT2582 | The entry point '...' is used by both '...' and '...'. Only '...' is exported from the native host framework. (Warning.)                                              | Give each method a unique `EntryPoint`.                                                                        |
 
-The build can also show these warnings:
+If the bundle identifier is missing, the build fails with "A bundle identifier is required." Set the `ApplicationId` property.
 
-| Warning                                                                                                                                                    | Solution                                                                                                      |
-|------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| The method '...' is exported from the native host framework, but it's not declared in the framework's header, because the type '...' can't be used from C. | Change the method to only use types that can be represented in C, or declare the function in your own header. |
-| The entry point '...' is used by both '...' and '...'. Only '...' is exported from the native host framework.                                              | Give each method a unique `EntryPoint`.                                                                       |
+For more information about these errors and warnings, see the [error reference](https://github.com/dotnet/macios/blob/main/docs/website/mtouch-errors.md#MT7280).
 
 ### The app crashes when it calls into the framework
 
@@ -422,6 +522,10 @@ If the crash is in your C# code, check for unhandled exceptions in `[UnmanagedCa
 ### DotNetHostStatusRuntimeConflict when .NET starts
 
 Another .NET runtime is already loaded in the process. This happens when the app uses two native host frameworks, or a native host with another framework or library built with .NET. An app can use only one .NET runtime.
+
+### DotNetHostStatusInitializationFailed when .NET starts
+
+Managed code threw an exception while .NET was starting, for example in a static constructor. Call `dotnet_host_get_last_error ()` (or read `DotNetHostError.message` in Swift) to get the exception's details.
 
 ### DotNetHostStatusNotMainThread when .NET starts
 
@@ -435,6 +539,7 @@ Load resources from the framework's bundle, not from `NSBundle.MainBundle`. For 
 
 - Make sure the framework is added to the target under **Frameworks, Libraries, and Embedded Content**.
 - Make sure the XCFramework has a slice for the platform and architecture you're building for. For example, the default iOS XCFramework doesn't include x64 simulators.
+- Make sure the app's deployment target isn't older than the framework's minimum OS version. The minimum OS version is the `SupportedOSPlatformVersion` property, which defaults to the newest OS version. It's also listed in `host-manifest.json`.
 - Check the generated header (`Headers/MyLibrary.h` in the framework) to see what's exported. Only public methods in public types are exported, and the build shows a warning for exported methods that aren't in the header.
 
 ## See also
