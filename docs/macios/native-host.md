@@ -36,7 +36,7 @@ For a complete example, see the [native host sample](https://github.com/dotnet/m
 - The framework is always built with NativeAOT. Mono and CoreCLR aren't supported, and your code must be compatible with trimming and NativeAOT. For more information, see [Native AOT deployment on iOS and Mac Catalyst](../deployment/nativeaot.md).
 - Only the `trimmable-static` registrar is supported. This is the default registrar for NativeAOT, so you don't need to set it.
 - The output is always a dynamic framework or XCFramework. Static libraries and static frameworks aren't supported.
-- The C# project must be a library project. It can't be an app extension project, but apps and app extensions created in Xcode can both use the framework.
+- The C# project must be a library project. It can't be an app extension project, but apps and app extensions that you create in Xcode can use the framework.
 - A process can load only one .NET runtime. An app can't use two native hosts, or combine a native host with other .NET code built with the .NET for iOS, tvOS, Mac Catalyst, or macOS SDKs.
 - Managed debugging isn't supported, because the code is compiled with NativeAOT. You can debug the native code in Xcode.
 - There's no Xcode build integration yet. Build the framework with the .NET CLI, and then add the prebuilt framework to your Xcode project.
@@ -92,7 +92,7 @@ To build for other runtime identifiers, set `RuntimeIdentifiers`. For example, t
 dotnet build -t:BuildAppleNativeHost -c Release -p:RuntimeIdentifiers="ios-arm64;iossimulator-arm64;iossimulator-x64"
 ```
 
-To build a plain `.framework` for a single runtime identifier, set `RuntimeIdentifier`. This is faster, and useful during development:
+To build a plain `.framework` for a single runtime identifier, set `RuntimeIdentifier`. This is faster and useful during development:
 
 ```dotnetcli
 dotnet build -t:BuildAppleNativeHost -c Release -p:RuntimeIdentifier=iossimulator-arm64
@@ -109,7 +109,7 @@ The following MSBuild properties customize the output:
 | `AppleNativeHostOutputPath`        | `OutputPath`                                                                          | The directory where the framework or XCFramework is created.                                                                                         |
 | `AppleNativeHostCreateXcFramework` | `true` when building for more than one runtime identifier, otherwise `false`          | Whether to create an XCFramework or a framework. A framework can only contain a single platform variant (for example only device or only simulator). |
 
-The framework is signed with the signing identity in the `CodesignKey` property, or ad hoc if `CodesignKey` isn't set. Xcode signs the framework again when the app embeds it.
+The build signs the framework with the signing identity in the `CodesignKey` property. If `CodesignKey` isn't set, the framework is signed ad hoc. Xcode signs the framework again when the app embeds it.
 
 The target also adds the framework or XCFramework to the `ApplicationArtifact` item group, so tools can find it with the `GetApplicationArtifacts` target.
 
@@ -141,7 +141,7 @@ Only public API in your project and in projects it references (with `ProjectRefe
 
 ### C functions
 
-Public static methods with the `[UnmanagedCallersOnly]` attribute and an `EntryPoint` become C functions with that name. The declaring type must be public too (nested types are fine, as long as every containing type is public):
+Public static methods with the `[UnmanagedCallersOnly]` attribute and an `EntryPoint` become C functions with that name. The declaring type must be public too. Nested types work if every containing type is public:
 
 ```csharp
 using System.Runtime.InteropServices;
@@ -268,9 +268,9 @@ An unhandled exception that escapes an `[UnmanagedCallersOnly]` method crashes t
 
 Before you call any exported function, or use any exported class, call `dotnet_host_initialize` (or `DotNetHost.initialize` in Swift) to start .NET:
 
-- Call it on the main thread. On any other thread it fails without doing anything.
+- Call it on the main thread. On any other thread, the call fails and .NET doesn't start.
 - Call it once. Calling it again after a successful start does nothing. If the start failed, calling it again returns the same error. You can't retry a failed start.
-- Don't use anything else from the framework until the call succeeds. The framework doesn't check for this, and the app will most likely crash.
+- Don't use anything else from the framework until the call succeeds. The framework doesn't check for this, and the app most likely crashes.
 
 After .NET has started, you can call exported functions and use exported classes from any thread. .NET keeps running until the process exits. You can't stop it.
 
@@ -349,7 +349,7 @@ Import the framework's umbrella header, and call `dotnet_host_initialize_default
 
 ### Use the framework from an app extension
 
-The framework is built to be safe for app extensions, so you can use it from extensions you create in Xcode, such as widgets, share extensions, or App Intents extensions:
+The framework is safe to use from app extensions that you create in Xcode, such as widgets, share extensions, or App Intents extensions:
 
 1. Embed the framework in the containing app, as described earlier.
 1. Add the framework to the extension target too, and set it to **Do Not Embed**. The extension loads the copy in the app.
@@ -357,7 +357,7 @@ The framework is built to be safe for app extensions, so you can use it from ext
 
 The app and each extension run in separate processes, so each one starts its own copy of .NET. Extensions have tight memory limits, so monitor your extension's memory use.
 
-Don't use APIs in your C# code that aren't available in app extensions, such as `UIApplication.SharedApplication`. The build doesn't check for this.
+Don't call APIs that app extensions can't use, such as `UIApplication.SharedApplication`. The build doesn't check for this.
 
 ## Resources, Info.plist, and privacy manifest
 
