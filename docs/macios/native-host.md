@@ -8,9 +8,9 @@ no-loc: [ "xcframework", "NativeAOT", "Embed & Sign", "Do Not Embed" ]
 
 # Use .NET code from Swift and Objective-C apps
 
-A *native host* is a .NET library for iOS, tvOS, Mac Catalyst, or macOS that's built as a native Apple framework (`.framework`) or XCFramework (`.xcframework`). Apps written in Swift or Objective-C in Xcode can link the framework and call into your C# code, without using .NET themselves.
+A *native host* is a .NET library for iOS, tvOS, Mac Catalyst, or macOS that's built as a native Apple framework (`.framework`) or XCFramework (`.xcframework`). Swift and Objective-C apps in Xcode can link the framework and call your C# code without using .NET directly.
 
-The framework is self-contained: it contains your compiled C# code, the code from any referenced projects and NuGet packages, and the .NET runtime. Your code is compiled ahead of time to native code with NativeAOT, so there's nothing else to install or ship.
+The framework is self-contained: it contains your compiled C# code, the code from any referenced projects and NuGet packages, and the .NET runtime. Your code is compiled ahead of time to native code with NativeAOT, so you don't need to install or ship anything else.
 
 The framework exposes two kinds of API to Swift and Objective-C:
 
@@ -37,7 +37,7 @@ For a complete example, see the [native host sample](https://github.com/dotnet/m
 - Only the `trimmable-static` registrar is supported. This is the default registrar for NativeAOT, so you don't need to set it.
 - The output is always a dynamic framework or XCFramework. Static libraries and static frameworks aren't supported.
 - The C# project must be a library project. It can't be an app extension project, but apps and app extensions created in Xcode can both use the framework.
-- Only one .NET runtime can be loaded in a process. An app can't use two native hosts, or a native host together with any other .NET code built with the .NET for iOS, tvOS, Mac Catalyst, or macOS SDKs.
+- A process can load only one .NET runtime. An app can't use two native hosts, or combine a native host with other .NET code built with the .NET for iOS, tvOS, Mac Catalyst, or macOS SDKs.
 - Managed debugging isn't supported, because the code is compiled with NativeAOT. You can debug the native code in Xcode.
 - There's no Xcode build integration yet. Build the framework with the .NET CLI, and then add the prebuilt framework to your Xcode project.
 - Release isn't the default configuration yet. Pass `-c Release` when you build the framework you ship.
@@ -61,7 +61,7 @@ Start from a class library project for the platform you want to target, and set 
 
 Use `net12.0-tvos`, `net12.0-maccatalyst`, or `net12.0-macos` for the other platforms. Each project builds a framework for one platform.
 
-`ApplicationId` is required: it becomes the framework's bundle identifier (`CFBundleIdentifier`). `AllowUnsafeBlocks` is only needed if your exported methods use pointers or function pointers.
+`ApplicationId` is required. It becomes the framework's bundle identifier (`CFBundleIdentifier`). You need `AllowUnsafeBlocks` only if your exported methods use pointers or function pointers.
 
 You can create the project with `dotnet new ioslib` (or `tvoslib`, `maccatalystlib`, or `macoslib`), and then add the properties above.
 
@@ -104,7 +104,7 @@ The following MSBuild properties customize the output:
 
 | Property                           | Default                                                                               | Description                                                                                                                                          |
 |------------------------------------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `AppleNativeHost`                  | `false`                                                                               | Set to `true` to be able to build the project as a native host.                                                                                      |
+| `AppleNativeHost`                  | `false`                                                                               | Set to `true` to build the project as a native host.                                                                                                 |
 | `AppleNativeHostModuleName`        | `AssemblyName`, with characters that aren't valid in a C identifier replaced with `_` | The name of the framework, its binary, its umbrella header, and its Clang and Swift module.                                                          |
 | `AppleNativeHostOutputPath`        | `OutputPath`                                                                          | The directory where the framework or XCFramework is created.                                                                                         |
 | `AppleNativeHostCreateXcFramework` | `true` when building for more than one runtime identifier, otherwise `false`          | Whether to create an XCFramework or a framework. A framework can only contain a single platform variant (for example only device or only simulator). |
@@ -218,7 +218,7 @@ if let result {
 }
 ```
 
-If your API passes a lot of strings, consider exposing an `NSObject` subclass instead: Objective-C classes use `NSString`, which is converted for you.
+If your API passes many strings, expose an `NSObject` subclass instead. Objective-C classes use `NSString`, and .NET converts it for you.
 
 ### Objective-C classes
 
@@ -250,7 +250,7 @@ __attribute__((objc_subclassing_restricted))
 
 Objective-C class names are global in a process, so use a prefix (like `MLGreeter` above) that doesn't clash with classes in the app.
 
-Exposed classes can't be subclassed from Swift or Objective-C. Trying to do so fails to compile.
+Exposed classes can't be subclassed from Swift or Objective-C. Code that subclasses them fails to compile.
 
 The header doesn't have nullability annotations yet, so Swift sees the class's initializers, parameters, and return values as implicitly unwrapped optionals.
 
@@ -269,10 +269,10 @@ An unhandled exception that escapes an `[UnmanagedCallersOnly]` method crashes t
 Before you call any exported function, or use any exported class, call `dotnet_host_initialize` (or `DotNetHost.initialize` in Swift) to start .NET:
 
 - Call it on the main thread. On any other thread it fails without doing anything.
-- Call it once. Calling it again after a successful start does nothing. If the start failed, calling it again returns the same error: a failed start can't be retried.
-- Don't use anything else from the framework before it succeeds. There are no checks for this, and the app will most likely crash.
+- Call it once. Calling it again after a successful start does nothing. If the start failed, calling it again returns the same error. You can't retry a failed start.
+- Don't use anything else from the framework until the call succeeds. The framework doesn't check for this, and the app will most likely crash.
 
-After .NET has started, you can call exported functions and use exported classes from any thread. .NET keeps running until the process exits, there's no way to stop it.
+After .NET has started, you can call exported functions and use exported classes from any thread. .NET keeps running until the process exits. You can't stop it.
 
 #### Swift
 
@@ -344,7 +344,7 @@ Import the framework's umbrella header, and call `dotnet_host_initialize_default
 | `DotNetHostStatusNotMainThread`        | The function wasn't called on the main thread.         |
 | `DotNetHostStatusRuntimeConflict`      | Another .NET runtime is already loaded in the process. |
 | `DotNetHostStatusAbiMismatch`          | The ABI version isn't supported by this framework.     |
-| `DotNetHostStatusPayloadNotFound`      | The payload path isn't `NULL`.                         |
+| `DotNetHostStatusPayloadNotFound`      | The payload path wasn't `NULL`.                        |
 | `DotNetHostStatusInitializationFailed` | .NET failed to start.                                  |
 
 ### Use the framework from an app extension
@@ -355,9 +355,9 @@ The framework is built to be safe for app extensions, so you can use it from ext
 1. Add the framework to the extension target too, and set it to **Do Not Embed**. The extension loads the copy in the app.
 1. Call `DotNetHost.initialize ()` (or `dotnet_host_initialize_default ()`) when the extension starts, before you use the framework.
 
-The app and each extension run in separate processes, so each one starts its own copy of .NET. Extensions have tight memory limits, so check the memory use of your extension.
+The app and each extension run in separate processes, so each one starts its own copy of .NET. Extensions have tight memory limits, so monitor your extension's memory use.
 
-Your C# code must not use APIs that aren't available in app extensions, such as `UIApplication.SharedApplication`. The build doesn't check this.
+Don't use APIs in your C# code that aren't available in app extensions, such as `UIApplication.SharedApplication`. The build doesn't check for this.
 
 ## Resources, Info.plist, and privacy manifest
 
@@ -380,13 +380,13 @@ Keys that only apply to apps, such as usage descriptions (`NSCameraUsageDescript
 
 ### Privacy manifest
 
-The framework includes a default privacy manifest (`PrivacyInfo.xcprivacy`), which declares the reasons for the required reason APIs that .NET itself uses. To use your own privacy manifest instead, add a `PrivacyInfo.xcprivacy` file to the project. Your privacy manifest replaces the default one, so make sure it also includes the entries .NET needs. For more information, see [Apple privacy manifest](../ios/privacy-manifest.md).
+The framework includes a default privacy manifest (`PrivacyInfo.xcprivacy`), which declares why .NET uses Apple's required reason APIs. To use your own privacy manifest instead, add a `PrivacyInfo.xcprivacy` file to the project. Your privacy manifest replaces the default one, so make sure it also includes the entries .NET needs. For more information, see [Apple privacy manifest](../ios/privacy-manifest.md).
 
 ## Native dependencies
 
 If your project references native libraries or frameworks (directly, or through a binding project or NuGet package):
 
-- Static libraries and static frameworks are linked into the native host framework. There's nothing else to do.
+- Static libraries and static frameworks are linked into the native host framework. You don't need to do anything else.
 - Dynamic libraries and dynamic frameworks aren't included in the native host framework. The app must embed them in addition to the native host framework. The build lists them:
 
   > The native host depends on the following frameworks or dynamic libraries, which aren't included in the native host. The app using the native host must embed them: ...
@@ -419,11 +419,11 @@ Make sure the app calls `DotNetHost.initialize ()` (or `dotnet_host_initialize_d
 
 If the crash is in your C# code, check for unhandled exceptions in `[UnmanagedCallersOnly]` methods. Use the `.dSYM` that's created with the framework to symbolicate crash reports: native stack frames for C# code show the method names.
 
-### Starting .NET fails with DotNetHostStatusRuntimeConflict
+### DotNetHostStatusRuntimeConflict when .NET starts
 
-Another .NET runtime is already loaded in the process. This happens when the app uses two native host frameworks, or a native host together with another framework or library built with .NET. Only one is supported.
+Another .NET runtime is already loaded in the process. This happens when the app uses two native host frameworks, or a native host with another framework or library built with .NET. An app can use only one .NET runtime.
 
-### Starting .NET fails with DotNetHostStatusNotMainThread
+### DotNetHostStatusNotMainThread when .NET starts
 
 Call `DotNetHost.initialize ()` or `dotnet_host_initialize_default ()` on the main thread, for example in the `init` of your SwiftUI `App`, or in `application:didFinishLaunchingWithOptions:`.
 
