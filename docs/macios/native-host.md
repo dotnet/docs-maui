@@ -94,7 +94,7 @@ By default, the target builds for the following runtime identifiers and combines
 
 The result is in the output directory, for example `bin/Release/net12.0-ios/MyLibrary.xcframework`. It includes the debug symbols (`.dSYM`) for each slice.
 
-The build also writes a `host-manifest.json` file next to the framework. It describes the framework for tools: the module name, the bundle identifier, the runtime (`NativeAOT`), and for each platform the version of the .NET SDK for that platform, the minimum OS version, and the runtime identifiers. It also lists the files the app must embed:
+The build also writes a `host-manifest.json` file in the same directory. It describes the framework for tools: the module name, the bundle identifier, the runtime (`NativeAOT`), and for each platform the Apple SDK version, the minimum OS version, and the runtime identifiers. It also lists the files the app must embed:
 
 ```json
 {
@@ -106,7 +106,7 @@ The build also writes a `host-manifest.json` file next to the framework. It desc
   "platforms": [
     {
       "platform": "iOS",
-      "sdkVersion": "26.2.12345",
+      "sdkVersion": "27.2",
       "minimumOSVersion": "16.0",
       "runtimeIdentifiers": [ "ios-arm64", "iossimulator-arm64" ]
     }
@@ -127,7 +127,7 @@ To build a plain `.framework` for a single runtime identifier, set `RuntimeIdent
 dotnet build -t:BuildAppleNativeHost -c Release -p:RuntimeIdentifier=iossimulator-arm64
 ```
 
-The framework and its `.dSYM` are then in a subdirectory named after the runtime identifier, for example `bin/Release/net12.0-ios/iossimulator-arm64/MyLibrary.framework`.
+The framework and its `.dSYM` are then in a subdirectory named after the runtime identifier, for example `bin/Release/net12.0-ios/iossimulator-arm64/MyLibrary.framework`, together with `host-manifest.json`.
 
 ### Build for several platforms
 
@@ -155,12 +155,12 @@ dotnet build -t:BuildAppleNativeHost -c Release -f net12.0-ios
 
 The following MSBuild properties customize the output:
 
-| Property                           | Default                                                                               | Description                                                                                                                                          |
-|------------------------------------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `AppleNativeHost`                  | `false`                                                                               | Set to `true` to build the project as a native host.                                                                                                 |
-| `AppleNativeHostModuleName`        | `AssemblyName`, with characters that aren't valid in a C identifier replaced with `_` | The name of the framework, its binary, its umbrella header, and its Clang and Swift module.                                                          |
-| `AppleNativeHostOutputPath`        | `OutputPath`                                                                          | The directory where the framework or XCFramework is created.                                                                                         |
-| `AppleNativeHostCreateXcFramework` | `true` when building for more than one runtime identifier, otherwise `false`          | Whether to create an XCFramework or a framework. A framework can only contain a single platform variant (for example only device or only simulator). |
+| Property                           | Default                                                                                                                                                                      | Description                                                                                                                                          |
+|------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `AppleNativeHost`                  | `false`                                                                                                                                                                      | Set to `true` to build the project as a native host.                                                                                                 |
+| `AppleNativeHostModuleName`        | `AssemblyName`, with characters that aren't valid in a C identifier replaced with `_`                                                                                        | The name of the framework, its binary, its umbrella header, and its Clang and Swift module.                                                          |
+| `AppleNativeHostOutputPath`        | `bin/<configuration>/<target framework>/`, with a `<runtime identifier>/` subdirectory for a single runtime identifier, or `bin/<configuration>/` for a multi-targeted build | The directory where the framework or XCFramework, and `host-manifest.json`, are created.                                                             |
+| `AppleNativeHostCreateXcFramework` | `true` when building for more than one runtime identifier, otherwise `false`                                                                                                 | Whether to create an XCFramework or a framework. A framework can only contain a single platform variant (for example only device or only simulator). |
 
 The build signs the framework with the signing identity in the `CodesignKey` property. If `CodesignKey` isn't set, the framework is signed ad hoc. Xcode signs the framework again when the app embeds it.
 
