@@ -233,6 +233,8 @@ Starting in .NET MAUI 11, you can set the accessibility label that screen reader
 
 Setting an explicit label is recommended when the back button title is hidden, abbreviated, or shows only an icon, because screen readers would otherwise announce a generic value or no value at all. The label is independent of the `BackButtonTitle` attached property, so the visible title can stay short while the spoken label stays descriptive.
 
+For an example that sets the label in XAML, see [Page2Xaml.xaml](https://github.com/dotnet/maui-samples/blob/main/11.0/Navigation/Hierarchical/WorkingWithNavigation/Xaml/Page2Xaml.xaml) in the [Hierarchical navigation sample](/samples/dotnet/maui-samples/navigation-hierarchical). For an example that sets the label in code from the title of the previous page in the navigation stack, see [Page2aXaml.xaml.cs](https://github.com/dotnet/maui-samples/blob/main/11.0/Navigation/Hierarchical/WorkingWithNavigation/Xaml/Page2aXaml.xaml.cs) in the same sample.
+
 For more accessibility guidance, see [Accessibility](~/fundamentals/accessibility.md).
 
 ::: moniker-end
