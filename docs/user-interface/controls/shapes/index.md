@@ -1,7 +1,8 @@
 ---
 title: "Shapes"
 description: ".NET MAUI Shapes are types of Views that enable you to draw shapes to the screen."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Shapes
@@ -42,7 +43,17 @@ These properties are backed by <xref:Microsoft.Maui.Controls.BindableProperty> o
 
 In this example, the stroke and fill of an <xref:Microsoft.Maui.Controls.Shapes.Ellipse> are specified:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/ellipse.png" alt-text="Paint shapes.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/ellipse-net11.png" alt-text="Paint shapes.":::
+
+::: moniker-end
 
 > [!IMPORTANT]
 > <xref:Microsoft.Maui.Controls.Brush> objects use a type converter that enables <xref:Microsoft.Maui.Graphics.Color> values to specified for the <xref:Microsoft.Maui.Controls.Shapes.Shape.Stroke> property.
@@ -80,7 +91,19 @@ The following XAML shows how to set the <xref:Microsoft.Maui.Controls.Shapes.Sha
 
 In this example, a <xref:Microsoft.Maui.Controls.Shapes.Path> object draws a heart. The <xref:Microsoft.Maui.Controls.Shapes.Path> object's <xref:Microsoft.Maui.Controls.VisualElement.WidthRequest> and <xref:Microsoft.Maui.Controls.VisualElement.HeightRequest> properties are set to 100 device-independent units, and its <xref:Microsoft.Maui.Controls.Shapes.Shape.Aspect> property is set to `Uniform`. As a result, the object's contents are resized to fit the destination dimensions, while preserving the aspect ratio:
 
-:::image type="content" source="media/aspect.png" alt-text="Stretch shapes.":::
+::: moniker range="<=net-maui-10.0"
+
+:::image type="content" source="media/aspect.png" alt-text="A heart path drawn with the None, Fill, Uniform, and UniformToFill Aspect values.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/aspect-net11.png" alt-text="A heart path drawn with the None, Fill, Uniform, and UniformToFill Aspect values.":::
+
+::: moniker-end
+
+The image compares the four <xref:Microsoft.Maui.Controls.Stretch> values. The XAML above uses `Uniform`.
 
 ## Draw dashed shapes
 
@@ -105,7 +128,17 @@ The following XAML example shows how to draw a dashed rectangle:
 
 In this example, a filled rectangle with a dashed stroke is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/dashed-rectangle.png" alt-text="Dashed rectangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/dashed-rectangle-net11.png" alt-text="Dashed rectangle.":::
+
+::: moniker-end
 
 ## Control line ends
 
@@ -134,7 +167,19 @@ The following XAML shows how to set the <xref:Microsoft.Maui.Controls.Shapes.Sha
 
 In this example, the red line is rounded at the start and end of the line:
 
-:::image type="content" source="media/linecap.png" alt-text="Line caps.":::
+::: moniker range="<=net-maui-10.0"
+
+:::image type="content" source="media/linecap.png" alt-text="Lines drawn with the Flat, Square, and Round line caps.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/linecap-net11.png" alt-text="Lines drawn with the Flat, Square, and Round line caps.":::
+
+::: moniker-end
+
+The image compares the three <xref:Microsoft.Maui.Controls.Shapes.PenLineCap> values. The XAML above uses `Round`.
 
 ## Control line joins
 
@@ -158,4 +203,16 @@ The following XAML shows how to set the <xref:Microsoft.Maui.Controls.Shapes.Sha
 
 In this example, the dark blue polyline has rounded joins at its vertices:
 
-:::image type="content" source="media/linejoin.png" alt-text="Line joins.":::
+::: moniker range="<=net-maui-10.0"
+
+:::image type="content" source="media/linejoin.png" alt-text="Polylines drawn with the Miter, Bevel, and Round line joins.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/linejoin-net11.png" alt-text="Polylines drawn with the Miter, Bevel, and Round line joins.":::
+
+::: moniker-end
+
+The image compares the three <xref:Microsoft.Maui.Controls.Shapes.PenLineJoin> values. The XAML above uses `Round`.

@@ -1,7 +1,8 @@
 ---
 title: "Solid color brushes"
 description: "The .NET MAUI SolidColorBrush class paints an area with a solid color."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Solid color brushes
@@ -32,9 +33,21 @@ There are three main techniques for creating a <xref:Microsoft.Maui.Controls.Sol
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a dark blue <xref:Microsoft.Maui.Controls.SolidColorBrush>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/solidcolor/predefined-color.png" alt-text="Screenshot of a Border painted with a predefined color.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/solidcolor/predefined-color-net11.png" alt-text="Screenshot of a Border painted with a predefined color.":::
+
+::: moniker-end
+
 Alternatively, the <xref:Microsoft.Maui.Graphics.Color> value can be specified using property tag syntax:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <Border Stroke="LightGray"
@@ -46,6 +59,23 @@ Alternatively, the <xref:Microsoft.Maui.Graphics.Color> value can be specified u
     </Border.Background>
 </Border>
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<Border Stroke="LightGray"
+        StrokeShape="RoundRectangle 12"
+        HeightRequest="120"
+        WidthRequest="120">
+    <Border.Background>
+         <SolidColorBrush Color="LightSteelBlue" />
+    </Border.Background>
+</Border>
+```
+
+::: moniker-end
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a <xref:Microsoft.Maui.Controls.SolidColorBrush> whose color is specified by setting the `SolidColorBrush.Color` property.
 
@@ -74,7 +104,17 @@ Border border = new Border
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with an indigo <xref:Microsoft.Maui.Controls.SolidColorBrush>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/solidcolor/predefined-brush.png" alt-text="Screenshot of a Border painted with a predefined SolidColorBrush.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/solidcolor/predefined-brush-net11.png" alt-text="Screenshot of a Border painted with a predefined SolidColorBrush.":::
+
+::: moniker-end
 
 For a list of predefined <xref:Microsoft.Maui.Controls.SolidColorBrush> objects provided by the <xref:Microsoft.Maui.Controls.Brush> class, see [Solid color brushes](#solid-color-brushes).
 
@@ -100,7 +140,17 @@ The following example sets the color value of a <xref:Microsoft.Maui.Controls.So
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a salmon-colored <xref:Microsoft.Maui.Controls.SolidColorBrush>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/solidcolor/hex.png" alt-text="Screenshot of a Border painted with a SolidColorBrush created with hexadecimal notation.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/solidcolor/hex-net11.png" alt-text="Screenshot of a Border painted with a SolidColorBrush created with hexadecimal notation.":::
+
+::: moniker-end
 
 For other ways of describing color, see [Colors](~/user-interface/graphics/colors.md).
 

@@ -1,7 +1,8 @@
 ---
 title: ".NET MAUI Shapes: Line"
 description: "The .NET MAUI Line class can be used to draw lines."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Line
@@ -40,7 +41,17 @@ The following XAML example shows how to draw a line:
 
 In this example, a red diagonal line is drawn from (40,0) to (0,120):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/line/line.png" alt-text="Diagonal line.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/line/line-net11.png" alt-text="Diagonal line.":::
+
+::: moniker-end
 
 Because the <xref:Microsoft.Maui.Controls.Shapes.Line.X1>, <xref:Microsoft.Maui.Controls.Shapes.Line.Y1>, <xref:Microsoft.Maui.Controls.Shapes.Line.X2>, and <xref:Microsoft.Maui.Controls.Shapes.Line.Y2> properties have default values of 0, it's possible to draw some lines with minimal syntax:
 
@@ -59,12 +70,23 @@ The following XAML example shows how to draw a dashed line:
       X2="0"
       Y2="120"
       Stroke="DarkBlue"
+      StrokeThickness="4"
       StrokeDashArray="1,1"
       StrokeDashOffset="6" />
 ```
 
 In this example, a dark blue dashed diagonal line is drawn from (40,0) to (0,120):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/line/dashed-line.png" alt-text="Dashed line.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/line/dashed-line-net11.png" alt-text="Dashed line.":::
+
+::: moniker-end
 
 For more information about drawing a dashed line, see [Draw dashed shapes](index.md#draw-dashed-shapes).

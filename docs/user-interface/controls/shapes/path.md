@@ -1,7 +1,8 @@
 ---
 title: "Path"
 description: "The .NET MAUI Path class can be used to draw curves and complex shapes."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Path
@@ -39,7 +40,17 @@ The following XAML example shows how to draw a triangle using path markup syntax
 
 The <xref:Microsoft.Maui.Controls.Shapes.Path.Data> string begins with the move command, indicated by `M`, which establishes an absolute start point for the path. `L` is the line command, which creates a straight line from the start point to the specified end point. `Z` is the close command, which creates a line that connects the current point to the starting point. The result is a triangle:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/path/triangle.png" alt-text="Path triangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/path/triangle-net11.png" alt-text="Path triangle.":::
+
+::: moniker-end
 
 For more information about path markup syntax, see [Path markup syntax](path-markup-syntax.md).
 
@@ -77,6 +88,16 @@ The following XAML example shows how to draw a triangle using a <xref:Microsoft.
 
 In this example, the start point of the triangle is (10,100). A line segment is drawn from (10,100) to (100,100), and from (100,100) to (100,50). Then the figures first and last segments are connected, because the `PathFigure.IsClosed` property is set to `true`. The result is a triangle:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/path/triangle.png" alt-text="Path triangle.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/path/triangle-net11.png" alt-text="Path triangle.":::
+
+::: moniker-end
 
 For more information about geometries, see [Geometries](geometries.md).

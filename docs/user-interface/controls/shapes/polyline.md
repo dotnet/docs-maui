@@ -1,7 +1,8 @@
 ---
 title: "Polyline"
 description: "The .NET MAUI Polyline class can be used to draw a series of connected straight lines."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Polyline
@@ -37,7 +38,17 @@ The following XAML example shows how to draw a polyline:
 
 In this example, a red polyline is drawn:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/polyline/stroke.png" alt-text="Polyline.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/polyline/stroke-net11.png" alt-text="Polyline.":::
+
+::: moniker-end
 
 The following XAML example shows how to draw a dashed polyline:
 
@@ -51,7 +62,17 @@ The following XAML example shows how to draw a dashed polyline:
 
 In this example, the polyline is dashed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/polyline/dashed.png" alt-text="Dashed polyline.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/polyline/dashed-net11.png" alt-text="Dashed polyline.":::
+
+::: moniker-end
 
 For more information about drawing a dashed polyline, see [Draw dashed shapes](index.md#draw-dashed-shapes).
 
@@ -66,7 +87,17 @@ The following XAML example shows a polyline that uses the default fill rule:
 
 In this example, the fill behavior of the polyline is determined using the <xref:Microsoft.Maui.Controls.Shapes.FillRule.EvenOdd> fill rule.
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/polyline/evenodd.png" alt-text="EvenOdd polyline.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/polyline/evenodd-net11.png" alt-text="EvenOdd polyline.":::
+
+::: moniker-end
 
 The following XAML example shows a polyline that uses the <xref:Microsoft.Maui.Controls.Shapes.FillRule.Nonzero> fill rule:
 
@@ -78,6 +109,16 @@ The following XAML example shows a polyline that uses the <xref:Microsoft.Maui.C
           StrokeThickness="3" />
 ```
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/polyline/nonzero.png" alt-text="Nonzero polyline.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/polyline/nonzero-net11.png" alt-text="Nonzero polyline.":::
+
+::: moniker-end
 
 In this example, the fill behavior of the polyline is determined using the <xref:Microsoft.Maui.Controls.Shapes.FillRule.Nonzero> fill rule.
