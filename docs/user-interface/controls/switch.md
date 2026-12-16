@@ -1,18 +1,36 @@
 ---
 title: "Switch"
 description: "The .NET MAUI Switch is a type of button that can be manipulated by the user to toggle between on and off states."
-ms.date: 03/08/2026
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Switch
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-switch)
 
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the SwitchDemos sample, which adds its own styling, such as fonts, accent colors, and a surface around each example. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
+
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Switch> control is a horizontal toggle button that can be manipulated by the user to toggle between on and off states, which are represented by a `boolean` value.
 
 The following screenshot shows a <xref:Microsoft.Maui.Controls.Switch> control in its on and off toggle states:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/switch/switch-states-default.png" alt-text="Screenshot of Switches in on and off states.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/switch/switch-states-default-net11.png" alt-text="Screenshot of Switches in on and off states.":::
+
+::: moniker-end
 
 The <xref:Microsoft.Maui.Controls.Switch> control defines the following properties:
 
@@ -67,7 +85,7 @@ In addition to the properties that <xref:Microsoft.Maui.Controls.Switch> inherit
 The properties can also be set when creating a <xref:Microsoft.Maui.Controls.Switch> in code:
 
 ```csharp
-Switch switch = new Switch { OnColor = Colors.Orange, ThumbColor = Colors.Green };
+Switch switchControl = new Switch { OnColor = Colors.Orange, ThumbColor = Colors.Green };
 ```
 
 ::: moniker-end
@@ -85,14 +103,34 @@ In addition to the properties that <xref:Microsoft.Maui.Controls.Switch> inherit
 The properties can also be set when creating a <xref:Microsoft.Maui.Controls.Switch> in code:
 
 ```csharp
-Switch switch = new Switch { OffColor = Colors.Red, OnColor = Colors.Orange, ThumbColor = Colors.Green };
+Switch switchControl = new Switch { OffColor = Colors.Red, OnColor = Colors.Orange, ThumbColor = Colors.Green };
 ```
 
 ::: moniker-end
 
+::: moniker range="<=net-maui-10.0"
+
 The following screenshot shows the <xref:Microsoft.Maui.Controls.Switch> in its on and off toggle states, with the `OnColor` and `ThumbColor` properties set:
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+The following screenshot shows the <xref:Microsoft.Maui.Controls.Switch> in its on and off toggle states, with the `OffColor`, `OnColor`, and `ThumbColor` properties set:
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/switch/switch-states-colors.png" alt-text="Screenshot of Switches in on and off states with the colors changed.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/switch/switch-states-colors-net11.png" alt-text="Screenshot of Switches in on and off states with the colors changed.":::
+
+::: moniker-end
 
 ## Respond to a Switch state change
 
@@ -178,8 +216,19 @@ The following XAML example shows how to define visual states for the `On` and `O
 
 In this example, the `On` <xref:Microsoft.Maui.Controls.VisualState> specifies that when the `IsToggled` property is `true`, the `ThumbColor` property will be set to medium spring green. The `Off` <xref:Microsoft.Maui.Controls.VisualState> specifies that when the `IsToggled` property is `false`, the `ThumbColor` property will be set to red. Therefore, the overall effect is that when the <xref:Microsoft.Maui.Controls.Switch> is in an off position its thumb is red, and its thumb is medium spring green when the <xref:Microsoft.Maui.Controls.Switch> is in an on position:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/switch/on-visualstate.png" alt-text="Screenshot of Switch on VisualState.":::
 :::image type="content" source="media/switch/off-visualstate.png" alt-text="Screenshot of Switch off VisualState.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/switch/on-visualstate-net11.png" alt-text="Screenshot of Switch on VisualState.":::
+:::image type="content" source="media/switch/off-visualstate-net11.png" alt-text="Screenshot of Switch off VisualState.":::
+
+::: moniker-end
 
 For more information about visual states, see [Visual states](~/user-interface/visual-states.md).
 
