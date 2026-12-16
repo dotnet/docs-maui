@@ -1,7 +1,7 @@
 ---
 title: "Native embedding"
 description: "Learn how to consume .NET MAUI controls inside .NET for iOS, .NET for Android, and WinUI native apps."
-ms.date: 10/18/2024
+ms.date: 12/03/2026
 zone_pivot_groups: devices-platforms
 ---
 
@@ -1196,18 +1196,21 @@ The <xref:UIKit.UIView> object can then be added to a view in your view controll
 stackView.AddArrangedSubView(new ContainerView(nativeView));
 ```
 
-`ContainerView` is a custom type that wraps the .NET MAUI view to ensure that it's sized correctly. This is achieved by redirecting `IntrinsicContentSize` to the .NET MAUI view's `SizeThatFits`:
+`ContainerView` is a custom type that wraps the .NET MAUI view to ensure that it's sized correctly. This is achieved by redirecting `IntrinsicContentSize` to the .NET MAUI view's `SizeThatFits`. The measurement uses the width that the stack view gives the `ContainerView`:
 
 ```csharp
 class ContainerView : UIView
 {
+    nfloat _lastWidth;
+
     public ContainerView(UIView view)
     {
         AddSubview(view);
     }
 
+    // Measure at the width the stack view gives this view, so wrapping text gets its full height.
     public override CGSize IntrinsicContentSize =>
-        SizeThatFits(new CGSize(nfloat.MaxValue, nfloat.MaxValue));
+        SizeThatFits(new CGSize(Bounds.Width > 0 ? Bounds.Width : nfloat.MaxValue, nfloat.MaxValue));
 
     public override CGSize SizeThatFits(CGSize size) =>
         Subviews?.FirstOrDefault()?.SizeThatFits(size) ?? CGSize.Empty;
@@ -1216,15 +1219,24 @@ class ContainerView : UIView
     {
         if (Subviews?.FirstOrDefault() is { } view)
             view.Frame = Bounds;
+
+        // Measure again when the width changes, including after the first layout pass.
+        if (Bounds.Width != _lastWidth)
+        {
+            _lastWidth = Bounds.Width;
+            InvalidateIntrinsicContentSize();
+        }
     }
 
     public override void SetNeedsLayout()
     {
         base.SetNeedsLayout();
-          InvalidateIntrinsicContentSize();
+        InvalidateIntrinsicContentSize();
     }
 }
 ```
+
+Measuring at the available width lets text in the .NET MAUI view wrap, so the `ContainerView` reports the full height of its content instead of clipping it. Before the first layout pass, the `ContainerView` has no width yet, so it measures without a width constraint. When the width changes, including after the first layout pass, `LayoutSubviews` invalidates the intrinsic size so that UIKit measures the view again at its actual width.
 
 ::: moniker-end
 
