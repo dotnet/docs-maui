@@ -1,7 +1,7 @@
 ---
 title: ".NET MAUI control customization with handlers"
 description: "Learn how to customize .NET MAUI handlers, to augment the appearance and behavior of a cross-platform control."
-ms.date: 05/03/2024
+ms.date: 11/30/2026
 ---
 
 # Customize controls with handlers
@@ -183,6 +183,9 @@ public partial class CustomizeEntryHandlerLifecyclePage : ContentPage
     void OnEntryHandlerChanged(object sender, EventArgs e)
     {
         Entry entry = sender as Entry;
+        if (entry.Handler is null)
+            return;
+
 #if ANDROID
         (entry.Handler.PlatformView as AppCompatEditText).SetSelectAllOnFocus(true);
 #elif IOS || MACCATALYST
@@ -194,7 +197,7 @@ public partial class CustomizeEntryHandlerLifecyclePage : ContentPage
 
     void OnEntryHandlerChanging(object sender, HandlerChangingEventArgs e)
     {
-        if (e.OldHandler != null)
+        if (e.OldHandler?.PlatformView != null)
         {
 #if IOS || MACCATALYST
             (e.OldHandler.PlatformView as UITextField).EditingDidBegin -= OnEditingDidBegin;
@@ -222,7 +225,7 @@ public partial class CustomizeEntryHandlerLifecyclePage : ContentPage
 
 ::: moniker-end
 
-::: moniker range="<=net-maui-9.0"
+::: moniker range=">=net-maui-10.0"
 
 ```csharp
 #if ANDROID
@@ -246,6 +249,9 @@ public partial class CustomizeEntryHandlerLifecyclePage : ContentPage
     void OnEntryHandlerChanged(object sender, EventArgs e)
     {
         Entry entry = sender as Entry;
+        if (entry.Handler is null)
+            return;
+
 #if ANDROID
         (entry.Handler.PlatformView as MauiAppCompatEditText).SetSelectAllOnFocus(true);
 #elif IOS || MACCATALYST
@@ -257,7 +263,7 @@ public partial class CustomizeEntryHandlerLifecyclePage : ContentPage
 
     void OnEntryHandlerChanging(object sender, HandlerChangingEventArgs e)
     {
-        if (e.OldHandler != null)
+        if (e.OldHandler?.PlatformView != null)
         {
 #if IOS || MACCATALYST
             (e.OldHandler.PlatformView as UITextField).EditingDidBegin -= OnEditingDidBegin;
@@ -285,11 +291,11 @@ public partial class CustomizeEntryHandlerLifecyclePage : ContentPage
 
 ::: moniker-end
 
-The <xref:Microsoft.Maui.Controls.Element.HandlerChanged> event is raised after the native view that implements the cross-platform control has been created and initialized. Therefore, its event handler is where native event subscriptions should be performed. This requires casting the <xref:Microsoft.Maui.IElementHandler.PlatformView> property of the handler to the type, or base type, of the native view so that native events can be accessed. In this example, on iOS, Mac Catalyst, and Windows, the `OnEntryHandlerChanged` event subscribes to native view events that are raised when the native views that implement the <xref:Microsoft.Maui.Controls.Entry> gain focus.
+The <xref:Microsoft.Maui.Controls.Element.HandlerChanged> event is raised after the native view that implements the cross-platform control has been created and initialized. Therefore, its event handler is where native event subscriptions should be performed. This requires casting the <xref:Microsoft.Maui.IElementHandler.PlatformView> property of the handler to the type, or base type, of the native view so that native events can be accessed. In this example, on iOS, Mac Catalyst, and Windows, the `OnEntryHandlerChanged` event subscribes to native view events that are raised when the native views that implement the <xref:Microsoft.Maui.Controls.Entry> gain focus. The <xref:Microsoft.Maui.Controls.Element.HandlerChanged> event is also raised when the handler is disconnected from the control. In that case, the control's `Handler` property is `null`, so the event handler returns without accessing the native view.
 
 The `OnEditingDidBegin` and `OnGotFocus` event handlers access the native view for the <xref:Microsoft.Maui.Controls.Entry> on their respective platforms, and select all text that's in the <xref:Microsoft.Maui.Controls.Entry>.
 
-The <xref:Microsoft.Maui.Controls.Element.HandlerChanging> event is raised before the existing handler is removed from the cross-platform control, and before the new handler for the cross-platform control is created. Therefore, its event handler is where native event subscriptions should be removed, and other cleanup should be performed. The <xref:Microsoft.Maui.Controls.HandlerChangingEventArgs> object that accompanies this event has <xref:Microsoft.Maui.Controls.HandlerChangingEventArgs.OldHandler> and <xref:Microsoft.Maui.Controls.HandlerChangingEventArgs.NewHandler> properties, which will be set to the old and new handlers respectively. In this example, the `OnEntryHandlerChanging` event removes the subscription to the native view events on iOS, Mac Catalyst, and Windows.
+The <xref:Microsoft.Maui.Controls.Element.HandlerChanging> event is raised before the existing handler is removed from the cross-platform control, and before the new handler for the cross-platform control is created. Therefore, its event handler is where native event subscriptions should be removed, and other cleanup should be performed. The <xref:Microsoft.Maui.Controls.HandlerChangingEventArgs> object that accompanies this event has <xref:Microsoft.Maui.Controls.HandlerChangingEventArgs.OldHandler> and <xref:Microsoft.Maui.Controls.HandlerChangingEventArgs.NewHandler> properties, which will be set to the old and new handlers respectively. In this example, the `OnEntryHandlerChanging` event removes the subscription to the native view events on iOS, Mac Catalyst, and Windows. The `OldHandler` property is `null` the first time a handler is attached to the control. The old handler's `PlatformView` property is `null` after the handler disconnects. The event handler checks both before it accesses the native view.
 
 ### Partial classes
 
@@ -331,12 +337,15 @@ namespace CustomizeHandlersDemo.Views
         partial void ChangedHandler(object sender, EventArgs e)
         {
             Entry entry = sender as Entry;
+            if (entry.Handler is null)
+                return;
+
             (entry.Handler.PlatformView as TextBox).GotFocus += OnGotFocus;
         }
 
         partial void ChangingHandler(object sender, HandlerChangingEventArgs e)
         {
-            if (e.OldHandler != null)
+            if (e.OldHandler?.PlatformView != null)
             {
                 (e.OldHandler.PlatformView as TextBox).GotFocus -= OnGotFocus;
             }

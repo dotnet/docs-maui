@@ -1,23 +1,44 @@
 ---
 title: "Map"
 description: "Learn how to use the Map control, which is a cross-platform view for displaying and annotating maps. The Map control is available in the Microsoft.Maui.Controls.Maps NuGet package."
-ms.date: 05/24/2026
+ms.date: 12/08/2026
+ai-usage: ai-assisted
 ---
 
 # Map
 
+::: moniker range="<=net-maui-10.0"
+
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-map)
-
-The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Maps.Map> control is a cross-platform view for displaying and annotating maps. The <xref:Microsoft.Maui.Controls.Maps.Map> control uses the native map control on each platform, and is provided by the [Microsoft.Maui.Controls.Maps NuGet package](https://www.nuget.org/packages/Microsoft.Maui.Controls.Maps/).
-
-::: moniker range="<=net-maui-9.0"
-
-> [!IMPORTANT]
-> The <xref:Microsoft.Maui.Controls.Maps.Map> control isn't supported on Windows due to lack of a map control in WinUI. However, the [CommunityToolkit.Maui.Maps](https://www.nuget.org/packages/CommunityToolkit.Maui.Maps) NuGet package provides access to Bing Maps through a `WebView` on Windows. For more information, see [Get started](/dotnet/communitytoolkit/maui/get-started?tabs=CommunityToolkitMauiMaps).
 
 ::: moniker-end
 
-::: moniker range=">=net-maui-10.0"
+::: moniker range=">=net-maui-11.0"
+
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-map-features)
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the WorkingWithMaps sample on iOS, which adds its own styling, such as a page header and a rounded card surface around each map. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
+
+The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Maps.Map> control is a cross-platform view for displaying and annotating maps. The <xref:Microsoft.Maui.Controls.Maps.Map> control uses the native map control on each platform, and is provided by the [Microsoft.Maui.Controls.Maps NuGet package](https://www.nuget.org/packages/Microsoft.Maui.Controls.Maps/).
+
+> [!IMPORTANT]
+> On Android, the <xref:Microsoft.Maui.Controls.Maps.Map> control needs a Google Maps API key. Without a valid key, the map displays a blank grid. For more information, see [Get a Google Maps API key](#get-a-google-maps-api-key).
+
+::: moniker range="<=net-maui-10.0"
+
+> [!IMPORTANT]
+> The <xref:Microsoft.Maui.Controls.Maps.Map> control isn't supported on Windows in .NET 10 and earlier, due to lack of a map control in WinUI. Windows support, backed by Azure Maps, is available starting with .NET 11. However, the [CommunityToolkit.Maui.Maps](https://www.nuget.org/packages/CommunityToolkit.Maui.Maps) NuGet package provides access to Bing Maps through a `WebView` on Windows. For more information, see [Get started](/dotnet/communitytoolkit/maui/get-started?tabs=CommunityToolkitMauiMaps).
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
 
 > [!IMPORTANT]
 > On Windows, the <xref:Microsoft.Maui.Controls.Maps.Map> control uses the WinUI 3 `MapControl`, which is backed by Azure Maps. To display maps on Windows, configure an Azure Maps subscription key.
@@ -67,7 +88,19 @@ Once the NuGet package has been added and initialized, <xref:Microsoft.Maui.Cont
 
 ### Platform configuration
 
-Additional configuration is required on Android and Windows before the map will display. In addition, on iOS, Android, and Mac Catalyst, accessing the user's location requires location permissions to have been granted to your app.
+::: moniker range="<=net-maui-10.0"
+
+Additional configuration is required on Android before the map displays. The map isn't available on Windows in .NET 10 and earlier.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+Additional configuration is required on Android and Windows before the map displays. Both platforms need a key from their map provider: Android uses a Google Maps API key, and Windows uses an Azure Maps subscription key.
+
+::: moniker-end
+
+In addition, on iOS, Android, and Mac Catalyst, accessing the user's location requires location permissions to have been granted to your app.
 
 #### iOS and Mac Catalyst
 
@@ -112,12 +145,22 @@ Once you've obtained an API key it must be added within the `<application>` elem
 </application>
 ```
 
-This embeds the API key into the manifest. Without a valid API key the <xref:Microsoft.Maui.Controls.Maps.Map> control will display a blank grid.
+This embeds the API key into the manifest. Without a valid API key, the <xref:Microsoft.Maui.Controls.Maps.Map> control displays a blank grid.
 
 > [!NOTE]
 > `com.google.android.geo.API_KEY` is the recommended metadata name for the API key. A key with this name can be used to authenticate to multiple Google Maps-based APIs on Android. For backwards compatibility, the `com.google.android.maps.v2.API_KEY` metadata name can be used, but only allows authentication to the Android Maps API v2. An app can only specify one of the API key metadata names.
 
-<!-- For your app package to access Google Maps, you must include SHA-1 fingerprints and package names for every keystore (debug and release) that you use to sign your package. For example, if you use one computer for debug and another computer for generating the release APK, you should include the SHA-1 certificate fingerprint from the debug keystore of the first computer and the SHA-1 certificate fingerprint from the release keystore of the second computer. Also remember to edit the key credentials if the app's **Package Name** changes. -->
+If the map still displays a blank grid after you add the API key, check the following in the Google Cloud Console:
+
+- The **Maps SDK for Android** API is enabled for the project that the key belongs to.
+- If the key is restricted to Android apps, the restriction lists your app's package name.
+- The restriction also lists the SHA-1 certificate fingerprint of every keystore that signs your app, for both debug and release builds. If you sign debug builds on one computer and release builds on another, add the fingerprint from each keystore. For apps that you distribute through Google Play with Play App Signing, add the fingerprint of the app signing certificate, not only your upload certificate.
+- If your app's package name changes, update the restriction.
+
+When the Google Maps SDK doesn't accept the key, it logs an `Authorization failure` message with diagnostic details. To see it, check the device log with Logcat in your IDE, or run `adb logcat`.
+
+> [!TIP]
+> Avoid committing API keys to a public source code repository. Restrict each key to the apps and APIs that use it, so that a leaked key can't be used elsewhere.
 
 ##### Specify the Google Play services version number
 
@@ -150,7 +193,7 @@ A prompt is then displayed when your app attempts to access the user's location,
 
 Alternatively, these permissions can be enabled in Visual Studio's Android manifest editor.
 
-#### Specify the WRITE_EXTERNAL_STORAGE permission
+##### Specify the WRITE_EXTERNAL_STORAGE permission
 
 If your app targets API 22 or lower, it will be necessary to add the `WRITE_EXTERNAL_STORAGE` permission to the manifest, as a child of the `<manifest>` element:
 
@@ -160,9 +203,9 @@ If your app targets API 22 or lower, it will be necessary to add the `WRITE_EXTE
 
 This is not required if your app targets API 23 or greater.
 
-#### Windows
+::: moniker range=">=net-maui-11.0"
 
-::: moniker range=">=net-maui-10.0"
+#### Windows
 
 On Windows, the <xref:Microsoft.Maui.Controls.Maps.Map> control uses the WinUI 3 `MapControl`, which is backed by Azure Maps. To display map data, create an Azure Maps account and configure your app with an Azure Maps subscription key:
 
@@ -177,7 +220,10 @@ builder.ConfigureEssentials(essentials =>
 });
 ```
 
-Without a valid Azure Maps subscription key, the Windows map control can't authenticate with Azure Maps and won't display map data.
+Add this code to the `CreateMauiApp` method in your `MauiProgram` class, before you call `builder.Build()`. Without a valid Azure Maps subscription key, the Windows map control can't authenticate with Azure Maps and doesn't display map data. Don't commit the key to a public source code repository.
+
+> [!NOTE]
+> `UseMapServiceToken` sets a single token for the app. [Geocoding](~/platform-integration/device/geocoding.md) on Windows passes the same token to the Windows map services, which expect a Bing Maps key. If your app uses both the `Map` control and geocoding on Windows, make sure the key works for both.
 
 You can retrieve the subscription key from your Azure Maps account in the Azure portal. For more information, see [Manage authentication in Azure Maps](/azure/azure-maps/how-to-manage-authentication).
 
@@ -258,9 +304,19 @@ namespace WorkingWithMaps
 }
 ```
 
-This example calls the default <xref:Microsoft.Maui.Controls.Maps.Map> constructor, which centers the map on Maui, Hawaii::
+This example calls the default <xref:Microsoft.Maui.Controls.Maps.Map> constructor, which centers the map on Maui, Hawaii:
+
+::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/map/map-default.png" alt-text="Screenshot of map control with default location.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/map-default-net11.png" alt-text="Screenshot of map control with default location.":::
+
+::: moniker-end
 
 Alternatively, a `MapSpan` argument can be passed to a <xref:Microsoft.Maui.Controls.Maps.Map> constructor to set the center point and zoom level of the map when it's loaded. For more information, see [Display a specific location on a map](#display-a-specific-location-on-a-map).
 
@@ -333,7 +389,17 @@ This example creates a <xref:Microsoft.Maui.Controls.Maps.Map> object that shows
 
 The result is that when the map is displayed, it's centered on a specific location, and spans a specific number of latitude and longitude degrees:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/map-region.png" alt-text="Screenshot of map control with specified location.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/map-region-net11.png" alt-text="Screenshot of map control with specified location.":::
+
+::: moniker-end
 
 ::: moniker range=">=net-maui-11.0"
 
@@ -662,7 +728,17 @@ Distance distance4 = Distance.BetweenPositions(location1, location2);
 
 The <xref:Microsoft.Maui.Controls.Maps.Map> control allows locations to be marked with `Pin` objects. A `Pin` is a map marker that opens an information window when tapped:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/pin-and-information-window.png" alt-text="Screenshot of a map pin and its information window.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/pin-and-information-window-net11.png" alt-text="Screenshot of a map pin and its information window.":::
+
+::: moniker-end
 
 When a `Pin` object is added to the `Map.Pins` collection, the pin is rendered on the map.
 
@@ -752,13 +828,33 @@ map.Pins.Add(pin);
 
 This example code results in a single pin being rendered on a map:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/pin-only.png" alt-text="Screenshot of a map pin.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/pin-only-net11.png" alt-text="Screenshot of a map pin.":::
+
+::: moniker-end
 
 ### Interact with a pin
 
 By default, when a `Pin` is tapped its information window is displayed:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/pin-and-information-window.png" alt-text="Screenshot of a map pin and its information window.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/pin-and-information-window-net11.png" alt-text="Screenshot of a map pin and its information window.":::
+
+::: moniker-end
 
 Tapping elsewhere on the map closes the information window.
 
@@ -977,7 +1073,17 @@ The appearance of each item in the `IEnumerable` collection is defined by settin
 
 The following screenshot shows a <xref:Microsoft.Maui.Controls.Maps.Map> displaying a `Pin` collection using data binding:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/pins-itemssource.png" alt-text="Screenshot of map with data bound pins.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/pins-itemssource-net11.png" alt-text="Screenshot of map with data bound pins.":::
+
+::: moniker-end
 
 #### Choose item appearance at runtime
 
@@ -1048,7 +1154,17 @@ For more information about data template selectors, see [Create a DataTemplateSe
 
 `Polygon`, `Polyline`, and `Circle` elements allow you to highlight specific areas on a map. A `Polygon` is a fully enclosed shape that can have a stroke and fill color. A `Polyline` is a line that does not fully enclose an area. A `Circle` highlights a circular area of the map:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/map/polygon-polyline.png" alt-text="Polygon and polyline on a map."::: :::image type="content" source="media/map/circle.png" alt-text="Circle on a map.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/map/polygon-polyline-net11.png" alt-text="Polygon and polyline on a map."::: :::image type="content" source="media/map/circle-net11.png" alt-text="Circle on a map.":::
+
+::: moniker-end
 
 The `Polygon`, `Polyline`, and `Circle` classes derive from the `MapElement` class, which exposes the following bindable properties:
 
@@ -1163,6 +1279,8 @@ The `StrokeColor` and `StrokeWidth` properties are specified to set the polygon'
 
 A `Polyline` object can be added to a map by instantiating it and adding it to the map's `MapElements` collection:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage ...
              xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
@@ -1192,7 +1310,44 @@ A `Polyline` object can be added to a map by instantiating it and adding it to t
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage ...
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             xmlns:sensors="clr-namespace:Microsoft.Maui.Devices.Sensors;assembly=Microsoft.Maui.Essentials">
+    <maps:Map>
+        <maps:Map.MapElements>
+            <maps:Polyline StrokeColor="#7C5CFF"
+                           StrokeWidth="12">
+                <maps:Polyline.Geopath>
+                    <sensors:Location>
+                        <x:Arguments>
+                            <x:Double>47.6381401</x:Double>
+                            <x:Double>-122.1317367</x:Double>
+                        </x:Arguments>
+                    </sensors:Location>
+                    <sensors:Location>
+                        <x:Arguments>
+                            <x:Double>47.6381473</x:Double>
+                            <x:Double>-122.1350841</x:Double>
+                        </x:Arguments>
+                    </sensors:Location>
+                    ...
+                </maps:Polyline.Geopath>
+            </maps:Polyline>
+        </maps:Map.MapElements>
+    </maps:Map>
+</ContentPage>
+```
+
+::: moniker-end
+
 The equivalent C# code is:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 using Microsoft.Maui.Controls.Maps;
@@ -1205,7 +1360,7 @@ Map map = new Map();
 // instantiate a polyline
 Polyline polyline = new Polyline
 {
-    StrokeColor = Colors.Blue,
+    StrokeColor = Colors.Black,
     StrokeWidth = 12,
     Geopath =
     {
@@ -1218,6 +1373,37 @@ Polyline polyline = new Polyline
 // Add the Polyline to the map's MapElements collection
 map.MapElements.Add(polyline);
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+using Microsoft.Maui.Controls.Maps;
+using Microsoft.Maui.Maps;
+using Map = Microsoft.Maui.Controls.Maps.Map;
+...
+
+Map map = new Map();
+
+// instantiate a polyline
+Polyline polyline = new Polyline
+{
+    StrokeColor = Color.FromArgb("#7C5CFF"),
+    StrokeWidth = 12,
+    Geopath =
+    {
+        new Location(47.6381401, -122.1317367),
+        new Location(47.6381473, -122.1350841),
+        ...
+    }
+};
+
+// Add the Polyline to the map's MapElements collection
+map.MapElements.Add(polyline);
+```
+
+::: moniker-end
 
 The `StrokeColor` and `StrokeWidth` properties are specified to set the line appearance. The `GeoPath` property contains a list of `Location` objects defining the geographic coordinates of the polyline points. A `Polyline` object is rendered on the map once it has been added to the `MapElements` collection of the <xref:Microsoft.Maui.Controls.Maps.Map>.
 
