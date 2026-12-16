@@ -1,7 +1,8 @@
 ---
 title: "Blend modes"
 description: ".NET MAUI graphics enables different compositing operations to be specified by the BlendMode property."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Blend modes
@@ -15,7 +16,7 @@ ms.date: 09/30/2024
 
 By default, the last drawn object obscures the objects drawn underneath it:
 
-:::image type="content" source="media/blendmodes/normal.png" alt-text="Screenshot of a three colored circles, using the normal blend mode.":::
+:::image type="content" source="media/blendmodes/normal.png" alt-text="Screenshot of three colored circles, using the normal blend mode.":::
 
 In this example, the cyan circle is drawn first, followed by the magenta circle, then the yellow circle. Each circle obscures the circle drawn underneath it. This occurs because the default blend mode is `Normal`, which means that the source is drawn over the destination. However, it's possible to specify a different blend mode for a different result. For example, if you specify `DestinationOver`, then in the area where the source and destination intersect, the destination is drawn over the source.
 
@@ -104,8 +105,8 @@ The following table shows the separable blend modes, with brief explanations of 
 | Blend mode   | No change | Operation                                                         |
 |--------------|-----------|-------------------------------------------------------------------|
 | `Normal`     |           | No blending, source selected                                      |
-| `Multiply`   | `White`   | Darkens by multiplying `Sc-Dc`                                      |
-| `Screen`     | `Black`   | Complements the product of complements: `Sc + Dc - Sc.Dc`         |
+| `Multiply`   | `White`   | Darkens by multiplying `Sc·Dc`                                      |
+| `Screen`     | `Black`   | Complements the product of complements: `Sc + Dc - Sc·Dc`         |
 | `Overlay`    | `Gray`    | Inverse of `HardLight`                                            |
 | `Darken`     | `White`   | Minimum of colors: `min(Sc, Dc)`                                  |
 | `Lighten`    | `Black`   | Maximum of colors: `max(Sc, Dc)`                                  |
@@ -147,7 +148,17 @@ canvas.FillCircle(center3, radius);
 
 The result is that a combination of any two colors produces red, green, and blue, and a combination of all three colors produces black.
 
-:::image type="content" source="media/blendmodes/multiply.png" alt-text="Screenshot of a three colored circles, using the multiply blend mode.":::
+::: moniker range="<=net-maui-10.0"
+
+:::image type="content" source="media/blendmodes/multiply.png" alt-text="Screenshot of three colored circles, using the multiply blend mode.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/blendmodes/multiply-net11.png" alt-text="Screenshot of three colored circles, using the multiply blend mode.":::
+
+::: moniker-end
 
 ## Non-separable blend modes
 

@@ -1,7 +1,8 @@
 ---
 title: "Winding modes"
 description: ".NET MAUI graphics enables you to specify the fill algorithm when filling or clipping a path."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Winding modes
@@ -44,7 +45,17 @@ canvas.DrawPath(path);
 
 In this example, the path is drawn twice. The <xref:Microsoft.Maui.Graphics.ICanvas.FillPath%2A> method is used to fill the path with blue, while the <xref:Microsoft.Maui.Graphics.ICanvas.DrawPath%2A> method outlines the path with a red stroke. The <xref:Microsoft.Maui.Graphics.ICanvas.FillPath%2A> overload used omits the <xref:Microsoft.Maui.Graphics.WindingMode> argument, and instead automatically uses the `NonZero` winding mode. This results in all the enclosed areas of the path being filled:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/windingmodes/nonzero.png" alt-text="Screenshot of a five-pointed star, using the non-zero winding mode.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/windingmodes/nonzero-net11.png" alt-text="Screenshot of a five-pointed star, using the non-zero winding mode.":::
+
+::: moniker-end
 
 > [!NOTE]
 > For many paths, the `NonZero` winding mode often fills all the enclosed areas of a path.
@@ -78,4 +89,14 @@ canvas.DrawPath(path);
 
 In this example, the path is drawn twice. The <xref:Microsoft.Maui.Graphics.ICanvas.FillPath%2A> method is used to fill the path with blue, while the <xref:Microsoft.Maui.Graphics.ICanvas.DrawPath%2A> method outlines the path with a red stroke. The <xref:Microsoft.Maui.Graphics.ICanvas.FillPath%2A> overload used specifies that the `EvenOdd` winding mode is used. This mode results in the central area of the star not being filled:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/windingmodes/evenodd.png" alt-text="Screenshot of a five-pointed star, using the even-odd winding mode.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/windingmodes/evenodd-net11.png" alt-text="Screenshot of a five-pointed star, using the even-odd winding mode.":::
+
+::: moniker-end

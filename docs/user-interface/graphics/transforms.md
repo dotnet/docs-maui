@@ -1,7 +1,8 @@
 ---
 title: "Transforms"
 description: ".NET MAUI graphics supports translation, scaling, and rotation transforms."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Transforms
@@ -53,7 +54,17 @@ canvas.FillPath(path);
 
 The center of the star is at (0,0), and the points of the star are on a circle surrounding that point. Each point is a combination of sine and cosine values of an angle that increases by 5/11ths of 360 degrees. The radius of the circle is set as 100. If the <xref:Microsoft.Maui.Graphics.PathF> object is displayed without any transforms, the center of the star will be positioned at the upper-left corner of the <xref:Microsoft.Maui.Graphics.ICanvas>, and only a quarter of it will be visible. Therefore, a translate transform is used to shift the star horizontally and vertically to (150,150):
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/transforms/translate.png" alt-text="Screenshot of an 11-pointed star.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/transforms/translate-net11.png" alt-text="Screenshot of an 11-pointed star.":::
+
+::: moniker-end
 
 ## Scale transform
 
@@ -81,12 +92,12 @@ canvas.StrokeDashPattern = new float[] { 2, 2 };
 canvas.FontColor = Colors.Blue;
 canvas.FontSize = 18;
 
-canvas.DrawRoundedRectangle(50, 50, 80, 20, 5);
-canvas.DrawString(".NET MAUI", 50, 50, 80, 20, HorizontalAlignment.Left, VerticalAlignment.Top);
+canvas.DrawRoundedRectangle(50, 50, 100, 24, 5);
+canvas.DrawString(".NET MAUI", 50, 50, 100, 24, HorizontalAlignment.Left, VerticalAlignment.Top);
 
 canvas.Scale(2, 2);
-canvas.DrawRoundedRectangle(50, 100, 80, 20, 5);
-canvas.DrawString(".NET MAUI", 50, 100, 80, 20, HorizontalAlignment.Left, VerticalAlignment.Top);
+canvas.DrawRoundedRectangle(50, 100, 100, 24, 5);
+canvas.DrawString(".NET MAUI", 50, 100, 100, 24, HorizontalAlignment.Left, VerticalAlignment.Top);
 ```
 
 In this example, ".NET MAUI" is displayed inside a rounded rectangle stroked with a dashed line. The same graphical objects drawn after the <xref:Microsoft.Maui.Graphics.ICanvas.Scale%2A> call increase in size proportionally:
@@ -116,7 +127,17 @@ canvas.DrawString(".NET MAUI", 50, 50, HorizontalAlignment.Left);
 
 In this example, ".NET MAUI" is rotated 45 degrees clockwise:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/transforms/rotate.png" alt-text="Screenshot of rotated text.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/transforms/rotate-net11.png" alt-text="Screenshot of rotated text.":::
+
+::: moniker-end
 
 Alternatively, graphical objects can be rotated centered around a specific point. To rotate around a specific point, use the <xref:Microsoft.Maui.Graphics.ICanvas.Rotate%2A> overload that accepts `degrees`, `x`, and `y` arguments of type `float`:
 
@@ -178,7 +199,17 @@ In this example, the <xref:Microsoft.Maui.Graphics.ICanvas.Translate%2A> and <xr
 
 There are 60 marks of two different sizes that are drawn in a circle around the clock. The <xref:Microsoft.Maui.Graphics.CanvasExtensions.FillCircle%2A> call draws that circle at (0,-90), which relative to the center of the clock corresponds to 12:00. The <xref:Microsoft.Maui.Graphics.ICanvas.Rotate%2A> call increments the rotation angle by 6 degrees after every tick mark. The `angle` variable is used solely to determine if a large circle or a small circle is drawn. Finally, the current time is obtained and rotation degrees are calculated for the hour, minute, and second hands. Each hand is drawn in the 12:00 position so that the rotation angle is relative to that position:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/transforms/clock.png" alt-text="Screenshot of an analog clock.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/transforms/clock-net11.png" alt-text="Screenshot of an analog clock.":::
+
+::: moniker-end
 
 ## Concatenate transforms
 
@@ -281,4 +312,4 @@ canvas.FillColor = Colors.Red;
 canvas.FillPath(path);
 ```
 
-In this example, the <xref:Microsoft.Maui.Graphics.PathF> object is scaled and sheared on the x-axis, and translated on the x-axis and the y-axis.
+In this example, the <xref:Microsoft.Maui.Graphics.PathF> object is scaled on the x-axis, sheared on the y-axis, and translated on the x-axis and the y-axis.
