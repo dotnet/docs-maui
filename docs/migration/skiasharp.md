@@ -6,6 +6,8 @@ ms.date: 01/09/2024
 
 # Reuse SkiaSharp code in .NET MAUI
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/skiasharpmaui-demos)
+
 SkiaSharp is a 2D graphics system for .NET and C# that draws 2D vector graphics, bitmaps, and text. It's powered by the open-source Skia graphics engine that's used extensively in Google products. You can reuse SkiaSharp code from your Xamarin.Forms apps in your .NET Multi-platform App UI (.NET MAUI) apps with some minor updates.
 
 To reuse your SkiaSharp code from a Xamarin.Forms app in a .NET MAUI app, you must:

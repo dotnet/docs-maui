@@ -1,7 +1,7 @@
 ---
 title: "Configure CarouselView interaction"
 description: "The currently displayed item in a .NET MAUI CarouselView can be accessed through the CurrentItem and Position properties."
-ms.date: 11/28/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -98,7 +98,7 @@ The following XAML example shows a <xref:Microsoft.Maui.Controls.CarouselView> t
 ```xaml
 <CarouselView ItemsSource="{Binding Monkeys}"
               CurrentItemChangedCommand="{Binding ItemChangedCommand}"
-              CurrentItemChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=CurrentItem}">
+              CurrentItemChangedCommandParameter="{Binding x:DataType='CarouselView', Source={RelativeSource Self}, Path=CurrentItem}">
     ...
 </CarouselView>
 ```
@@ -181,7 +181,7 @@ The following XAML example shows a <xref:Microsoft.Maui.Controls.CarouselView> t
 ```xaml
 <CarouselView ItemsSource="{Binding Monkeys}"
               PositionChangedCommand="{Binding PositionChangedCommand}"
-              PositionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=Position}">
+              PositionChangedCommandParameter="{Binding x:DataType='CarouselView', Source={RelativeSource Self}, Path=Position}">
     ...
 </CarouselView>
 ```

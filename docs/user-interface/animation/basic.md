@@ -6,6 +6,8 @@ ms.date: 06/05/2026
 
 # Basic animation
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/animations)
+
 ::: moniker range="<=net-maui-9.0"
 
 [!INCLUDE [Basic animation](../includes/basic-animation-dotnet9.md)]

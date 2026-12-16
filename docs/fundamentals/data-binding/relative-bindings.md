@@ -1,7 +1,7 @@
 ---
 title: "Relative bindings"
 description: ".NET MAUI relative bindings are created with the RelativeSource markup extension, which sets the binding source relative to the position of the binding target."
-ms.date: 11/28/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -270,6 +270,8 @@ The following XAML shows an example of the `TemplatedParent` relative binding mo
 ::: moniker-end
 
 In this example, the <xref:Microsoft.Maui.Controls.Border>, which is the root element of the <xref:Microsoft.Maui.Controls.ControlTemplate>, has its `BindingContext` set to the runtime object instance to which the template is applied. Therefore, the <xref:Microsoft.Maui.Controls.Border> and its children resolve their binding expressions against the properties of each `CardView` object:
+
+The example uses an image named `user.png`. Replace it with an image in your app.
 
 ::: moniker range="<=net-maui-10.0"
 

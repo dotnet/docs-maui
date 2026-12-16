@@ -6,6 +6,8 @@ ms.date: 04/03/2025
 
 # Easing functions
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/animations)
+
 ::: moniker range="<=net-maui-9.0"
 
 [!INCLUDE [Easing functions](../includes/easing-functions-dotnet9.md)]

@@ -1,7 +1,7 @@
 ---
 title: "Define an EmptyView for a CollectionView"
 description: "In .NET MAUI CollectionView, an empty view can be specified that provides feedback to the user when no data is available for display. The empty view can be a string, a view, or multiple views."
-ms.date: 11/27/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -154,8 +154,8 @@ The `EmptyView` property can be set to a custom type, whose template is displaye
             </DataTemplate>
         </CollectionView.ItemTemplate>
         <CollectionView.EmptyView>
-            <views:FilterData x:DataType="SearchBar"
-                              Filter="{Binding Source={x:Reference searchBar}, Path=Text}" />
+            <controls:FilterData x:DataType="SearchBar"
+                                 Filter="{Binding Source={x:Reference searchBar}, Path=Text}" />
         </CollectionView.EmptyView>
         <CollectionView.EmptyViewTemplate>
             <DataTemplate>
@@ -373,7 +373,7 @@ public class SearchTermDataTemplateSelector : DataTemplateSelector
 }
 ```
 
-The `SearchTermTemplateSelector` class defines `DefaultTemplate` and `OtherTemplate` <xref:Microsoft.Maui.Controls.DataTemplate> properties that are set to different data templates. The `OnSelectTemplate` override returns `DefaultTemplate`, which displays a message to the user, when the search query isn't equal to "xamarin". When the search query is equal to "xamarin", the `OnSelectTemplate` override returns `OtherTemplate`, which displays a basic message to the user:
+The `SearchTermDataTemplateSelector` class defines `DefaultTemplate` and `OtherTemplate` <xref:Microsoft.Maui.Controls.DataTemplate> properties that are set to different data templates. The `OnSelectTemplate` override returns `DefaultTemplate`, which displays a message to the user, when the search query isn't equal to "xamarin". When the search query is equal to "xamarin", the `OnSelectTemplate` override returns `OtherTemplate`, which displays a basic message to the user:
 
 ::: moniker range="<=net-maui-10.0"
 
