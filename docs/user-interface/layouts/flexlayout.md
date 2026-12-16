@@ -1,12 +1,20 @@
 ---
 title: "FlexLayout"
 description: "The .NET MAUI FlexLayout is a layout that stacks or wraps a collection of child views."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # FlexLayout
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-flexlayout)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the FlexLayoutDemos sample, which adds its own styling, such as fonts and a card around each layout. The examples in this article omit that styling, and use the sample's colors as hexadecimal values.
+
+::: moniker-end
 
 :::image type="content" source="media/flexlayout/layouts.png" alt-text=".NET MAUI FlexLayout." border="false":::
 
@@ -205,6 +213,8 @@ The following examples demonstrate common uses of <xref:Microsoft.Maui.Controls.
 
 A <xref:Microsoft.Maui.Controls.FlexLayout> can substitute for a <xref:Microsoft.Maui.Controls.StackLayout>:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -214,7 +224,7 @@ A <xref:Microsoft.Maui.Controls.FlexLayout> can substitute for a <xref:Microsoft
                 AlignItems="Center"
                 JustifyContent="SpaceEvenly">        
         <Label Text="FlexLayout in Action"
-               FontSize="18" />
+               FontSize="20" />
         <Image Source="dotnet_bot_branded.png"
                HeightRequest="300" />
         <Button Text="Do-Nothing Button" />
@@ -223,9 +233,43 @@ A <xref:Microsoft.Maui.Controls.FlexLayout> can substitute for a <xref:Microsoft
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexLayoutDemos.Views.SimpleStackPage"
+             Title="Simple stack">    
+    <FlexLayout Direction="Column"
+                AlignItems="Center"
+                JustifyContent="SpaceEvenly">        
+        <Label Text="FlexLayout in Action"
+               FontSize="20" />
+        <Image Source="dotnet_bot_square.png"
+               HeightRequest="300" />
+        <Button Text="Do-Nothing Button" />
+        <Label Text="Another Label" />
+    </FlexLayout>
+</ContentPage>
+```
+
+::: moniker-end
+
 In this example, the `Direction` property is set to `Column`, which causes the children of the <xref:Microsoft.Maui.Controls.FlexLayout> to be arranged in a single column. The `AlignItems` property is set to `Center`, which causes each child to be horizontally centered. The `JustifyContent` property is set to `SpaceEvenly` which allocates all leftover vertical space equally between all the children, above the first child and below the last child:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/flexlayout/stack.png" alt-text="Vertically oriented .NET MAUI FlexLayout.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/flexlayout/stack-net11.png" alt-text="Vertically oriented .NET MAUI FlexLayout.":::
+
+::: moniker-end
 
 > [!NOTE]
 > The `AlignSelf` attached property can be used to override the `AlignItems` property for a specific child.
@@ -233,6 +277,8 @@ In this example, the `Direction` property is set to `Column`, which causes the c
 ### Wrap items
 
 A <xref:Microsoft.Maui.Controls.FlexLayout> can wrap its children to additional rows or columns:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -250,11 +296,50 @@ A <xref:Microsoft.Maui.Controls.FlexLayout> can wrap its children to additional 
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexLayoutDemos.Views.PhotoWrappingPage"
+             Title="Photo wrapping">
+    <ScrollView>
+        <FlexLayout x:Name="flexLayout"
+                    Wrap="Wrap"
+                    JustifyContent="SpaceAround" />
+    </ScrollView>
+</ContentPage>
+```
+
+::: moniker-end
+
 In this example, the `Direction` property of the <xref:Microsoft.Maui.Controls.FlexLayout> is not set, so it has the default setting of `Row`, meaning that the children are arranged in rows and the main axis is horizontal. The `Wrap` property is set to `Wrap`, which causes children to wrap to the next row if there are too many children to fit on a row. The `JustifyContent` property is set to `SpaceAround` which allocates all leftover space on the main axis so that each child is surrounded by the same amount of space:
+
+::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/flexlayout/wrap.png" alt-text="Horizontally wrapping .NET MAUI FlexLayout.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/flexlayout/wrap-net11.png" alt-text="Horizontally wrapping .NET MAUI FlexLayout.":::
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 The code-behind file for this example retrieves a collection of photos and adds them to the <xref:Microsoft.Maui.Controls.FlexLayout>.
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+The code-behind file for this example creates an <xref:Microsoft.Maui.Controls.Image> for each file in a fixed list of images that are bundled with the app, and adds each <xref:Microsoft.Maui.Controls.Image> to the <xref:Microsoft.Maui.Controls.FlexLayout>.
+
+::: moniker-end
 
 In addition, the <xref:Microsoft.Maui.Controls.FlexLayout> is a child of a <xref:Microsoft.Maui.Controls.ScrollView>. Therefore, if there are too many rows to fit on the page, then the <xref:Microsoft.Maui.Controls.ScrollView> has a default `Orientation` property of `Vertical` and allows vertical scrolling.
 
@@ -263,6 +348,8 @@ In addition, the <xref:Microsoft.Maui.Controls.FlexLayout> is a child of a <xref
 There is a standard layout in web design called the [*holy grail*](https://en.wikipedia.org/wiki/Holy_grail_(web_design)) because it's a layout format that is very desirable, but often hard to realize with perfection. The layout consists of a header at the top of the page and a footer at the bottom, both extending to the full width of the page. Occupying the center of the page is the main content, but often with a columnar menu to the left of the content and supplementary information (sometimes called an *aside* area) at the right. This layout can be realized with a <xref:Microsoft.Maui.Controls.FlexLayout>.
 
 The following example shows an implementation of this layout using a <xref:Microsoft.Maui.Controls.FlexLayout> nested in another:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -274,7 +361,7 @@ The following example shows an implementation of this layout using a <xref:Micro
 
         <!-- Header -->
         <Label Text="HEADER"
-               FontSize="18"
+               FontSize="20"
                BackgroundColor="Aqua"
                HorizontalTextAlignment="Center" />
 
@@ -283,7 +370,7 @@ The following example shows an implementation of this layout using a <xref:Micro
 
             <!-- Content -->
             <Label Text="CONTENT"
-                   FontSize="18"
+                   FontSize="20"
                    BackgroundColor="Gray"
                    HorizontalTextAlignment="Center"
                    VerticalTextAlignment="Center"
@@ -302,16 +389,83 @@ The following example shows an implementation of this layout using a <xref:Micro
 
         <!-- Footer -->
         <Label Text="FOOTER"
-               FontSize="18"
+               FontSize="20"
                BackgroundColor="Pink"
                HorizontalTextAlignment="Center" />
     </FlexLayout>
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexLayoutDemos.Views.HolyGrailLayoutPage"
+             Title="Holy grail layout">
+
+    <FlexLayout Direction="Column">
+
+        <!-- Header -->
+        <Label Text="HEADER"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="White"
+               BackgroundColor="#0284C7"
+               HorizontalTextAlignment="Center" />
+
+        <!-- Body -->
+        <FlexLayout FlexLayout.Grow="1">
+
+            <!-- Content -->
+            <Label Text="CONTENT"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   BackgroundColor="#EFEDF6"
+                   TextColor="#17151F"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center"
+                   FlexLayout.Grow="1" />
+
+            <!-- Navigation items-->
+            <BoxView FlexLayout.Basis="50"
+                     FlexLayout.Order="-1"
+                     Color="#3B82F6" />
+
+            <!-- Aside items -->
+            <BoxView FlexLayout.Basis="50"
+                     Color="#16A34A" />
+
+        </FlexLayout>
+
+        <!-- Footer -->
+        <Label Text="FOOTER"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="White"
+               BackgroundColor="#BE185D"
+               HorizontalTextAlignment="Center" />
+    </FlexLayout>
+</ContentPage>
+```
+
+::: moniker-end
+
 The navigation and aside areas are rendered with a <xref:Microsoft.Maui.Controls.BoxView> on the left and right. The first <xref:Microsoft.Maui.Controls.FlexLayout> has a vertical main axis and contains three children arranged in a column. These are the header, the body of the page, and the footer. The nested <xref:Microsoft.Maui.Controls.FlexLayout> has a horizontal main axis with three children arranged in a row:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/flexlayout/holy-grail.png" alt-text="Holy grail layout with the .NET MAUI FlexLayout.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/flexlayout/holy-grail-net11.png" alt-text="Holy grail layout with the .NET MAUI FlexLayout.":::
+
+::: moniker-end
 
 In this example, the `Order` property is set on the first <xref:Microsoft.Maui.Controls.BoxView> to a value less than its siblings to cause it to appear as the first item in the row. The `Basis` property is set on both <xref:Microsoft.Maui.Controls.BoxView> objects to give them a width of 50 device-independent units. The `Grow` property is set on the nested <xref:Microsoft.Maui.Controls.FlexLayout> to indicate that this <xref:Microsoft.Maui.Controls.FlexLayout> should occupy all of the unused vertical space within the outer <xref:Microsoft.Maui.Controls.FlexLayout>. In addition, the `Grow` property is set on the <xref:Microsoft.Maui.Controls.Label> representing the content, to indicate that this content is to occupy all of the unused horizontal space within the nested <xref:Microsoft.Maui.Controls.FlexLayout>.
 
