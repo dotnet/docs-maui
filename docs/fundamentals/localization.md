@@ -77,7 +77,7 @@ Alternatively, add the `<NeutralLanguage>` element to the first `<PropertyGroup>
 ```
 
 > [!WARNING]
-> If you don'y specify a neutral language, the <xref:System.Resources.ResourceManager> class returns `null` values for any languages without a resource file. When a neutral language is specified, the <xref:System.Resources.ResourceManager> class returns results from the neutral language resource file for unsupported languages. Therefore, it's recommended that you always specify a neutral language so that text is displayed for unsupported languages.
+> If you don't specify a neutral language, the <xref:System.Resources.ResourceManager> class returns `null` values for any languages without a resource file. When a neutral language is specified, the <xref:System.Resources.ResourceManager> class returns results from the neutral language resource file for unsupported languages. Therefore, it's recommended that you always specify a neutral language so that text is displayed for unsupported languages.
 
 ## Perform platform setup
 
@@ -198,13 +198,13 @@ Localized text can also be retrieved in code:
 
 ```csharp
 Label notesLabel = new Label();
-notesLabel.Text = AppResources.NotesLabel,
+notesLabel.Text = AppResources.NotesLabel;
 
 Entry notesEntry = new Entry();
-notesEntry.Placeholder = AppResources.NotesPlaceholder,
+notesEntry.Placeholder = AppResources.NotesPlaceholder;
 
 Button addButton = new Button();
-addButton.Text = AppResources.AddButton,
+addButton.Text = AppResources.AddButton;
 ```
 
 The properties in the `AppResources` class use the <xref:System.Globalization.CultureInfo.CurrentUICulture> property value to determine which resource file to retrieve values from.
