@@ -113,7 +113,7 @@ However, this is not recommended. Depending on the setting of the `Format` prope
 
 For apps targeting Windows, ensuring that the <xref:Microsoft.Maui.Controls.DatePicker> displays dates in a format that's localized to the user's settings, including the names of months and days in the picker's dialog, requires specific configuration in your project's *Package.appxmanifest* file. Localizing the elements in the package manifest improves the user experience by adhering to the cultural norms of the user's locale.
 
-Localizing the date formats and strings in the `<xref:Microsoft.Maui.Controls.DatePicker>` requires declaring the supported languages within your *Package.appxmanifest* file.
+Localizing the date formats and strings in the <xref:Microsoft.Maui.Controls.DatePicker> requires declaring the supported languages within your *Package.appxmanifest* file.
 
 Follow these steps to configure your <xref:Microsoft.Maui.Controls.DatePicker> for localization on Windows:
 
