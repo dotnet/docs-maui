@@ -424,7 +424,7 @@ This is useful for setting an initial map region without the default fly-in anim
 
 ### Zoom the map
 
-The zoom level of a <xref:Microsoft.Maui.Controls.Maps.Map> can be changed without altering its location. This can be accomplished using the map UI, or programatically by calling the `MoveToRegion` method with a `MapSpan` argument that uses the current location as the `Location` argument:
+The zoom level of a <xref:Microsoft.Maui.Controls.Maps.Map> can be changed without altering its location. This can be accomplished using the map UI, or programmatically by calling the `MoveToRegion` method with a `MapSpan` argument that uses the current location as the `Location` argument:
 
 ```csharp
 double zoomLevel = 0.5;
@@ -438,7 +438,7 @@ if (map.VisibleRegion != null)
 In this example, the `MoveToRegion` method is called with a `MapSpan` argument that specifies the current location of the map, via the `Map.VisibleRegion` property, and the zoom level as degrees of latitude and longitude. The overall result is that the zoom level of the map is changed, but its location isn't. An alternative approach for implementing zoom on a map is to use the `MapSpan.WithZoom` method to control the zoom factor.
 
 > [!IMPORTANT]
-> Zooming a map, whether via the map UI or programatically, requires that the `Map.IsZoomEnabled` property is `true`. For more information about this property, see [Disable zoom](#disable-zoom).
+> Zooming a map, whether via the map UI or programmatically, requires that the `Map.IsZoomEnabled` property is `true`. For more information about this property, see [Disable zoom](#disable-zoom).
 
 ### Customize map behavior
 
