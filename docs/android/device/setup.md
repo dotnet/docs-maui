@@ -125,11 +125,11 @@ Next, use adb to connect to your device, first through a USB connection:
 01. Click on the area next to the switch to enter Wireless debugging settings.
 :::image type="content" source="media/setup/wireless-debugging-button.png" alt-text="Button leading to Wireless debugging settings.":::
 
-01. Select **Pair device with pairing code**. It will generate pairing code and show IP adress with appropriate port, it should look like on screenshot below:
+01. Select **Pair device with pairing code**. It will generate pairing code and show IP address with appropriate port, it should look like on screenshot below:
 :::image type="content" source="media/setup/pairing-via-code.png" alt-text="Pairing via pairing code.":::
 
 01. Open your **terminal with access to adb**. One of the ways to do that is to go to Visual Studio and choose **Tools > Android > Android Adb Command Prompt**.
-01. Pair your device using your IP adress and port.
+01. Pair your device using your IP address and port.
 
     ```command
     adb pair 192.168.1.5:42219
