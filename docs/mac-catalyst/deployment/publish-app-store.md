@@ -91,7 +91,7 @@ To configure the App ID:
 
     :::image type="content" source="media/publish-app-store/catalyst-capability.png" alt-text="Enable the Mac Catalyst capability.":::
 
-1. In the **Configure Bundle ID for Mac Catalyst** popup, select the **Use existing Mac App ID** radio button. In the **App ID** drop-down, select either the App ID for your Mac Catalyst's partner iOS app, or the the App ID you've created if you're offering the Mac Catalyst app as a separate product. Then, select the **Save button**:
+1. In the **Configure Bundle ID for Mac Catalyst** popup, select the **Use existing Mac App ID** radio button. In the **App ID** drop-down, select either the App ID for your Mac Catalyst's partner iOS app, or the App ID you've created if you're offering the Mac Catalyst app as a separate product. Then, select the **Save button**:
 
     :::image type="content" source="media/publish-app-store/configure-bundle-id.png" alt-text="Configure the Bundle ID for Mac Catalyst.":::
 
