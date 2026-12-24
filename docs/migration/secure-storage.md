@@ -16,7 +16,7 @@ Xamarin.Essentials and .NET Multi-platform App UI (.NET MAUI) both have a `Secur
 
 For more information about the `SecureStorage` class in Xamarin.Essentials, see [Xamarin.Essentials: Secure storage](/xamarin/essentials/secure-storage). For more information about the `SecureStorage` class in .NET MAUI, see [Secure storage](~/platform-integration/storage/secure-storage.md).
 
-When migrating a Xamarin.Forms app that uses the `SecureStorage` class to .NET MAUI, you must deal with these implementation differences to provide users with a smooth upgrade experience. This article describes how you can use the the `LegacySecureStorage` class and helper classes to deal with the implementation differences. The `LegacySecureStorage` class enables your .NET MAUI app on Android and iOS to read secure storage data that was created with a previous Xamarin.Forms version of your app.
+When migrating a Xamarin.Forms app that uses the `SecureStorage` class to .NET MAUI, you must deal with these implementation differences to provide users with a smooth upgrade experience. This article describes how you can use the `LegacySecureStorage` class and helper classes to deal with the implementation differences. The `LegacySecureStorage` class enables your .NET MAUI app on Android and iOS to read secure storage data that was created with a previous Xamarin.Forms version of your app.
 
 ## Access legacy secure storage data
 
