@@ -6,6 +6,8 @@ ms.date: 03/24/2026
 
 # Recognize a pan gesture
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/gestures-pangesture)
+
 A .NET Multi-platform App UI (.NET MAUI) pan gesture recognizer detects the movement of fingers around the screen and can be used to apply that movement to content. A typical scenario for the pan gesture is to horizontally and vertically pan an image, so that all of the image content can be viewed when it's being displayed in a viewport smaller than the image dimensions. This is accomplished by moving the image within the viewport.
 
 In .NET MAUI, pan gesture recognition is provided by the <xref:Microsoft.Maui.Controls.PanGestureRecognizer> class. This class defines the <xref:Microsoft.Maui.Controls.PanGestureRecognizer.TouchPoints> property, of type `int`, which represents the number of touch points in the gesture. The default value of this property is 1. This property is backed by a <xref:Microsoft.Maui.Controls.BindableProperty> object, which means that it can be the target of data bindings, and styled.

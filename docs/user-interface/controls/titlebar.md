@@ -1,7 +1,7 @@
 ---
 title: "TitleBar"
 description: "Learn how to use the .NET MAUI TitleBar, which provides the ability to add a custom title bar to your app on Windows."
-ms.date: 10/15/2024
+ms.date: 12/08/2026
 monikerRange: ">=net-maui-9.0"
 ---
 
@@ -20,7 +20,7 @@ The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.TitleBa
 
 - <xref:Microsoft.Maui.Controls.TitleBar.Content>, of type <xref:Microsoft.Maui.IView>, which specifies the control for the content that's centered in the title bar, and is allocated the space between the leading and trailing content.
 - <xref:Microsoft.Maui.Controls.TitleBar.DefaultTemplate>, of type <xref:Microsoft.Maui.Controls.ControlTemplate>, which represents the default template for the title bar.
-- <xref:Microsoft.Maui.Controls.TitleBar.ForegroundColor>, of type <xref:Microsoft.Maui.Graphics.Color>, which specifies the foreground colour of the title bar, and is used as the color for the title and subtitle text.
+- <xref:Microsoft.Maui.Controls.TitleBar.ForegroundColor>, of type <xref:Microsoft.Maui.Graphics.Color>, which specifies the foreground color of the title bar, and is used as the color for the title and subtitle text.
 - <xref:Microsoft.Maui.Controls.TitleBar.Icon>, of type <xref:Microsoft.Maui.Controls.ImageSource>, which represents an optional 16x16px icon image for the title bar.
 - <xref:Microsoft.Maui.Controls.TitleBar.LeadingContent>, of type <xref:Microsoft.Maui.IView>, which specifies the control for the content that precedes the icon.
 - <xref:Microsoft.Maui.Controls.TitleBar.PassthroughElements>, of type `IList<IView>`, which represents a list of elements that should prevent dragging in the title bar region and instead directly handle input.
@@ -57,6 +57,8 @@ The following XAML example shows how to add a <xref:Microsoft.Maui.Controls.Titl
                   HeightRequest="48">
             <TitleBar.Content>
                 <SearchBar Placeholder="Search"
+                           BackgroundColor="#2A1077"
+                           TextColor="White"
                            PlaceholderColor="White"
                            MaximumWidthRequest="300"
                            HorizontalOptions="Fill"

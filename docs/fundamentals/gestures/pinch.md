@@ -6,6 +6,8 @@ ms.date: 02/21/2022
 
 # Recognize a pinch gesture
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/gestures-pinchgesture)
+
 A .NET Multi-platform App UI (.NET MAUI) pinch gesture recognizer is used for performing interactive zoom. A common scenario for the pinch gesture is to perform interactive zoom of an image at the pinch location. This is accomplished by scaling the content of the viewport.
 
 In .NET MAUI, pinch gesture recognition is provided by the <xref:Microsoft.Maui.Controls.PinchGestureRecognizer> class, which defines a <xref:Microsoft.Maui.Controls.PinchGestureRecognizer.PinchUpdated> event that's raised when the detected pinch gesture changes. The <xref:Microsoft.Maui.Controls.PinchGestureUpdatedEventArgs> object that accompanies the <xref:Microsoft.Maui.Controls.PinchGestureRecognizer.PinchUpdated> event defines the following properties:
