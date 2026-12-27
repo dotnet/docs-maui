@@ -1,7 +1,7 @@
 ---
 title: "Device-independent units"
 description: "Learn about device-independent units in .NET MAUI and how they relate to platform-specific unit systems like iOS points and Android density-independent pixels."
-ms.date: 11/11/2025
+ms.date: 12/08/2026
 ---
 
 # Device-independent units
@@ -104,6 +104,8 @@ var label = new Label
 
 ### Animation and transforms
 
+::: moniker range="<=net-maui-9.0"
+
 ```csharp
 // Translate by 100 device-independent units
 await image.TranslateTo(100, 100, 1000);
@@ -111,6 +113,18 @@ await image.TranslateTo(100, 100, 1000);
 // Scale maintains proportions across devices
 await button.ScaleTo(1.5, 250);
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-10.0"
+
+```csharp
+// Translate by 100 device-independent units
+await image.TranslateToAsync(100, 100, 1000);
+await button.ScaleToAsync(1.5, 250);
+```
+
+::: moniker-end
 
 ## Practical examples
 

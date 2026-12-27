@@ -1,7 +1,7 @@
 ---
 title: "Safe area layout"
 description: "Learn how to control safe area behavior in .NET MAUI using SafeAreaEdges to ensure content is positioned correctly on devices with notches and other screen features."
-ms.date: 10/12/2025
+ms.date: 12/08/2026
 ---
 
 # Safe area layout
@@ -104,14 +104,20 @@ The following screenshots show edge-to-edge content on Android and iOS:
 >     <!-- ios:NavigationPage.HideNavigationBarSeparator="True" removes the separator line -->
 > ```
 >
+> In C#, create the `NavigationPage` in the `CreateWindow` override in your `App` class:
+>
 > ```csharp
-> MainPage = new NavigationPage(new MainPage)
+> protected override Window CreateWindow(IActivationState? activationState)
 > {
->     BarBackgroundColor = Color.FromArgb("#80000000") // Semi-transparent black
-> };
-> // Remove the separator line below the navigation bar
-> Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.NavigationPage.SetHideNavigationBarSeparator(
->     (NavigationPage)MainPage, true);
+>     var navigationPage = new NavigationPage(new MainPage())
+>     {
+>         BarBackgroundColor = Color.FromArgb("#80000000") // Semi-transparent black
+>     };
+>     // Remove the separator line below the navigation bar
+>     Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.NavigationPage.SetHideNavigationBarSeparator(
+>         navigationPage, true);
+>     return new Window(navigationPage);
+> }
 > ```
 >
 > These iOS-specific configurations allow content to extend behind the navigation bar when using `SafeAreaEdges="None"`.

@@ -28,6 +28,8 @@ The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.Picker>
 
 All of the properties, with the exception of `ItemDisplayBinding`, are backed by <xref:Microsoft.Maui.Controls.BindableProperty> objects, which means that they can be styled, and the properties can be targets of data bindings. The `SelectedIndex` and `SelectedItem` properties have a default binding mode of `BindingMode.TwoWay`, which means that they can be targets of data bindings in an application that uses the Model-View-ViewModel (MVVM) pattern. For information about setting font properties, see [Fonts](~/user-interface/fonts.md).
 
+To change colors that these properties don't cover, such as the colors of the list that the picker displays, customize the picker's handler. For more information, see [Customize controls with handlers](~/user-interface/handlers/customize.md). For an example, see the [Picker dialog customization sample](/samples/dotnet/maui-samples/userinterface-pickerdemo).
+
 A <xref:Microsoft.Maui.Controls.Picker> doesn't show any data when it's first displayed. Instead, the value of its `Title` property is shown as a placeholder, as shown in the following iOS screenshot:
 
 :::image type="content" source="media/picker/picker-initial.png" alt-text="Screenshot of initial Picker display.":::

@@ -470,4 +470,6 @@ myLabel2.InvalidateStyle();
 
 The `InvalidateStyle` method is defined on <xref:Microsoft.Maui.Controls.StyleableElement> and is also available on <xref:Microsoft.Maui.Controls.Span> and <xref:Microsoft.Maui.Controls.ImageSource>.
 
+For a complete example, see the [InvalidateStyle sample](/samples/dotnet/maui-samples/userinterface-styles-invalidatestyle).
+
 ::: moniker-end

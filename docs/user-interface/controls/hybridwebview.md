@@ -2,7 +2,7 @@
 title: HybridWebView
 description: Learn how to use a HybridWebView to host HTML/JS/CSS content in a WebView, and communicate between that content and .NET.
 ms.topic: concept-article
-ms.date: 07/08/2026
+ms.date: 12/08/2026
 monikerRange: ">=net-maui-9.0"
 
 #customer intent: As a developer, I want to host HTML/JS/CSS content in a web view so that I can publish the web app as a mobile app.
@@ -69,6 +69,7 @@ To create a .NET MAUI app with a <xref:Microsoft.Maui.Controls.HybridWebView>:
         <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
         <head>
             <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
             <title></title>
             <link rel="icon" href="data:,">
             <link rel="stylesheet" href="styles/app.css">
@@ -198,6 +199,7 @@ To create a .NET MAUI app with a <xref:Microsoft.Maui.Controls.HybridWebView>:
         <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
         <head>
             <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
             <title></title>
             <link rel="icon" href="data:,">
             <link rel="stylesheet" href="styles/app.css">

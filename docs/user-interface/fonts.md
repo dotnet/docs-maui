@@ -6,6 +6,8 @@ ms.date: 09/30/2024
 
 # Fonts in .NET MAUI
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/workingwithfonts)
+
 By default, .NET Multi-platform App UI (.NET MAUI) apps use the Open Sans font on each platform. However, this default can be changed, and additional fonts can be registered for use in an app.
 
 All controls that display text define properties that can be set to change font appearance:

@@ -1,7 +1,7 @@
 ---
 title: "Populate a CollectionView with Data"
 description: "A .NET MAUI CollectionView is populated with data by setting its ItemsSource property to any collection that implements IEnumerable."
-ms.date: 11/28/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -304,7 +304,7 @@ For more information about data template selectors, see [Create a DataTemplateSe
                                    CommandParameter="{Binding}" />
                     </SwipeItems>
                 </SwipeView.RightItems>
-                <Grid BackgroundColor="White"
+                <Grid BackgroundColor="{AppThemeBinding Light=White, Dark=#1D1B27}"
                       Padding="10">
                     <!-- Define item appearance -->
                 </Grid>
@@ -366,7 +366,8 @@ collectionView.SetBinding(ItemsView.ItemsSourceProperty, static (MonkeysViewMode
 collectionView.ItemTemplate = new DataTemplate(() =>
 {
     // Define item appearance
-    Grid grid = new Grid { Padding = 10, BackgroundColor = Colors.White };
+    Grid grid = new Grid { Padding = 10 };
+    grid.SetAppThemeColor(VisualElement.BackgroundColorProperty, Colors.White, Color.FromArgb("#1D1B27"));
     // ...
 
     SwipeView swipeView = new SwipeView();

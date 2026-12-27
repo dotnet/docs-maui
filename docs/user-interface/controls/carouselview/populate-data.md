@@ -1,7 +1,7 @@
 ---
 title: "Populate a CarouselView with data"
 description: "A .NET MAUI CarouselView is populated with data by setting its ItemsSource property to any collection that implements IEnumerable."
-ms.date: 11/28/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -659,16 +659,16 @@ CarouselView carouselView = new CarouselView
 {
     RemainingItemsThreshold = 2
 };
-carouselView.RemainingItemsThresholdReached += OnCollectionViewRemainingItemsThresholdReached;
+carouselView.RemainingItemsThresholdReached += OnCarouselViewRemainingItemsThresholdReached;
 carouselView.SetBinding(ItemsView.ItemsSourceProperty, static (AnimalsViewModel vm) => vm.Animals);
 ```
 
-In this code example, the `RemainingItemsThresholdReached` event fires when there are 2 items not yet scrolled to, and in response executes the `OnCollectionViewRemainingItemsThresholdReached` event handler:
+In this code example, the `RemainingItemsThresholdReached` event fires when there are 2 items not yet scrolled to, and in response executes the `OnCarouselViewRemainingItemsThresholdReached` event handler:
 
 ```csharp
-void OnCollectionViewRemainingItemsThresholdReached(object sender, EventArgs e)
+void OnCarouselViewRemainingItemsThresholdReached(object sender, EventArgs e)
 {
-    // Retrieve more data here and add it to the CollectionView's ItemsSource collection.
+    // Retrieve more data here and add it to the CarouselView's ItemsSource collection.
 }
 ```
 
