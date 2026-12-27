@@ -796,6 +796,8 @@ Starting in .NET MAUI 11, <xref:Microsoft.Maui.Controls.BackButtonBehavior> also
 
 Setting an explicit `AccessibilityLabel` is recommended whenever `IconOverride` is set or `TextOverride` is hidden, because screen readers would otherwise announce a generic value or no value at all. For more accessibility guidance, see [Accessibility](~/fundamentals/accessibility.md).
 
+For an example, see [MonkeyDetailPage.xaml](https://github.com/dotnet/maui-samples/blob/main/11.0/Fundamentals/Shell/Xaminals/Views/MonkeyDetailPage.xaml) in the [Xaminals sample](/samples/dotnet/maui-samples/fundamentals-shell).
+
 ::: moniker-end
 
 ::: moniker range="=net-maui-8.0"
