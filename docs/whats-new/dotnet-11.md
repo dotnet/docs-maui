@@ -1,7 +1,7 @@
 ---
 title: What's new in .NET MAUI for .NET 11
 description: Learn about the new features introduced in .NET MAUI for .NET 11.
-ms.date: 12/03/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 ---
 
@@ -128,23 +128,29 @@ Or a <xref:Microsoft.Maui.Controls.RadialGradientBrush>:
 
 ### LongPressGestureRecognizer
 
-.NET 11 adds a built-in <xref:Microsoft.Maui.Controls.LongPressGestureRecognizer> for handling long-press gestures. It supports a configurable press duration, a movement threshold to cancel the gesture if the user's finger moves too far, state tracking via `GestureState`, and command binding with `Command` and `CommandParameter`. For more information, see [GitHub PR #33432](https://github.com/dotnet/maui/pull/33432).
+.NET 11 adds a built-in <xref:Microsoft.Maui.Controls.LongPressGestureRecognizer> for handling long-press gestures. It supports a configurable press duration with `MinimumPressDuration`, a movement threshold with `AllowableMovement`, and command binding with `Command` and `CommandParameter`. The `LongPressed` event is raised when the long press completes, and the `LongPressing` event and the read-only `State` property report the gesture's <xref:Microsoft.Maui.GestureStatus>. For more information, see [Recognize a long press gesture](~/fundamentals/gestures/long-press.md) and [GitHub PR #33432](https://github.com/dotnet/maui/pull/33432).
 
 ```xaml
 <Image Source="dotnet_bot.png">
     <Image.GestureRecognizers>
-        <LongPressGestureRecognizer Duration="500"
-                                    LongPressed="OnLongPressed" />
+        <LongPressGestureRecognizer MinimumPressDuration="500"
+                                    LongPressed="OnLongPressed"
+                                    LongPressing="OnLongPressing" />
     </Image.GestureRecognizers>
 </Image>
 ```
 
 ```csharp
-void OnLongPressed(object sender, LongPressGestureRecognizerEventArgs e)
+void OnLongPressed(object? sender, LongPressedEventArgs e)
 {
-    if (e.State == GestureState.Completed)
+    // Handle the completed long press
+}
+
+void OnLongPressing(object? sender, LongPressingEventArgs e)
+{
+    if (e.Status == GestureStatus.Started)
     {
-        // Handle completed long press
+        // Show feedback while the user holds the image (iOS and Mac Catalyst)
     }
 }
 ```
@@ -391,7 +397,7 @@ Starting in .NET 11 Preview 6, the permissions API also exposes an `IPermissions
 
 Two new APIs make it easier to reapply styles and visual states that have been mutated in place:
 
-- `VisualElement.InvalidateStyle()` — forces a control to reapply its current <xref:Microsoft.Maui.Controls.Style>, picking up any property changes made directly on the style object.
+- `StyleableElement.InvalidateStyle()` — forces a control to reapply its current <xref:Microsoft.Maui.Controls.Style>, picking up any property changes made directly on the style object.
 - `VisualStateManager.InvalidateVisualStates(VisualElement)` — reapplies the current visual state group setters, useful when visual state property values change at runtime.
 
 These methods are especially useful for Hot Reload scenarios and dynamic UI updates where styles or visual states are modified without replacing the entire style object. For more information, see [GitHub PR #34723](https://github.com/dotnet/maui/pull/34723).
@@ -410,7 +416,10 @@ VisualStateManager.InvalidateVisualStates(myButton);
 
 ### `x:Code` directive for inline C# in XAML
 
-Starting in .NET 11 Preview 4, the XAML source generator supports an `x:Code` directive that lets you inline a small block of C# directly inside a XAML file. This makes it easier to keep view-local glue code next to the markup it serves without creating a code-behind partial just for a single helper. The `EnablePreviewFeatures` flag is required for this. For more information, see [GitHub PR #34715](https://github.com/dotnet/maui/pull/34715).
+The XAML source generator supports an `x:Code` directive that lets you inline a small block of C# directly inside a XAML file. This makes it easier to keep view-local glue code next to the markup it serves without creating a code-behind partial just for a single helper. `x:Code` is a preview feature: it requires .NET MAUI 11.0.20 or later, and you must set the `EnablePreviewFeatures` MSBuild property to `true` to use it.
+
+> [!IMPORTANT]
+> In .NET MAUI 11.0.0 and 11.0.10, any `x:Code` block causes the XAML source generator to fail with error `MAUIG1001`. To fix the error, update to .NET MAUI 11.0.20 or later. For more information, see [GitHub issue #40328](https://github.com/dotnet/maui/issues/40328).
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -425,6 +434,40 @@ Starting in .NET 11 Preview 4, the XAML source generator supports an `x:Code` di
     <Button Clicked="OnButtonClicked" Text="Click me" />
 </ContentPage>
 ```
+
+For more information, see [Inline C# with the `x:Code` directive](~/xaml/xamlc.md#inline-c-with-the-xcode-directive), the `x:Code` page in the [XAML fundamentals sample](/samples/dotnet/maui-samples/xaml-fundamentals), and GitHub PRs [#34715](https://github.com/dotnet/maui/pull/34715) and [#40392](https://github.com/dotnet/maui/pull/40392).
+
+### C# expressions in XAML
+
+In .NET 11, you can write short C# expressions in XAML property values and event attributes. Expressions can bind to properties of the binding context declared by `x:DataType`, compute display values with interpolated strings and operators, and handle events with lambdas. They require XAML source generation, which is the default XAML inflator in .NET 11, and no longer require `EnablePreviewFeatures`:
+
+```xaml
+<ContentPage ...
+             x:DataType="local:OrderViewModel">
+    <VerticalStackLayout>
+        <Entry Text="{FirstName}" />
+        <Label Text="{$'Hello, {FirstName}!'}" />
+        <Label Text="{$'Total: {Quantity * Price:C2}'}" />
+        <Button Text="Add a ticket"
+                Clicked="{(sender, e) => Order.Quantity++}" />
+    </VerticalStackLayout>
+</ContentPage>
+```
+
+In this example, `{FirstName}` is a two-way compiled binding on the <xref:Microsoft.Maui.Controls.Entry>, the interpolated strings update when the properties they use change, and the lambda runs in the page class, where `Order` is a property of the page. For more information, see [C# expressions in XAML](~/xaml/csharp-expressions.md) and GitHub PRs [#33693](https://github.com/dotnet/maui/pull/33693) and [#39384](https://github.com/dotnet/maui/pull/39384).
+
+### Binding converter culture
+
+<xref:Microsoft.Maui.Controls.Binding> and <xref:Microsoft.Maui.Controls.MultiBinding> have a `ConverterCulture` property that sets the culture passed to the converter's `Convert` and `ConvertBack` methods. When it isn't set, the converter receives `CultureInfo.CurrentUICulture`, as before:
+
+```xaml
+<Label Text="{Binding Amount,
+                      Converter={StaticResource formatConverter},
+                      ConverterParameter=C,
+                      ConverterCulture=nl-NL}" />
+```
+
+In this example, `formatConverter` is a custom value converter that formats `Amount` with the `C` (currency) format string in the culture that it's passed, so an `Amount` of `1234567.89` displays as `€ 1.234.567,89`, regardless of the device culture. For more information, see [Binding converter culture](~/fundamentals/data-binding/converters.md#binding-converter-culture) and [GitHub PR #35821](https://github.com/dotnet/maui/pull/35821).
 
 ### Compiled bindings inside DataTemplates
 
