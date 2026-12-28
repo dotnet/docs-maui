@@ -1,7 +1,8 @@
 ---
 title: "Radial gradient brushes"
 description: "The .NET MAUI RadialGradientBrush class paints an area with a radial gradient."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Radial gradient brushes
@@ -50,7 +51,17 @@ The following XAML example shows a <xref:Microsoft.Maui.Controls.RadialGradientB
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a <xref:Microsoft.Maui.Controls.RadialGradientBrush> that interpolates from red to dark blue. The center of the radial gradient is positioned in the center of the <xref:Microsoft.Maui.Controls.Border>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/radialgradient/center.png" alt-text="Screenshot of a Border painted with a centered RadialGradientBrush.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radialgradient/center-net11.png" alt-text="Screenshot of a Border painted with a centered RadialGradientBrush.":::
+
+::: moniker-end
 
 The following XAML example moves the center of the radial gradient to the top-left corner of the <xref:Microsoft.Maui.Controls.Border>:
 
@@ -66,7 +77,17 @@ The following XAML example moves the center of the radial gradient to the top-le
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a <xref:Microsoft.Maui.Controls.RadialGradientBrush> that interpolates from red to dark blue. The center of the radial gradient is positioned in the top-left of the <xref:Microsoft.Maui.Controls.Border>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/radialgradient/top-left.png" alt-text="Screenshot of a Border painted with a top-left RadialGradientBrush.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radialgradient/top-left-net11.png" alt-text="Screenshot of a Border painted with a top-left RadialGradientBrush.":::
+
+::: moniker-end
 
 The following XAML example moves the center of the radial gradient to the bottom-right corner of the <xref:Microsoft.Maui.Controls.Border>:
 
@@ -82,4 +103,14 @@ The following XAML example moves the center of the radial gradient to the bottom
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a <xref:Microsoft.Maui.Controls.RadialGradientBrush> that interpolates from red to dark blue. The center of the radial gradient is positioned in the bottom-right of the <xref:Microsoft.Maui.Controls.Border>:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/radialgradient/bottom-right.png" alt-text="Screenshot of a Border painted with a bottom-right RadialGradientBrush.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/radialgradient/bottom-right-net11.png" alt-text="Screenshot of a Border painted with a bottom-right RadialGradientBrush.":::
+
+::: moniker-end

@@ -1,7 +1,8 @@
 ---
 title: "Linear gradient brushes"
 description: "The .NET MAUI LinearGradientBrush class paints an area with a linear gradient."
-ms.date: 09/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # Linear gradient brushes
@@ -57,7 +58,17 @@ The following XAML example shows a horizontal <xref:Microsoft.Maui.Controls.Line
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a <xref:Microsoft.Maui.Controls.LinearGradientBrush> that interpolates from yellow to green horizontally:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/lineargradient/horizontal.png" alt-text="Screenshot of a Border painted with a horizontal LinearGradientBrush.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/lineargradient/horizontal-net11.png" alt-text="Screenshot of a Border painted with a horizontal LinearGradientBrush.":::
+
+::: moniker-end
 
 ### Create a vertical linear gradient
 
@@ -84,7 +95,17 @@ The following XAML example shows a vertical <xref:Microsoft.Maui.Controls.Linear
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a <xref:Microsoft.Maui.Controls.LinearGradientBrush> that interpolates from yellow to green vertically:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/lineargradient/vertical.png" alt-text="Screenshot of a Border painted with a vertical LinearGradientBrush.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/lineargradient/vertical-net11.png" alt-text="Screenshot of a Border painted with a vertical LinearGradientBrush.":::
+
+::: moniker-end
 
 ### Create a diagonal linear gradient
 
@@ -112,4 +133,14 @@ The following XAML example shows a diagonal <xref:Microsoft.Maui.Controls.Linear
 
 In this example, the background of the <xref:Microsoft.Maui.Controls.Border> is painted with a <xref:Microsoft.Maui.Controls.LinearGradientBrush> that interpolates from yellow to green diagonally:
 
+::: moniker range="<=net-maui-10.0"
+
 :::image type="content" source="media/lineargradient/diagonal.png" alt-text="Screenshot of a Border painted with a diagonal LinearGradientBrush.":::
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/lineargradient/diagonal-net11.png" alt-text="Screenshot of a Border painted with a diagonal LinearGradientBrush.":::
+
+::: moniker-end
