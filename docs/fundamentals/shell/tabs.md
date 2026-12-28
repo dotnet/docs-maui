@@ -9,6 +9,8 @@ ai-usage: ai-assisted
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/fundamentals-shell)
 
+For smaller examples that use only tabs, or tabs and a flyout together, see the [ShellTabBarSample](/samples/dotnet/maui-samples/navigation-shelltabs) and the [ShellMixedSample](/samples/dotnet/maui-samples/navigation-shellmixed).
+
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]

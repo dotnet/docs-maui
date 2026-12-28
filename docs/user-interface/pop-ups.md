@@ -6,6 +6,8 @@ ms.date: 04/01/2025
 
 # Display pop-ups
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/navigation-Pop-ups)
+
 ::: moniker range="<=net-maui-9.0"
 
 [!INCLUDE [Display a pop-up](includes/pop-ups-dotnet9.md)]

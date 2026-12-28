@@ -9,6 +9,8 @@ ai-usage: ai-assisted
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/fundamentals-shell)
 
+For a smaller example that uses only a flyout, see the [ShellFlyoutSample](/samples/dotnet/maui-samples/navigation-shellflyout).
+
 ::: moniker range=">=net-maui-11.0"
 
 > [!NOTE]

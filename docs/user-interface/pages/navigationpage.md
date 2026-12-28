@@ -6,6 +6,8 @@ ms.date: 08/11/2026
 
 # NavigationPage
 
+[![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/navigation-hierarchical)
+
 :::image type="content" source="media/navigationpage/pages.png" alt-text=".NET MAUI NavigationPage." border="false":::
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.NavigationPage> provides a hierarchical navigation experience where you're able to navigate through pages, forwards and backwards, as desired. <xref:Microsoft.Maui.Controls.NavigationPage> provides navigation as a last-in, first-out (LIFO) stack of <xref:Microsoft.Maui.Controls.Page> objects.
@@ -160,6 +162,8 @@ The `RemovePage` method removes the specified page from the navigation stack, as
 
 Together, these methods enable a custom navigation experience, such as replacing a login page with a new page following a successful login.
 
+For an example that uses `InsertPageBefore` to replace a login page with the main page, see the [LoginFlow sample](/samples/dotnet/maui-samples/navigation-loginflow).
+
 ## Perform modal navigation
 
 .NET MAUI supports modal page navigation. A modal page encourages users to complete a self-contained task that cannot be navigated away from until the task is completed or cancelled.
@@ -236,6 +240,8 @@ Setting an explicit label is recommended when the back button title is hidden, a
 For more accessibility guidance, see [Accessibility](~/fundamentals/accessibility.md).
 
 ::: moniker-end
+
+For a complete example, see the [ModalNavigation sample](/samples/dotnet/maui-samples/navigation-modal).
 
 ## Page navigation events
 
@@ -475,6 +481,8 @@ The advantage of passing navigation data via a page's `BindingContext` is that t
 
 For more information about data binding, see [Data binding](~/fundamentals/data-binding/index.md).
 
+For a complete example, see the [PassingData sample](/samples/dotnet/maui-samples/navigation-passingdata).
+
 ## Display views in the navigation bar
 
 Any .NET MAUI <xref:Microsoft.Maui.Controls.View> can be displayed in the navigation bar of a <xref:Microsoft.Maui.Controls.NavigationPage>. This is accomplished by setting the `NavigationPage.TitleView` attached property to a <xref:Microsoft.Maui.Controls.View>. This attached property can be set on any <xref:Microsoft.Maui.Controls.Page>, and when the <xref:Microsoft.Maui.Controls.Page> is pushed onto a <xref:Microsoft.Maui.Controls.NavigationPage>, the <xref:Microsoft.Maui.Controls.NavigationPage> will respect the value of the property.
@@ -511,6 +519,8 @@ Alternatively, an extended navigation bar can be suggested by placing some of th
 
 > [!TIP]
 > The `BackButtonTitle`, `Title`, `TitleIconImageSource`, and `TitleView` properties can all define values that occupy space on the navigation bar. While the navigation bar size varies by platform and screen size, setting all of these properties will result in conflicts due to the limited space available. Instead of attempting to use a combination of these properties, you may find that you can better achieve your desired navigation bar design by only setting the `TitleView` property.
+
+For a complete example, see the [TitleView sample](/samples/dotnet/maui-samples/navigation-TitleView).
 
 ::: moniker range=">=net-maui-11.0"
 
