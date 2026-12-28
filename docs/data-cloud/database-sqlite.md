@@ -1,7 +1,7 @@
 ---
 title: ".NET MAUI local databases"
 description: ".NET MAUI supports database-driven applications using the SQLite database engine, which makes it possible to load and save objects in shared code. This article describes how .NET MAUI applications can read and write data to a local SQLite database using SQLite-net"
-ms.date: 08/30/2024
+ms.date: 12/08/2026
 ---
 
 # .NET MAUI local databases
@@ -133,10 +133,10 @@ public class TodoItemDatabase
     public async Task<List<TodoItem>> GetItemsNotDoneAsync()
     {
         await Init();
-        return await database.Table<TodoItem>().Where(t => t.Done).ToListAsync();
+        return await database.Table<TodoItem>().Where(t => !t.Done).ToListAsync();
 
         // SQL queries are also possible
-        //return await Database.QueryAsync<TodoItem>("SELECT * FROM [TodoItem] WHERE [Done] = 0");
+        //return await database.QueryAsync<TodoItem>("SELECT * FROM [TodoItem] WHERE [Done] = 0");
     }
 
     public async Task<TodoItem> GetItemAsync(int id)
@@ -258,7 +258,7 @@ WAL can be faster for local databases because readers and writers do not block e
 To enable WAL in SQLite.NET, call the `EnableWriteAheadLoggingAsync` method on the `SQLiteAsyncConnection` instance:
 
 ```csharp
-await Database.EnableWriteAheadLoggingAsync();
+await database.EnableWriteAheadLoggingAsync();
 ```
 
 For more information, see [SQLite Write-Ahead Logging](https://www.sqlite.org/wal.html) on sqlite.org.

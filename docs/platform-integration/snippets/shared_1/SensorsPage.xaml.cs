@@ -393,7 +393,7 @@ public partial class SensorsPage : ContentPage
     //<geolocation_ismock>
     public async Task CheckMock()
     {
-        GeolocationRequest request = new GeolocationRequest(GeolocationAccuracy.Medium);
+        GeolocationRequest request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
         Location location = await Geolocation.Default.GetLocationAsync(request);
 
         if (location != null && location.IsFromMockProvider)

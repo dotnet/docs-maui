@@ -1,7 +1,7 @@
 ---
 title: "Share"
 description: "Learn how to use the .NET MAUI IShare interface, which can share data, such as web links, to other applications on the device."
-ms.date: 03/24/2025
+ms.date: 12/08/2026
 no-loc: ["Microsoft.Maui", "Microsoft.Maui.ApplicationModel.DataTransfer"]
 ---
 
@@ -50,6 +50,8 @@ No setup is required.
 The share functionality works by calling the <xref:Microsoft.Maui.ApplicationModel.DataTransfer.IShare.RequestAsync%2A> method with a data payload that includes information to share to other applications. <xref:Microsoft.Maui.ApplicationModel.DataTransfer.ShareTextRequest.Text?displayProperty=nameWithType> and <xref:Microsoft.Maui.ApplicationModel.DataTransfer.ShareTextRequest.Uri?displayProperty=nameWithType> can be mixed and each platform will handle filtering based on content.
 
 :::code language="csharp" source="../snippets/shared_1/DataPage.xaml.cs" id="share_text_uri":::
+
+`RequestAsync` throws an `ArgumentException` if both `Text` and `Uri` are null or empty, so check user input before you call it.
 
 ## Share a file
 
