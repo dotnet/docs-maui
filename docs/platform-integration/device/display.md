@@ -1,7 +1,7 @@
 ---
 title: "Device Display Information"
 description: "Learn how to use the .NET MAUI IDeviceDisplay interface in the Microsoft.Maui.Devices namespace, which provides screen metrics for the device on which the app is running."
-ms.date: 02/02/2023
+ms.date: 12/06/2026
 no-loc: ["Microsoft.Maui", "Microsoft.Maui.Devices"]
 ---
 
@@ -34,7 +34,7 @@ This section describes the platform-specific differences with the device display
 <!-- markdownlint-disable MD025 -->
 # [Android](#tab/android)
 
-No platform differences.
+On Android, `KeepScreenOn` sets window flags on the current activity. Set the property after the activity window is available, such as from a page's `Appearing` or `Loaded` event. Setting it before the window is available has no effect.
 
 # [iOS/Mac Catalyst](#tab/macios)
 
