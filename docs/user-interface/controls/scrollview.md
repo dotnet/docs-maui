@@ -1,12 +1,20 @@
 ---
 title: "ScrollView"
 description: "The .NET MAUI ScrollView is a layout that's capable of scrolling its content."
-ms.date: 08/30/2024
+ms.date: 11/29/2026
+ai-usage: ai-assisted
 ---
 
 # ScrollView
 
 [![Browse sample.](~/media/code-sample.png) Browse the sample](/samples/dotnet/maui-samples/userinterface-scrollview)
+
+::: moniker range=">=net-maui-11.0"
+
+> [!NOTE]
+> The screenshots in this article come from the ScrollViewDemos sample, which adds its own styling, such as fonts, accent colors, and a surface around each example. The examples in this article omit that styling, and use the sample's colors as literal values.
+
+::: moniker-end
 
 The .NET Multi-platform App UI (.NET MAUI) <xref:Microsoft.Maui.Controls.ScrollView> is a view that's capable of scrolling its content. By default, <xref:Microsoft.Maui.Controls.ScrollView> scrolls its content vertically. A <xref:Microsoft.Maui.Controls.ScrollView> can only have a single child, although this can be other layouts.
 
@@ -38,6 +46,8 @@ A <xref:Microsoft.Maui.Controls.StackLayout> will often be the child of a <xref:
 
 The following XAML example has a <xref:Microsoft.Maui.Controls.ScrollView> as a root layout on a page:
 
+::: moniker range="<=net-maui-10.0"
+
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -65,11 +75,75 @@ The following XAML example has a <xref:Microsoft.Maui.Controls.ScrollView> as a 
 
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ScrollViewDemos"
+             x:Class="ScrollViewDemos.Views.XAML.ColorListPage"
+             Title="Color list in XAML">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8"
+                             BindableLayout.ItemsSource="{x:Static local:NamedColor.All}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="local:NamedColor">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14"
+                          Padding="0,6">
+                        <Border Stroke="#E3E0EC"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                VerticalOptions="Center">
+                            <BoxView Color="{Binding Color}"
+                                     HeightRequest="32"
+                                     WidthRequest="32"
+                                     VerticalOptions="Center" />
+                        </Border>
+                        <Label Grid.Column="1"
+                               Text="{Binding FriendlyName}"
+                               FontSize="24"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, the <xref:Microsoft.Maui.Controls.ScrollView> has its content set to a <xref:Microsoft.Maui.Controls.StackLayout> that uses a bindable layout to display the `Colors` fields defined by .NET MAUI. By default, a <xref:Microsoft.Maui.Controls.ScrollView> scrolls vertically, which reveals more content:
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the <xref:Microsoft.Maui.Controls.ScrollView> has its content set to a <xref:Microsoft.Maui.Controls.VerticalStackLayout> that uses a bindable layout to display the `Colors` fields defined by .NET MAUI. By default, a <xref:Microsoft.Maui.Controls.ScrollView> scrolls vertically, which reveals more content:
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/scrollview/root-layout.png" alt-text="Screenshot of a root ScrollView layout.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/scrollview/root-layout-net11.png" alt-text="Screenshot of a root ScrollView layout.":::
+
+::: moniker-end
+
 The equivalent C# code is:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 public class ColorListPage : ContentPage
@@ -119,6 +193,76 @@ public class ColorListPage : ContentPage
 }
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+using Microsoft.Maui.Controls.Shapes;
+
+public class ColorListPage : ContentPage
+{
+    public ColorListPage()
+    {
+        DataTemplate dataTemplate = new DataTemplate(() =>
+        {
+            BoxView boxView = new BoxView
+            {
+                HeightRequest = 32,
+                WidthRequest = 32,
+                VerticalOptions = LayoutOptions.Center
+            };
+            boxView.SetBinding(BoxView.ColorProperty, static (NamedColor nc) => nc.Color);
+
+            Label label = new Label
+            {
+                FontSize = 24,
+                VerticalOptions = LayoutOptions.Center
+            };
+            label.SetBinding(Label.TextProperty, static (NamedColor nc) => nc.FriendlyName);
+
+            Border swatch = new Border
+            {
+                Stroke = Color.FromArgb("#E3E0EC"),
+                StrokeThickness = 1,
+                StrokeShape = new RoundRectangle { CornerRadius = 8 },
+                VerticalOptions = LayoutOptions.Center,
+                Content = boxView
+            };
+
+            Grid row = new Grid
+            {
+                ColumnSpacing = 14,
+                Padding = new Thickness(0, 6),
+                ColumnDefinitions =
+                {
+                    new ColumnDefinition(GridLength.Auto),
+                    new ColumnDefinition(GridLength.Star)
+                }
+            };
+            row.Add(swatch, 0, 0);
+            row.Add(label, 1, 0);
+
+            return row;
+        });
+
+        VerticalStackLayout stackLayout = new VerticalStackLayout { Padding = new Thickness(16, 8) };
+        BindableLayout.SetItemsSource(stackLayout, NamedColor.All);
+        BindableLayout.SetItemTemplate(stackLayout, dataTemplate);
+
+        ScrollView scrollView = new ScrollView
+        {
+            Content = stackLayout
+        };
+
+        Title = "Color list in code";
+        Content = scrollView;
+    }
+}
+```
+
+::: moniker-end
+
 For more information about bindable layouts, see [BindableLayout](~/user-interface/layouts/bindablelayout.md).
 
 ## ScrollView as a child layout
@@ -128,6 +272,8 @@ A <xref:Microsoft.Maui.Controls.ScrollView> can be a child layout to a different
 A <xref:Microsoft.Maui.Controls.ScrollView> will often be the child of a <xref:Microsoft.Maui.Controls.Grid>. A <xref:Microsoft.Maui.Controls.ScrollView> requires a specific height to compute the difference between the height of its content and its own height, with the difference being the amount that the <xref:Microsoft.Maui.Controls.ScrollView> can scroll its content. When a <xref:Microsoft.Maui.Controls.ScrollView> is the child of a <xref:Microsoft.Maui.Controls.Grid>, it doesn't receive a specific height. The <xref:Microsoft.Maui.Controls.Grid> wants the <xref:Microsoft.Maui.Controls.ScrollView> to be as short as possible, which is either the height of the <xref:Microsoft.Maui.Controls.ScrollView> contents or zero. To handle this scenario, the `RowDefinition` of the <xref:Microsoft.Maui.Controls.Grid> row that contains the <xref:Microsoft.Maui.Controls.ScrollView> should be set to `*`. This will cause the <xref:Microsoft.Maui.Controls.Grid> to give the <xref:Microsoft.Maui.Controls.ScrollView> all the extra space not required by the other children, and the <xref:Microsoft.Maui.Controls.ScrollView> will then have a specific height.
 
 The following XAML example has a <xref:Microsoft.Maui.Controls.ScrollView> as a child layout to a <xref:Microsoft.Maui.Controls.Grid>:
+
+::: moniker range="<=net-maui-10.0"
 
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -156,11 +302,73 @@ The following XAML example has a <xref:Microsoft.Maui.Controls.ScrollView> as a 
 </ContentPage>
 ```
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```xaml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ScrollViewDemos.Views.XAML.BlackCatPage"
+             Title="The Black Cat in XAML">
+    <Grid Padding="20,8,20,24"
+          RowSpacing="16"
+          RowDefinitions="Auto,*,Auto">
+        <VerticalStackLayout Spacing="6">
+            <Label Text="The Black Cat"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+            <Label Text="by Edgar Allan Poe"
+                   FontSize="13"
+                   TextColor="{AppThemeBinding Light=#5B5670, Dark=#ADA8BF}" />
+        </VerticalStackLayout>
+        <ScrollView x:Name="scrollView"
+                    Grid.Row="1"
+                    VerticalOptions="Fill"
+                    Scrolled="OnScrollViewScrolled">
+            <VerticalStackLayout Padding="20,16,20,0"
+                                 Spacing="14">
+                <Label LineHeight="1.25"
+                       Text="FOR the most wild, yet most homely narrative which I am about to pen, I neither expect nor solicit belief. Mad indeed would I be to expect it, in a case where my very senses reject their own evidence. Yet, mad am I not -- and very surely do I not dream. But to-morrow I die, and to-day I would unburthen my soul. My immediate purpose is to place before the world, plainly, succinctly, and without comment, a series of mere household events. In their consequences, these events have terrified -- have tortured -- have destroyed me. Yet I will not attempt to expound them. To me, they have presented little but Horror -- to many they will seem less terrible than barroques. Hereafter, perhaps, some intellect may be found which will reduce my phantasm to the common-place -- some intellect more calm, more logical, and far less excitable than my own, which will perceive, in the circumstances I detail with awe, nothing more than an ordinary succession of very natural causes and effects." />
+                <!-- More Label objects go here -->
+            </VerticalStackLayout>
+        </ScrollView>
+        <Button Grid.Row="2"
+                Text="Scroll to end"
+                Clicked="OnButtonClicked" />
+    </Grid>
+</ContentPage>
+```
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
+
 In this example, the root layout is a <xref:Microsoft.Maui.Controls.Grid> that has a <xref:Microsoft.Maui.Controls.Label>, <xref:Microsoft.Maui.Controls.ScrollView>, and <xref:Microsoft.Maui.Controls.Button> as its children. The <xref:Microsoft.Maui.Controls.ScrollView> has a <xref:Microsoft.Maui.Controls.StackLayout> as its content, with the <xref:Microsoft.Maui.Controls.StackLayout> containing multiple <xref:Microsoft.Maui.Controls.Label> objects. This arrangement ensures that the first <xref:Microsoft.Maui.Controls.Label> is always on-screen, while text displayed by the other <xref:Microsoft.Maui.Controls.Label> objects can be scrolled:
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+In this example, the root layout is a <xref:Microsoft.Maui.Controls.Grid> that has a <xref:Microsoft.Maui.Controls.VerticalStackLayout>, <xref:Microsoft.Maui.Controls.ScrollView>, and <xref:Microsoft.Maui.Controls.Button> as its children. The <xref:Microsoft.Maui.Controls.ScrollView> has a <xref:Microsoft.Maui.Controls.VerticalStackLayout> as its content, with the <xref:Microsoft.Maui.Controls.VerticalStackLayout> containing multiple <xref:Microsoft.Maui.Controls.Label> objects. This arrangement ensures that the title and author in the first <xref:Microsoft.Maui.Controls.VerticalStackLayout> are always on-screen, while text displayed by the <xref:Microsoft.Maui.Controls.Label> objects in the <xref:Microsoft.Maui.Controls.ScrollView> can be scrolled:
+
+::: moniker-end
+
+::: moniker range="<=net-maui-10.0"
 
 :::image type="content" source="media/scrollview/child-layout.png" alt-text="Screenshot of a child ScrollView layout.":::
 
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+:::image type="content" source="media/scrollview/child-layout-net11.png" alt-text="Screenshot of a child ScrollView layout.":::
+
+::: moniker-end
+
 The equivalent C# code is:
+
+::: moniker range="<=net-maui-10.0"
 
 ```csharp
 public class BlackCatPage : ContentPage
@@ -179,6 +387,8 @@ public class BlackCatPage : ContentPage
 
         ScrollView scrollView = new ScrollView();
         scrollView.Content = stackLayout;
+
+        Button button = new Button { Text = "Scroll to end" };
         // ...
 
         Title = "ScrollView as a child layout demo";
@@ -200,6 +410,65 @@ public class BlackCatPage : ContentPage
     }
 }
 ```
+
+::: moniker-end
+
+::: moniker range=">=net-maui-11.0"
+
+```csharp
+public class BlackCatPage : ContentPage
+{
+    public BlackCatPage()
+    {
+        Label authorLabel = new Label { Text = "by Edgar Allan Poe", FontSize = 13 };
+        authorLabel.SetAppThemeColor(Label.TextColorProperty, Color.FromArgb("#5B5670"), Color.FromArgb("#ADA8BF"));
+
+        VerticalStackLayout header = new VerticalStackLayout
+        {
+            Spacing = 6,
+            Children =
+            {
+                new Label { Text = "The Black Cat", FontSize = 28, FontAttributes = FontAttributes.Bold },
+                authorLabel
+            }
+        };
+
+        VerticalStackLayout stackLayout = new VerticalStackLayout
+        {
+            Padding = new Thickness(20, 16, 20, 0),
+            Spacing = 14
+        };
+        stackLayout.Add(new Label { LineHeight = 1.25, Text = "FOR the most wild, yet most homely narrative which I am about to pen, I neither expect nor solicit belief. Mad indeed would I be to expect it, in a case where my very senses reject their own evidence. Yet, mad am I not -- and very surely do I not dream. But to-morrow I die, and to-day I would unburthen my soul. My immediate purpose is to place before the world, plainly, succinctly, and without comment, a series of mere household events. In their consequences, these events have terrified -- have tortured -- have destroyed me. Yet I will not attempt to expound them. To me, they have presented little but Horror -- to many they will seem less terrible than barroques. Hereafter, perhaps, some intellect may be found which will reduce my phantasm to the common-place -- some intellect more calm, more logical, and far less excitable than my own, which will perceive, in the circumstances I detail with awe, nothing more than an ordinary succession of very natural causes and effects." });
+        // More Label objects go here
+
+        ScrollView scrollView = new ScrollView();
+        scrollView.Content = stackLayout;
+
+        Button button = new Button { Text = "Scroll to end" };
+        // ...
+
+        Title = "The Black Cat in code";
+        Grid grid = new Grid
+        {
+            Padding = new Thickness(20, 8, 20, 24),
+            RowSpacing = 16,
+            RowDefinitions =
+            {
+                new RowDefinition { Height = new GridLength(0, GridUnitType.Auto) },
+                new RowDefinition { Height = new GridLength(1, GridUnitType.Star) },
+                new RowDefinition { Height = new GridLength(0, GridUnitType.Auto) }
+            }
+        };
+        grid.Add(header);
+        grid.Add(scrollView, 0, 1);
+        grid.Add(button, 0, 2);
+
+        Content = grid;
+    }
+}
+```
+
+::: moniker-end
 
 ## Orientation
 
