@@ -1,7 +1,7 @@
 ---
 title: ".NET MAUI local databases"
 description: ".NET MAUI supports database-driven applications using the SQLite database engine, which makes it possible to load and save objects in shared code. This article describes how .NET MAUI applications can read and write data to a local SQLite database using SQLite-net"
-ms.date: 08/30/2024
+ms.date: 11/27/2026
 ---
 
 # .NET MAUI local databases
@@ -71,6 +71,9 @@ In this example, the constants file specifies default `SQLiteOpenFlag` enum valu
 - `ProtectionNone`: The database file isn't encrypted.
 
 You may need to specify different flags depending on how your database will be used. For more information about `SQLiteOpenFlags`, see [Opening A New Database Connection](https://www.sqlite.org/c3ref/open.html) on sqlite.org.
+
+> [!NOTE]
+> `FileSystem.AppDataDirectory` is intended for app-managed data. It isn't synced across devices, but on some platforms its contents are included in device backups by default. If your app can re-create or download the database, follow the platform-specific configuration and storage recommendations in [Backup and restore](~/platform-integration/storage/file-system-helpers.md#backup-and-restore) to exclude it from backups. Creating a subfolder alone doesn't exclude it. Before opening a connection at a new `DatabasePath`, create the destination directory and migrate any existing database, following the connection and related-file guidance in [Copy a database](#copy-a-database).
 
 ## Create TodoItem class
 
